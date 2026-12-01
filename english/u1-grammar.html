@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 1 Grammar - English Adventure</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/topic.css">
+  <link rel="stylesheet" href="../shared/english.css">
+</head>
+<body class="english" data-root="../">
+
+  <div class="page">
+    <nav class="top-nav">
+      <a href="index.html" class="nav-btn">⬅️ Menu English</a>
+      <div class="star-pill small">⭐ <span id="topic-stars">0 / 3</span></div>
+    </nav>
+
+    <header class="topic-header">
+      <div class="big-emoji">🏘️</div>
+      <div>
+        <h1>Unit 1 · Our Community — Grammar</h1>
+        <p>Imperatives · both & too · adverbs of frequency · verb + -ing / to · <b>2 soal ujian</b></p>
+      </div>
+    </header>
+
+    <div class="topic-tabs">
+      <button class="topic-tab active" data-tab="learn">📖 Penjelasan</button>
+      <button class="topic-tab" data-tab="practice">✏️ Latihan</button>
+    </div>
+
+    <section id="tab-learn">
+      <div class="steps">
+
+        <article class="step" data-title="Imperatives">
+          <h2>1. Imperatives (Kalimat Perintah) 📢</h2>
+          <p>Kita memakai <span class="en">imperatives</span> untuk memberi <b>instruksi</b> atau <b>perintah</b>. Kalimatnya dimulai dengan <b>kata kerja dasar</b>, tanpa subjek.</p>
+          <span class="ex"><span class="hl">Close</span> the door, please.</span>
+          <span class="ex"><span class="hl">Line up</span> quietly.</span>
+          <span class="ex"><span class="hl">Don't run</span> in the corridor! <small>(larangan = Don't + kata kerja)</small></span>
+          <div data-widget="gap-fill" data-gate id="w-imp"></div>
+        </article>
+
+        <article class="step" data-title="Both & too">
+          <h2>2. Both and Too 👫</h2>
+          <p>Gunakan <span class="en">both</span> (keduanya) dan <span class="en">too</span> (juga) untuk mengatakan dua orang melakukan hal yang <b>sama</b>.</p>
+          <span class="ex"><span class="hl">Both</span> Tom <span class="hl">and</span> Mia like swimming.</span>
+          <span class="ex">Tom likes swimming. Mia likes swimming <span class="hl">too</span>. <small>(too di akhir)</small></span>
+          <span class="ex">We <span class="hl">both</span> help at the library. <small>(both sebelum kata kerja)</small></span>
+          <div data-widget="build-sentence" data-gate id="w-build"></div>
+        </article>
+
+        <article class="step" data-title="Adverbs of frequency">
+          <h2>3. Adverbs of Frequency ⏰</h2>
+          <p>Kata-kata ini menunjukkan <b>seberapa sering</b> sesuatu terjadi:</p>
+          <table class="rule-table">
+            <tr><th>always</th><th>usually</th><th>often</th><th>sometimes</th><th>never</th></tr>
+            <tr><td>100% 🟩🟩🟩🟩</td><td>~90%</td><td>~70%</td><td>~50%</td><td>0% ⬜</td></tr>
+          </table>
+          <span class="ex">I <span class="hl">usually</span> walk to school. <small>(sebelum kata kerja utama)</small></span>
+          <span class="ex">She is <span class="hl">always</span> happy. <small>(SETELAH is/am/are)</small></span>
+          <div data-widget="gap-fill" data-gate id="w-freq"></div>
+        </article>
+
+        <article class="step" data-title="-ing atau to">
+          <h2>4. Verb + -ing or to + verb? 🤔</h2>
+          <table class="rule-table">
+            <tr><th>+ verb-ing</th><th>+ to + verb</th></tr>
+            <tr><td>like, love, enjoy, hate<br><i>I enjoy <b>swimming</b>.</i></td><td>want, would like, need, hope<br><i>I want <b>to swim</b>.</i></td></tr>
+          </table>
+          <div data-widget="gap-fill" data-gate id="w-ing"></div>
+        </article>
+
+        <article class="step" data-title="Ringkasan">
+          <h2>5. Summary ✅</h2>
+          <div class="key-box">
+            📢 Imperative: <b>Close</b> the door. / <b>Don't</b> shout.<br>
+            👫 <b>Both</b> A <b>and</b> B … / … <b>too</b>.<br>
+            ⏰ always · usually · often · sometimes · never (sebelum kata kerja, setelah <i>be</i>)<br>
+            🤔 enjoy/like/love + <b>-ing</b> · want/would like + <b>to</b>
+          </div>
+          <div class="key-box">✏️ Sudah siap? Tekan <b>Siap Latihan!</b></div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="tab-practice" hidden>
+      <div id="quiz"></div>
+    </section>
+
+    <p class="footer-note">Global English 4 · EASE 1 · Unit 1 Our Community</p>
+  </div>
+
+  <script src="../shared/progress.js"></script>
+  <script src="../shared/topic.js"></script>
+  <script src="../shared/english-widgets.js"></script>
+  <script src="u1-grammar.data.js"></script>
+  <script>
+    function setP(id, obj) { document.getElementById(id).setAttribute('data-params', JSON.stringify(obj)); }
+    setP('w-imp', { items: U1_GAPS.imperative, gate: true });
+    setP('w-build', { items: U1_BUILD, gate: true });
+    setP('w-freq', { items: U1_GAPS.freq, gate: true });
+    setP('w-ing', { items: U1_GAPS.ingto, gate: true });
+    TamanTopic.init({ id: 'english/u1-grammar', questions: window.TOPIC_QUESTIONS['english/u1-grammar'], quizLength: 12 });
+  </script>
+</body>
+</html>

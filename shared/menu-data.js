@@ -119,7 +119,7 @@ window.TAMAN_MENU = {
         {
           title: 'Use of English (Grammar)', emoji: '✍️', examQuestions: 10,
           modules: [
-            { id: 'english/u1-grammar', title: 'Unit 1 · Our Community', icon: '🏘️', desc: 'Imperatives, both & too, adverbs of frequency, -ing / to.', href: 'english/u1-grammar.html', status: 'soon', maxStars: 3 },
+            { id: 'english/u1-grammar', title: 'Unit 1 · Our Community', icon: '🏘️', desc: 'Imperatives, both & too, adverbs of frequency, -ing / to.', href: 'english/u1-grammar.html', status: 'ready', maxStars: 3 },
             { id: 'english/u2-grammar', title: 'Unit 2 · Earth & Beyond', icon: '🪐', desc: 'Comparatives & superlatives.', href: 'english/u2-grammar.html', status: 'soon', maxStars: 3 },
             { id: 'english/u3-grammar', title: 'Unit 3 · Homes', icon: '🏠', desc: 'Infinitive of purpose, yes/no questions, made of/from, might/could.', href: 'english/u3-grammar.html', status: 'soon', maxStars: 3 },
             { id: 'english/u4-grammar', title: 'Unit 4 · Food', icon: '🍫', desc: 'Some & any, present passive, quantifiers, connectives.', href: 'english/u4-grammar.html', status: 'soon', maxStars: 3 },

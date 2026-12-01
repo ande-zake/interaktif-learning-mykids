@@ -83,13 +83,13 @@
     } catch (e) { /* tanpa suara */ }
   }
 
-  function speak(text) {
+  function speak(text, rate) {
     try {
       if (!window.speechSynthesis) return;
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(stripHtml(text));
       u.lang = 'en-GB';
-      u.rate = 0.88;
+      u.rate = rate || 0.88;
       window.speechSynthesis.speak(u);
     } catch (e) { /* abaikan */ }
   }
@@ -292,6 +292,7 @@
     var state;
 
     function pickQuestions() {
+      if (cfg.fixed) return cfg.questions.slice();
       var data = TamanProgress.getData(cfg.id);
       var wrong = (data.wrong || []);
       var bank = cfg.questions;
@@ -302,8 +303,25 @@
     }
 
     function start() {
-      state = { list: pickQuestions(), idx: 0, results: [] };
+      if (state && state.timer) clearInterval(state.timer);
+      state = { list: pickQuestions(), idx: 0, results: [], t0: 0, timer: null };
       renderIntro();
+    }
+
+    function beginExam() {
+      state.t0 = Date.now();
+      if (cfg.exam) {
+        state.timer = setInterval(function () {
+          var t = $('.quiz-timer', host);
+          if (t) t.textContent = '⏱️ ' + clock(Date.now() - state.t0);
+        }, 1000);
+      }
+      renderQuestion();
+    }
+
+    function clock(ms) {
+      var sec = Math.floor(ms / 1000), m = Math.floor(sec / 60);
+      return m + ':' + (sec % 60 < 10 ? '0' : '') + (sec % 60);
     }
 
     function renderIntro() {
@@ -311,6 +329,14 @@
       var wrongCount = (data.wrong || []).length;
       host.innerHTML = '';
       var card = el('div', 'quiz-card intro');
+      if (cfg.exam) {
+        card.innerHTML = cfg.examIntro || '<div class="intro-emoji">🎯</div><h2>Mock Ujian</h2>';
+        var goE = el('button', 'btn primary big', 'Mulai Ujian! 🚀');
+        goE.addEventListener('click', function () { beep('tap'); beginExam(); });
+        card.appendChild(goE);
+        host.appendChild(card);
+        return;
+      }
       card.innerHTML =
         '<div class="intro-emoji">✏️</div>' +
         '<h2>Latihan Soal</h2>' +
@@ -322,7 +348,7 @@
           (wrongCount ? '<li>🔁 ' + wrongCount + ' soal yang pernah salah muncul lagi</li>' : '') +
         '</ul>';
       var go = el('button', 'btn primary big', 'Mulai! 🚀');
-      go.addEventListener('click', function () { beep('tap'); renderQuestion(); });
+      go.addEventListener('click', function () { beep('tap'); beginExam(); });
       card.appendChild(go);
       host.appendChild(card);
     }
@@ -339,7 +365,8 @@
       var card = el('div', 'quiz-card');
       card.setAttribute('data-qid', q.id);
       var top = el('div', 'quiz-top');
-      top.appendChild(el('span', 'quiz-count', 'Soal ' + (state.idx + 1) + ' / ' + state.list.length));
+      top.appendChild(el('span', 'quiz-count', (q._section ? q._section + ' · ' : '') + 'Soal ' + (state.idx + 1) + ' / ' + state.list.length));
+      if (cfg.exam) top.appendChild(el('span', 'quiz-timer', '⏱️ ' + clock(Date.now() - state.t0)));
       var tools = el('div', 'quiz-tools');
       var bSpeak = el('button', 'icon-btn', '🔊');
       bSpeak.title = 'Bacakan soal';
@@ -348,9 +375,30 @@
       });
       var bTrans = el('button', 'icon-btn', '🇮🇩');
       bTrans.title = 'Terjemahan';
-      tools.appendChild(bSpeak); tools.appendChild(bTrans);
+      tools.appendChild(bSpeak);
+      if (!cfg.exam) tools.appendChild(bTrans);
       top.appendChild(tools);
       card.appendChild(top);
+
+      // teks bacaan (reading) dan audio (listening)
+      if (q.passage) {
+        var pb = el('details', 'passage', '<summary>📖 ' + (q.passageTitle || 'Read the text') + '</summary><div class="passage-body">' + q.passage + '</div>');
+        pb.open = true;
+        card.appendChild(pb);
+      }
+      if (q.listen) {
+        var lb = el('div', 'listen-box');
+        var playB = el('button', 'btn primary big', '🔊 Listen');
+        var plays = 0;
+        playB.addEventListener('click', function () {
+          plays++;
+          speak(q.listen, 0.82);
+          if (plays >= 2 && cfg.exam) { playB.disabled = true; playB.innerHTML = '🔊 Sudah 2×'; }
+        });
+        lb.appendChild(playB);
+        lb.appendChild(el('span', 'muted', cfg.exam ? 'Dengarkan maksimal 2 kali, seperti ujian asli.' : 'Dengarkan baik-baik. Boleh diulang.'));
+        card.appendChild(lb);
+      }
 
       card.appendChild(el('div', 'q-text', q.q));
       var trans = el('div', 'q-trans', '🇮🇩 ' + (q.qId || '(belum ada terjemahan)'));
@@ -371,7 +419,7 @@
       if (q.help) helpRow.appendChild(bIllus);
       var helpPanel = el('div', 'help-panel');
       helpPanel.hidden = true;
-      if (q.hint || q.help) card.appendChild(helpRow);
+      if ((q.hint || q.help) && !cfg.exam) card.appendChild(helpRow);
       card.appendChild(helpPanel);
       if (!q.hint) bHint.style.display = 'none';
       if (!q.hint && q.help) bIllus.disabled = false;
@@ -424,12 +472,18 @@
         r.points = points;
         r.user = userText;
         var ans = Array.isArray(q.answer) ? q.answer[0] : q.answer;
+        if (cfg.exam) {
+          if (q.type !== 'essay') { feedback.className = 'feedback'; feedback.innerHTML = '<span class="muted">✔️ Jawaban tersimpan.</span>'; }
+          nextBtn.hidden = false;
+          return;
+        }
         if (q.type !== 'essay') {
           feedback.className = 'feedback ' + (correct ? 'good' : 'bad');
           feedback.innerHTML = (correct
             ? '<b>✅ Benar! +' + '⭐'.repeat(points) + '</b>'
             : '<b>❌ Belum tepat.</b> Jawaban yang benar: <b>' + ans + '</b>') +
-            (q.explain ? '<div class="explain">📝 ' + q.explain + '</div>' : '');
+            (q.explain ? '<div class="explain">📝 ' + q.explain + '</div>' : '') +
+            (q.listen ? '<details class="transcript"><summary>📝 Transcript</summary>' + q.listen + '</details>' : '');
           beep(correct ? 'good' : 'bad');
         }
         // setelah menjawab, ilustrasi boleh dibuka tanpa mengurangi nilai
@@ -452,9 +506,10 @@
             var ok = norm(opt) === norm(q.answer);
             $all('.mcq-opt', grid).forEach(function (x) {
               x.disabled = true;
-              if (norm(x.innerHTML) === norm(q.answer)) x.classList.add('right');
+              if (!cfg.exam && norm(x.innerHTML) === norm(q.answer)) x.classList.add('right');
             });
-            if (!ok) b.classList.add('wrong');
+            if (cfg.exam) b.classList.add('chosen');
+            else if (!ok) b.classList.add('wrong');
             finish(ok, ok ? cap() : 0, opt);
           });
           grid.appendChild(b);
@@ -478,7 +533,7 @@
           if (!v) { input.focus(); return; }
           var ok = accepted.indexOf(v) >= 0;
           input.disabled = true; check.disabled = true;
-          input.classList.add(ok ? 'right' : 'wrong');
+          if (!cfg.exam) input.classList.add(ok ? 'right' : 'wrong');
           finish(ok, ok ? cap() : 0, input.value);
         }
         check.addEventListener('click', submit);
@@ -515,6 +570,7 @@
             boxes.forEach(function (b) { b.disabled = true; });
             save.disabled = true;
             feedback.className = 'feedback ' + (ratio >= 0.5 ? 'good' : 'bad');
+            if (cfg.exam) feedback.className = 'feedback';
             feedback.innerHTML = '<b>' + checked + ' dari ' + boxes.length + ' poin ada di jawabanmu → ' +
               (pts ? '⭐'.repeat(pts) : '0 ⭐') + '</b>' +
               (q.explain ? '<div class="explain">📝 ' + q.explain + '</div>' : '') +
@@ -529,6 +585,11 @@
     }
 
     function renderResult() {
+      if (state.timer) clearInterval(state.timer);
+      if (cfg.exam && cfg.onResult) {
+        cfg.onResult({ list: state.list, results: state.results, ms: Date.now() - state.t0, restart: start, host: host });
+        return;
+      }
       var total = state.results.reduce(function (s, r) { return s + r.points; }, 0);
       var max = state.results.length * 3;
       var ratio = max ? total / max : 0;
@@ -595,6 +656,7 @@
 
   /* ---------------- init halaman ---------------- */
   window.TamanTopic = {
+    Quiz: Quiz,
     speak: speak,
     beep: beep,
     init: function (cfg) {

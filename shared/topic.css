@@ -322,3 +322,15 @@ body.english { --accent: #4E65FF; --accent-dark: #3346C8; --accent-soft: #E0E7FF
   .mcq-grid { grid-template-columns: 1fr; }
   .step-nav .btn { padding: 10px 12px; font-size: 15px; }
 }
+
+/* bacaan, listening, ujian */
+.passage { background: #FFFBEB; border: 3px solid #FDE68A; border-radius: 16px; padding: 8px 14px; margin: 12px 0; }
+.passage summary { font-weight: bold; cursor: pointer; padding: 4px 0; }
+.passage-body { font-size: 17px; line-height: 1.7; max-height: 340px; overflow-y: auto; background: #FFFFFF; border-radius: 12px; padding: 12px 14px; margin-top: 6px; }
+.passage-body h3 { margin: 0 0 6px; font-size: 19px; }
+.listen-box { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 12px 0; }
+.transcript { margin-top: 8px; font-size: 15px; }
+.transcript summary { cursor: pointer; font-weight: bold; }
+.transcript-box { margin-top: 8px; }
+.quiz-timer { font-weight: bold; color: var(--ink-soft); font-family: monospace; font-size: 16px; }
+.mcq-opt.chosen { background: var(--accent-soft); border-color: var(--accent); }
