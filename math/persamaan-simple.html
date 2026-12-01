@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Misi Rahasia Kotak Demon Slayer! ⚔️🎁</title>
+  <title>Missing Number Mystery - Taman Belajar</title>
   <style>
     :root {
       --primary: #E63946;
@@ -249,6 +249,53 @@
       transform: scale(1.06);
     }
 
+    .sub-title {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: #CBD5E1;
+    }
+
+    /* Kartu soal gaya ujian (English) */
+    .problem-card {
+      width: 100%;
+      background: #0F172A;
+      border: 2px solid #38BDF8;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .problem-text {
+      font-size: 20px;
+      font-weight: bold;
+      color: #F8FAFC;
+      line-height: 1.45;
+    }
+
+    .problem-id {
+      margin-top: 6px;
+      font-size: 14px;
+      color: #FDE68A;
+    }
+
+    .problem-tools {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .inverse-note {
+      font-size: 14px;
+      color: #A7F3D0;
+      text-align: center;
+      min-height: 0;
+    }
+
+    .inverse-note:empty { display: none; }
+
     /* Kurung grup: hitung yang di dalam dulu */
     .paren-group {
       display: inline-flex;
@@ -444,24 +491,35 @@
 
   <div class="top-nav">
     <a href="index.html" class="nav-btn">⬅️ Menu Matematika</a>
-    <span style="font-weight: bold; color: #FBBF24;">Pernapasan Matematika: Jurus 1! ⚡</span>
+    <span style="font-weight: bold; color: #FBBF24;">Inverse Operations ⚡</span>
   </div>
 
   <header>
-    <h1>⚔️ Misi Kotak Rahasia Korps Pembasmi Iblis</h1>
+    <h1>⚔️ Missing Number Mystery</h1>
+    <p class="sub-title">Misi Kotak Rahasia: cari angka yang hilang dengan <b>inverse operation</b> (operasi kebalikan)</p>
   </header>
 
   <div class="level-tabs">
-    <button class="level-btn active" onclick="selectLevel(0)">Level 1: Tambah & Kurang <span class="lvl-stars" id="lvl-stars-0"></span></button>
-    <button class="level-btn" onclick="selectLevel(1)">Level 2: Perkalian <span class="lvl-stars" id="lvl-stars-1"></span></button>
-    <button class="level-btn" onclick="selectLevel(2)">Level 3: Pembagian <span class="lvl-stars" id="lvl-stars-2"></span></button>
-    <button class="level-btn" onclick="selectLevel(3)">Level 4: Campuran ( ) <span class="lvl-stars" id="lvl-stars-3"></span></button>
+    <button class="level-btn active" onclick="selectLevel(0)">Level 1: + and − <span class="lvl-stars" id="lvl-stars-0"></span></button>
+    <button class="level-btn" onclick="selectLevel(1)">Level 2: × <span class="lvl-stars" id="lvl-stars-1"></span></button>
+    <button class="level-btn" onclick="selectLevel(2)">Level 3: ÷ <span class="lvl-stars" id="lvl-stars-2"></span></button>
+    <button class="level-btn" onclick="selectLevel(3)">Level 4: Mixed ( ) <span class="lvl-stars" id="lvl-stars-3"></span></button>
+    <button class="level-btn" onclick="selectLevel(4)">Level 5: Word Problems 📖 <span class="lvl-stars" id="lvl-stars-4"></span></button>
   </div>
 
   <div class="game-board">
     <div class="control-actions">
-      <button class="action-btn random-btn" onclick="generateRandomProblem()">🎲 Ganti Soal Baru</button>
-      <button class="action-btn reset-btn" onclick="resetCurrentProblem()">🔄 Ulangi Posisi</button>
+      <button class="action-btn random-btn" onclick="generateRandomProblem()">🎲 New Question</button>
+      <button class="action-btn reset-btn" onclick="resetCurrentProblem()">🔄 Reset</button>
+    </div>
+
+    <div class="problem-card" id="problem-card">
+      <div class="problem-text" id="problem-text"></div>
+      <div class="problem-id" id="problem-id" hidden></div>
+      <div class="problem-tools">
+        <button class="action-btn" onclick="speakProblem()">🔊 Listen</button>
+        <button class="action-btn" id="btn-id" onclick="toggleId()">🇮🇩 Terjemahan</button>
+      </div>
     </div>
 
     <div class="mix-hint" id="mix-hint"></div>
@@ -474,7 +532,8 @@
 
     <div class="solution-box">
       <div class="calc-preview" id="calc-preview">Geser operasi matematika ke sisi kanan tanda sama dengan!</div>
-      
+      <div class="inverse-note" id="inverse-note"></div>
+
       <div class="guess-row">
         <span>🎁 = </span>
         <input type="number" id="answer-input" placeholder="?">
@@ -620,14 +679,29 @@
     function createRandomLevelData(levelIdx) {
       let data;
 
+      if (levelIdx === 4) {
+        // Soal cerita gaya Cambridge (box tetap di kiri agar sesuai cerita)
+        data = createWordProblemData();
+        data.left.forEach((item) => { item.currentSide = 'left'; });
+        data.right.forEach((item) => { item.currentSide = 'right'; });
+        data.boxHome = 'left';
+        return data;
+      }
+
       if (levelIdx === 0) {
-        // Tambah & Kurang
+        // Tambah & Kurang (bilangan 2 digit, Stage 4)
         const isPlus = Math.random() > 0.5;
         const op = isPlus ? '+' : '-';
-        const num = getRandomInt(2, 9);
-        const x = getRandomInt(3, 10);
-        const target = isPlus ? (x + num) : (x + 10 - num);
-        const actualX = isPlus ? (target - num) : (target + num);
+        let num, target, actualX;
+        if (isPlus) {
+          actualX = getRandomInt(12, 95);
+          num = getRandomInt(11, 60);
+          target = actualX + num;
+        } else {
+          actualX = getRandomInt(40, 150);
+          num = getRandomInt(11, actualX - 5);
+          target = actualX - num;
+        }
 
         data = {
           left: [
@@ -638,9 +712,9 @@
           targetAnswer: actualX
         };
       } else if (levelIdx === 1) {
-        // Perkalian (x * a = b)
-        const a = getRandomInt(2, 5);
-        const actualX = getRandomInt(2, 9);
+        // Perkalian (x * a = b), tabel perkalian sampai 10 × 10
+        const a = getRandomInt(2, 10);
+        const actualX = getRandomInt(2, 10);
         const target = actualX * a;
 
         data = {
@@ -652,9 +726,9 @@
           targetAnswer: actualX
         };
       } else if (levelIdx === 2) {
-        // Pembagian (x / a = b)
-        const a = getRandomInt(2, 5);
-        const b = getRandomInt(2, 8);
+        // Pembagian (x / a = b), fakta pembagian sampai 100 ÷ 10
+        const a = getRandomInt(2, 10);
+        const b = getRandomInt(2, 10);
         const actualX = a * b;
 
         data = {
@@ -672,12 +746,66 @@
       return maybePlaceBoxRandomly(data);
     }
 
+    // Level 5: soal cerita (word problems) seperti di ujian
+    function createWordProblemData() {
+      const kind = getRandomInt(0, 6);
+      const box = { id: 'box', type: 'box', label: '🎁' };
+      const make = (op, val, target, answer, en, id) => ({
+        left: [box, { id: 'op1', type: 'op', op: op, val: val, currentSide: 'left' }],
+        right: [{ id: 'res', type: 'number', val: target }],
+        targetAnswer: answer,
+        story: en,
+        storyId: id
+      });
+
+      if (kind === 0) {
+        const x = getRandomInt(12, 80), n = getRandomInt(11, 50);
+        return make('+', n, x + n, x,
+          `I think of a number. I add <b>${n}</b>. The answer is <b>${x + n}</b>. What is my number?`,
+          `Aku memikirkan sebuah bilangan. Aku tambah ${n}. Hasilnya ${x + n}. Berapa bilanganku?`);
+      }
+      if (kind === 1) {
+        const x = getRandomInt(40, 120), n = getRandomInt(11, x - 5);
+        return make('-', n, x - n, x,
+          `I think of a number. I subtract <b>${n}</b>. The answer is <b>${x - n}</b>. What is my number?`,
+          `Aku memikirkan sebuah bilangan. Aku kurangi ${n}. Hasilnya ${x - n}. Berapa bilanganku?`);
+      }
+      if (kind === 2) {
+        const a = getRandomInt(2, 10), x = getRandomInt(2, 10);
+        return make('×', a, x * a, x,
+          `I think of a number and multiply it by <b>${a}</b>. The answer is <b>${x * a}</b>. What is my number?`,
+          `Aku memikirkan sebuah bilangan lalu mengalikannya dengan ${a}. Hasilnya ${x * a}. Berapa bilanganku?`);
+      }
+      if (kind === 3) {
+        const a = getRandomInt(2, 10), b = getRandomInt(2, 10);
+        return make('÷', a, b, a * b,
+          `I think of a number and divide it by <b>${a}</b>. The answer is <b>${b}</b>. What is my number?`,
+          `Aku memikirkan sebuah bilangan lalu membaginya dengan ${a}. Hasilnya ${b}. Berapa bilanganku?`);
+      }
+      if (kind === 4) {
+        const x = getRandomInt(15, 70), n = getRandomInt(11, 40);
+        return make('+', n, x + n, x,
+          `Ali has some marbles. His friend gives him <b>${n}</b> more. Now he has <b>${x + n}</b> marbles. How many marbles did Ali have at first?`,
+          `Ali punya beberapa kelereng. Temannya memberi ${n} lagi. Sekarang ia punya ${x + n}. Berapa kelereng Ali mula-mula?`);
+      }
+      if (kind === 5) {
+        const x = getRandomInt(30, 60), n = getRandomInt(8, x - 10);
+        return make('-', n, x - n, x,
+          `Some children are on a bus. <b>${n}</b> children get off. Now there are <b>${x - n}</b> children on the bus. How many children were on the bus at first?`,
+          `Ada beberapa anak di bus. ${n} anak turun. Sekarang ada ${x - n} anak. Berapa anak di bus mula-mula?`);
+      }
+      const a = getRandomInt(3, 9), x = getRandomInt(3, 10);
+      return make('×', a, x * a, x,
+        `There are <b>${a}</b> boxes with the same number of pencils in each box. There are <b>${x * a}</b> pencils altogether. How many pencils are in each box?`,
+        `Ada ${a} kotak, masing-masing berisi pensil yang sama banyak. Seluruhnya ada ${x * a} pensil. Berapa pensil di setiap kotak?`);
+    }
+
     // Level 4: campuran perkalian & penjumlahan/pengurangan + kurung
     function createMixedLevelData() {
       const patternIdx = getRandomInt(0, 2);
-      const a = getRandomInt(2, 4);
-      const actualX = getRandomInt(2, 6);
-      const b = getRandomInt(1, 6);
+      const a = getRandomInt(2, 5);
+      const actualX = getRandomInt(2, 9);
+      const b = getRandomInt(1, 9);
 
       if (patternIdx === 0) {
         // (x × a) + b = target  → geser +b dulu, baru ×a
@@ -785,14 +913,17 @@
     }
 
     // ===== Bintang (disimpan lewat shared/progress.js) =====
-    // Tiap level: 1 soal benar = 1⭐, 3 soal = 2⭐, 5 soal = 3⭐ (maks 12⭐)
+    // Tiap level: 1 soal benar = 1⭐, 3 soal = 2⭐, 5 soal = 3⭐ (5 level, maks 15⭐)
     const PROGRESS_ID = 'math/persamaan';
     const STAR_STEPS = [1, 3, 5];
+    const LEVEL_COUNT = 5;
     let solvedThisProblem = false;
 
     function getSolvedCounts() {
       const data = window.TamanProgress ? TamanProgress.getData(PROGRESS_ID) : {};
-      return Array.isArray(data.solved) ? data.solved : [0, 0, 0, 0];
+      const solved = Array.isArray(data.solved) ? data.solved.slice() : [];
+      while (solved.length < LEVEL_COUNT) solved.push(0);
+      return solved;
     }
 
     function starsForCount(n) {
@@ -814,7 +945,7 @@
       solved[currentLevelIdx] = (solved[currentLevelIdx] || 0) + 1;
       TamanProgress.setData(PROGRESS_ID, { solved });
       const total = solved.reduce((sum, n) => sum + starsForCount(n), 0);
-      TamanProgress.setStars(PROGRESS_ID, total, 12);
+      TamanProgress.setStars(PROGRESS_ID, total, 15);
       updateLevelStars();
     }
 
@@ -829,7 +960,75 @@
       currentData = JSON.parse(JSON.stringify(initialProblemData));
       document.getElementById('feedback').innerText = '';
       document.getElementById('answer-input').value = '';
+      document.getElementById('inverse-note').innerHTML = '';
+      renderProblemText();
       renderBoard();
+    }
+
+    // ===== Kartu soal berbahasa Inggris (seperti di ujian Cambridge) =====
+    function sideText(items) {
+      return items.map((it) => {
+        if (it.type === 'box') return '🎁';
+        if (it.type === 'number') return `${it.val}`;
+        return `${it.op === '-' ? '−' : it.op} ${it.val}`;
+      }).join(' ');
+    }
+
+    function equationText(data) {
+      if (data.explain) return data.explain;
+      return `${sideText(data.left)} = ${sideText(data.right)}`;
+    }
+
+    function renderProblemText() {
+      const data = initialProblemData;
+      const textEl = document.getElementById('problem-text');
+      const idEl = document.getElementById('problem-id');
+      if (data.story) {
+        textEl.innerHTML = data.story + `<div style="font-size:15px;color:#93C5FD;margin-top:8px">Write it as a number sentence: <b>${equationText(data)}</b></div>`;
+        idEl.textContent = data.storyId;
+      } else {
+        textEl.innerHTML = `Find the missing number: <span style="color:#FBBF24">${equationText(data)}</span>`;
+        idEl.textContent = 'Cari angka yang hilang (isi kotak 🎁).';
+      }
+      idEl.hidden = !showIdText;
+    }
+
+    let showIdText = false;
+    function toggleId() {
+      showIdText = !showIdText;
+      document.getElementById('problem-id').hidden = !showIdText;
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB';
+      u.rate = 0.85;
+      window.speechSynthesis.speak(u);
+    }
+
+    function speakProblem() {
+      const data = initialProblemData;
+      const eq = equationText(data)
+        .replace(/🎁/g, ' the missing number ')
+        .replace(/×/g, ' times ')
+        .replace(/÷/g, ' divided by ')
+        .replace(/[−-]/g, ' minus ')
+        .replace(/\+/g, ' plus ')
+        .replace(/=/g, ' equals ')
+        .replace(/[()]/g, ' ');
+      const tmp = document.createElement('div');
+      tmp.innerHTML = data.story || '';
+      speakText(data.story ? tmp.textContent : 'Find the missing number. ' + eq);
+    }
+
+    const OP_WORDS = { '+': 'add', '-': 'subtract', '×': 'multiply', '÷': 'divide' };
+    function showInverseNote(fromOp, toOp, val) {
+      const show = (op) => (op === '-' ? '−' : op);
+      document.getElementById('inverse-note').innerHTML =
+        `🔁 Inverse operation: <b>${show(fromOp)} ${val}</b> → <b>${show(toOp)} ${val}</b> ` +
+        `(kebalikan dari <i>${OP_WORDS[fromOp]}</i> adalah <i>${OP_WORDS[toOp]}</i>)`;
     }
 
     function renderBoard() {
@@ -1026,7 +1225,9 @@
         item.type = 'number';
         delete item.op;
       } else if (item.type === 'op') {
+        const fromOp = item.op;
         item.op = inverseOps[item.op];
+        showInverseNote(fromOp, item.op, item.val);
       }
 
       item.currentSide = newSide;
@@ -1125,14 +1326,14 @@
       // TANTANGAN 3: Pencocokan Jawaban
       if (inputVal === currentData.targetAnswer) {
         feedback.className = 'feedback success';
-        feedback.innerText = `BENAR! Kotak Terbuka! 🌟`;
+        feedback.innerText = `Correct! The missing number is ${inputVal}. Kotak Terbuka! 🌟`;
         recordSolve();
 
         showRewardModal(inputVal);
       } else {
         feedback.className = 'feedback error';
         const solveLabel = boxSide === 'left' ? 'kanannya' : 'kirinya';
-        feedback.innerText = `Kurang tepat, ayo coba hitung ulang kembali sisi ${solveLabel}! Semangat! 💪`;
+        feedback.innerText = `Not quite! Kurang tepat, ayo hitung ulang sisi ${solveLabel}. Tip: check by putting your answer back into the number sentence. 💪`;
       }
     }
 

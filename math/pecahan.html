@@ -206,17 +206,17 @@
             <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex gap-2 min-w-max">
                 <button onclick="switchTab(1)" id="tab-btn-1" class="tab-btn px-3.5 py-2 rounded-xl font-bold text-sm flex items-center gap-2 transition border-2">
                     <span class="w-6 h-6 rounded-full bg-white/80 text-xs flex items-center justify-center font-extrabold">1</span>
-                    <span>Kenal Pecahan</span>
+                    <span>Kenal Pecahan · <i>Fractions</i></span>
                     <span id="tab-stars-1" class="text-xs">☆☆☆</span>
                 </button>
                 <button onclick="switchTab(2)" id="tab-btn-2" class="tab-btn px-3.5 py-2 rounded-xl font-bold text-sm flex items-center gap-2 transition border-2">
                     <span class="w-6 h-6 rounded-full bg-white/80 text-xs flex items-center justify-center font-extrabold">2</span>
-                    <span>Pecahan Senilai</span>
+                    <span>Pecahan Senilai · <i>Equivalent</i></span>
                     <span id="tab-stars-2" class="text-xs">☆☆☆</span>
                 </button>
                 <button onclick="switchTab(3)" id="tab-btn-3" class="tab-btn px-3.5 py-2 rounded-xl font-bold text-sm flex items-center gap-2 transition border-2">
                     <span class="w-6 h-6 rounded-full bg-white/80 text-xs flex items-center justify-center font-extrabold">3</span>
-                    <span>Jembatan Persen</span>
+                    <span>Jembatan Persen · <i>Percentages</i></span>
                     <span id="tab-stars-3" class="text-xs">☆☆☆</span>
                 </button>
                 <button onclick="switchTab(4)" id="tab-btn-4" class="tab-btn px-3.5 py-2 rounded-xl font-bold text-sm flex items-center gap-2 transition border-2">
@@ -226,7 +226,7 @@
                 </button>
                 <button onclick="switchTab(5)" id="tab-btn-5" class="tab-btn px-3.5 py-2 rounded-xl font-bold text-sm flex items-center gap-2 transition border-2">
                     <span class="w-6 h-6 rounded-full bg-white/80 text-xs flex items-center justify-center font-extrabold">5</span>
-                    <span>Arena Latihan ⚡</span>
+                    <span>Practice Arena ⚡</span>
                     <span id="tab-stars-5" class="text-xs">☆☆☆</span>
                 </button>
             </div>
@@ -640,10 +640,11 @@
                     ⚡
                 </div>
                 <div>
-                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800">Arena Latihan & Hitung Cepat</h2>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800">Practice Arena ⚡</h2>
                     <p class="text-slate-600 mt-2 text-sm sm:text-base">
-                        Uji pemahaman dan kecepatanmu! Ada soal mengarsir kotak, mengubah pecahan ke persen, membandingkan ukuran, dan soal cerita sehari-hari.
+                        Soal berbahasa Inggris seperti ujian Cambridge: <i>fraction of an amount</i>, <i>equivalent fractions</i>, pecahan ↔ persen, mengarsir kotak 100, membandingkan, dan soal cerita. Ada tombol 🔊 dan 🇮🇩 di setiap soal.
                     </p>
+                    <a href="fractions.html" class="inline-block mt-3 px-4 py-2 rounded-xl bg-emerald-50 border-2 border-emerald-200 text-emerald-800 font-bold text-sm">🧁 Belajar lengkap sesuai kisi-kisi: Fractions &amp; Percentages →</a>
                 </div>
 
                 <!-- Ringkasan Setting Aktif -->
@@ -814,6 +815,8 @@
                             <option value="to_pct">Pecahan ke Persen</option>
                             <option value="to_frac">Persen ke Pecahan</option>
                             <option value="grid">Arsir Kotak 100</option>
+                            <option value="of_amount">Pecahan dari Jumlah (3/4 of 20)</option>
+                            <option value="equivalent">Pecahan Senilai</option>
                         </select>
                     </div>
                 </div>
@@ -1625,18 +1628,80 @@
             const denPool = getDenominatorPool();
             const questions = [];
 
+            // Soal ditulis dalam bahasa Inggris seperti ujian Cambridge, dengan terjemahan kecil di bawahnya
             const storyTemplates = [
-                { text: (n, d) => `Baterai tablet Budi tersisa <b>${n}/${d}</b> bagian. Berapa persen sisa baterai tablet Budi?` },
-                { text: (n, d) => `Toko mainan memberi diskon <b>${n}/${d}</b> dari harga robot. Berapa persen diskonnya?` },
-                { text: (n, d) => `Siti sudah membaca <b>${n}/${d}</b> bagian dari buku ceritanya. Berapa persen buku yang sudah dibaca?` }
+                { text: (n, d) => `Budi's tablet battery has <b>${n}/${d}</b> left. What percentage of the battery is left?`,
+                  id: (n, d) => `Baterai tablet Budi tersisa ${n}/${d}. Berapa persen sisa baterainya?` },
+                { text: (n, d) => `A toy shop gives a discount of <b>${n}/${d}</b> of the price. What percentage is the discount?`,
+                  id: (n, d) => `Toko mainan memberi diskon ${n}/${d} dari harga. Berapa persen diskonnya?` },
+                { text: (n, d) => `Siti has read <b>${n}/${d}</b> of her storybook. What percentage of the book has she read?`,
+                  id: (n, d) => `Siti sudah membaca ${n}/${d} bukunya. Berapa persen yang sudah dibaca?` }
             ];
+            const idLine = (t) => `<p class="q-id text-sm text-amber-700 font-semibold mt-1">🇮🇩 ${t}</p>`;
 
             for (let i = 0; i < count; i++) {
                 // Tentukan tipe soal
                 let qType = preferredType;
                 if (preferredType === 'mixed') {
-                    const types = ['to_pct', 'to_frac', 'grid', 'compare', 'story'];
+                    const types = ['to_pct', 'of_amount', 'to_frac', 'equivalent', 'grid', 'compare', 'story'];
                     qType = types[i % types.length];
+                }
+
+                if (qType === 'of_amount') {
+                    // Pecahan dari suatu jumlah (unit 7 kisi-kisi): 3/4 of 20
+                    const dens = [2, 3, 4, 5, 10];
+                    const d = dens[Math.floor(Math.random() * dens.length)];
+                    const n = Math.floor(Math.random() * (d - 1)) + 1;
+                    const each = Math.floor(Math.random() * 9) + 2;
+                    const total = d * each;
+                    const ans = n * each;
+                    const items = [['sweets', 'permen'], ['stickers', 'stiker'], ['marbles', 'kelereng'], ['apples', 'apel']];
+                    const it = items[i % items.length];
+                    const dist = new Set();
+                    [each, total - ans, ans + each, n + d, total / n].forEach((v) => {
+                        if (Number.isInteger(v) && v > 0 && v !== ans && dist.size < 3) dist.add(v);
+                    });
+                    while (dist.size < 3) {
+                        const v = ans + (Math.floor(Math.random() * 6) + 1) * (Math.random() > 0.5 ? 1 : -1);
+                        if (v > 0 && v !== ans) dist.add(v);
+                    }
+                    questions.push({
+                        type: 'FRACTION OF AN AMOUNT',
+                        promptHTML: `<p class="text-lg sm:text-xl font-semibold text-slate-700 leading-relaxed">There are <b>${total}</b> ${it[0]}. Mia takes <b>${n}/${d}</b> of them. How many ${it[0]} does Mia take?</p>`
+                            + idLine(`Ada ${total} ${it[1]}. Mia mengambil ${n}/${d} bagiannya. Berapa ${it[1]} yang diambil Mia?`),
+                        speakText: `There are ${total} ${it[0]}. Mia takes ${n} ${d === 2 ? 'half' : d === 3 ? 'third' : d === 4 ? 'quarter' : d === 5 ? 'fifth' : 'tenth'}${n > 1 ? 's' : ''} of them. How many ${it[0]} does Mia take?`,
+                        correctAnswer: `${ans}`,
+                        options: shuffleArray([`${ans}`, ...Array.from(dist).map(String)]),
+                        hint: `Bagi dulu dengan penyebut: ${total} ÷ ${d} = ${each}. Lalu kali pembilang: ${each} × ${n} = ${ans}.`
+                    });
+                    continue;
+                }
+
+                if (qType === 'equivalent') {
+                    // Pecahan senilai (equivalent fractions)
+                    const bases = [[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [1, 5], [2, 5]];
+                    const [bn, bd] = bases[Math.floor(Math.random() * bases.length)];
+                    const k = Math.floor(Math.random() * 3) + 2;
+                    const correct = `${bn * k}/${bd * k}`;
+                    const dist = new Set([`${bn + k}/${bd + k}`, `${bn * k}/${bd + k}`, `${bn}/${bd * k}`, `${bn + 1}/${bd * k}`]);
+                    dist.delete(correct);
+                    const notEquiv = (s) => { const [a, b] = s.split('/').map(Number); return a > 0 && a * bd !== b * bn; };
+                    const opts = Array.from(dist).filter(notEquiv).slice(0, 3);
+                    for (let r = 1; opts.length < 3 && r < 10; r++) {
+                        const cand = `${bn * k + r}/${bd * k}`;
+                        if (notEquiv(cand) && !opts.includes(cand)) opts.push(cand);
+                    }
+                    questions.push({
+                        type: 'EQUIVALENT FRACTIONS',
+                        promptHTML: `<div class="text-lg font-bold text-slate-600">Which fraction is <u>equivalent</u> to</div>
+                                     <div class="frac text-5xl sm:text-6xl text-sky-700 my-2"><span class="frac-num">${bn}</span><span class="frac-den">${bd}</span></div>`
+                            + idLine(`Pecahan mana yang senilai dengan ${bn}/${bd}?`),
+                        speakText: `Which fraction is equivalent to ${bn} over ${bd}?`,
+                        correctAnswer: correct,
+                        options: shuffleArray([correct, ...opts]),
+                        hint: `Kalikan pembilang DAN penyebut dengan angka yang sama: ${bn}×${k} / ${bd}×${k} = ${correct}.`
+                    });
+                    continue;
                 }
 
                 // Pilih penyebut yang menghasilkan persen bulat jika level basic/medium
@@ -1652,11 +1717,12 @@
                     const options = shuffleArray([`${pct}%`, ...distractors.map(x => `${x}%`)]);
 
                     questions.push({
-                        type: isStory ? 'SOAL CERITA' : 'UBAH KE PERSEN',
+                        type: isStory ? 'WORD PROBLEM' : 'FRACTION → PERCENTAGE',
                         promptHTML: isStory
-                            ? `<p class="text-lg sm:text-xl font-semibold text-slate-700 leading-relaxed">${story.text(num, den)}</p>`
-                            : `<div class="text-lg font-bold text-slate-600">Ubahlah pecahan berikut menjadi persen:</div>
-                               <div class="frac text-5xl sm:text-6xl text-sky-700 my-2"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></div>`,
+                            ? `<p class="text-lg sm:text-xl font-semibold text-slate-700 leading-relaxed">${story.text(num, den)}</p>` + idLine(story.id(num, den))
+                            : `<div class="text-lg font-bold text-slate-600">Write this fraction as a percentage:</div>
+                               <div class="frac text-5xl sm:text-6xl text-sky-700 my-2"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></div>` + idLine('Ubah pecahan ini menjadi persen.'),
+                        speakText: isStory ? story.text(num, den).replace(/<[^>]+>/g, '').replace(`${num}/${den}`, `${num} over ${den}`) : `Write ${num} over ${den} as a percentage.`,
                         correctAnswer: `${pct}%`,
                         options,
                         targetPct: pct,
@@ -1682,9 +1748,10 @@
                     }
 
                     questions.push({
-                        type: 'PERSEN KE PECAHAN',
-                        promptHTML: `<div class="text-lg font-bold text-slate-600">Bentuk pecahan paling sederhana dari persen ini adalah:</div>
-                                     <div class="font-display text-5xl sm:text-6xl font-bold text-purple-600 my-2">${fPct}%</div>`,
+                        type: 'PERCENTAGE → FRACTION',
+                        promptHTML: `<div class="text-lg font-bold text-slate-600">Write this percentage as a fraction in its simplest form:</div>
+                                     <div class="font-display text-5xl sm:text-6xl font-bold text-purple-600 my-2">${fPct}%</div>` + idLine('Tulis persen ini sebagai pecahan paling sederhana.'),
+                        speakText: `Write ${fPct} percent as a fraction in its simplest form.`,
                         correctAnswer: correctFrac,
                         options: shuffleArray([correctFrac, ...Array.from(distSet)]),
                         targetPct: fPct,
@@ -1696,9 +1763,10 @@
                     const steps = [10, 20, 25, 30, 40, 50, 60, 70, 75, 80, 90];
                     const target = steps[Math.floor(Math.random() * steps.length)];
                     questions.push({
-                        type: 'ARSIR KOTAK 100',
+                        type: 'SHADE THE HUNDRED SQUARE',
                         isGridQuestion: true,
-                        promptHTML: `<div class="text-lg sm:text-xl font-bold text-slate-700">Warnai tepat <span class="text-2xl font-display text-emerald-600 underline">${target}%</span> pada kotak seratus di bawah!</div>`,
+                        promptHTML: `<div class="text-lg sm:text-xl font-bold text-slate-700">Shade <span class="text-2xl font-display text-emerald-600 underline">${target}%</span> of the hundred square.</div>` + idLine(`Warnai tepat ${target}% pada kotak seratus.`),
+                        speakText: `Shade ${target} percent of the hundred square.`,
                         correctAnswer: target,
                         targetPct: target,
                         fracStr: `${target}/100`,
@@ -1720,9 +1788,12 @@
                     else if (actualPct > comparedPct) symbol = '>';
 
                     questions.push({
-                        type: 'BANDINGKAN UKURAN',
+                        type: 'COMPARE',
+                        speakText: `Write less than, equals, or greater than. ${cNum} over ${cDen}, and ${comparedPct} percent.`,
                         promptHTML: `
-                            <div class="text-base sm:text-lg font-bold text-slate-600 mb-3">Pilih tanda perbandingan yang tepat (<, =, atau >):</div>
+                            <div class="text-base sm:text-lg font-bold text-slate-600 mb-1">Write &lt;, = or &gt; to make this correct.</div>
+                            ${idLine('Pilih tanda perbandingan yang tepat (<, =, atau >).')}
+                            <div class="mb-3"></div>
                             <div class="flex items-center justify-center gap-6 sm:gap-10">
                                 <div class="frac text-4xl sm:text-5xl text-sky-700 bg-sky-50 px-5 py-3 rounded-2xl border-2 border-sky-200">
                                     <span class="frac-num">${cNum}</span><span class="frac-den">${cDen}</span>
@@ -1768,6 +1839,22 @@
                 return `Trik Cepat: Sahabat ${den} adalah ${mult} (karena ${den} × ${mult} = 100). Tinggal hitung ${num} × ${mult} = ${pct}%!`;
             }
             return `Hitung (${num} ÷ ${den}) × 100 ≈ ${pct}%.`;
+        }
+
+        // Baca soal (bahasa Inggris) & terjemahan
+        let quizShowId = false;
+        function toggleQuizId() {
+            quizShowId = !quizShowId;
+            document.querySelectorAll('#quiz-question-content .q-id').forEach((el) => { el.hidden = !quizShowId; });
+        }
+        function speakQuizQuestion() {
+            const q = appState.quiz.questions[appState.quiz.currentIdx];
+            if (!q || !('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(q.speakText || '');
+            u.lang = 'en-GB';
+            u.rate = 0.85;
+            window.speechSynthesis.speak(u);
         }
 
         function shuffleArray(arr) {
@@ -1819,7 +1906,12 @@
             document.getElementById('quiz-feedback-area').classList.add('hidden');
 
             document.getElementById('quiz-question-type-badge').textContent = q.type;
-            document.getElementById('quiz-question-content').innerHTML = q.promptHTML;
+            document.getElementById('quiz-question-content').innerHTML = q.promptHTML +
+                `<div class="flex justify-center gap-2 pt-1">
+                    <button onclick="speakQuizQuestion()" class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold text-xs">🔊 Listen</button>
+                    <button onclick="toggleQuizId()" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-xs">🇮🇩 Terjemahan</button>
+                 </div>`;
+            document.querySelectorAll('#quiz-question-content .q-id').forEach((el) => { el.hidden = !quizShowId; });
 
             // Render Area Jawaban
             const ansArea = document.getElementById('quiz-answer-area');
