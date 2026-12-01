@@ -56,7 +56,11 @@
     return a;
   }
   function norm(s) {
-    return String(s).toLowerCase().replace(/<[^>]*>/g, '').replace(/[.!?]+$/, '').replace(/\s+/g, ' ').trim();
+    return String(s).toLowerCase().replace(/<[^>]*>/g, '')
+      .replace(/[\u2212\u2013]/g, '-')                 // minus unicode -> -
+      .replace(/[\u00a0\u2009\u202f]/g, ' ')           // spasi tipis -> spasi
+      .replace(/(\d)[ ,](?=\d{3}\b)/g, '$1')           // 4 725 / 4,725 -> 4725
+      .replace(/[.!?]+$/, '').replace(/\s+/g, ' ').trim();
   }
   function stripHtml(s) { return String(s).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(); }
 

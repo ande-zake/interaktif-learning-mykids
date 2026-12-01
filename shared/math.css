@@ -1,0 +1,76 @@
+/* Gaya widget matematika bersama (shared/math-widgets.js) */
+
+.pm-btn {
+  font: inherit; font-weight: bold; font-size: 15px;
+  min-height: 48px; padding: 8px 14px;
+  border-radius: 14px; border: 3px solid var(--line); background: #FFFFFF;
+  cursor: pointer; touch-action: manipulation;
+}
+.pm-btn.on { background: var(--accent); border-color: var(--accent-dark); color: #FFFFFF; }
+.widget > .btn { display: block; margin: 10px auto 0; }
+.pv-target { background: #FFFBEB; border: 3px solid #FCD34D; border-radius: 14px; padding: 8px 12px; font-size: 17px; margin-bottom: 10px; text-align: center; }
+
+/* garis bilangan */
+.nl-svg { width: 100%; background: #FFFFFF; border-radius: 16px; }
+.nl-axis { stroke: #334155; stroke-width: 3; }
+.nl-tick { stroke: #334155; stroke-width: 2; }
+.nl-num { font-size: 15px; text-anchor: middle; fill: #334155; font-weight: bold; font-family: inherit; }
+.nl-num.zero { fill: #DC2626; }
+.nl-mark { fill: #2563EB; }
+.nl-mark-t { font-size: 14px; text-anchor: middle; fill: #1D4ED8; font-weight: bold; font-family: inherit; }
+.nl-hl { fill: none; stroke: #F59E0B; stroke-width: 4; }
+.nl-jump { fill: none; stroke: #F97316; stroke-width: 3; stroke-dasharray: 400; stroke-dashoffset: 400; animation: nl-draw 0.6s forwards; }
+.nl-jump-t { font-size: 15px; text-anchor: middle; fill: #C2410C; font-weight: bold; opacity: 0; animation: nl-fade 0.4s forwards; font-family: inherit; }
+.nl-cap { text-align: center; font-weight: bold; margin: 6px 0 0; }
+@keyframes nl-draw { to { stroke-dashoffset: 0; } }
+@keyframes nl-fade { to { opacity: 1; } }
+
+/* nilai tempat */
+.pv-chart { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.pv-col { background: #FFFFFF; border-radius: 16px; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; gap: 4px; border: 3px solid var(--line); }
+.pv-Th { border-color: #FCA5A5; } .pv-H { border-color: #FCD34D; } .pv-T { border-color: #86EFAC; } .pv-O { border-color: #93C5FD; }
+.pv-head { font-weight: bold; font-size: 20px; text-align: center; line-height: 1.1; }
+.pv-head small { display: block; font-size: 11px; font-weight: normal; color: var(--ink-soft); }
+.pv-btn { width: 56px; height: 44px; border-radius: 12px; border: 3px solid var(--line); background: #F8FAFC; font-size: 18px; cursor: pointer; touch-action: manipulation; }
+.pv-digit { font-size: 40px; font-weight: bold; }
+.pv-dots { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; min-height: 34px; max-width: 70px; }
+.pv-dots i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+.pv-Th .pv-dots i { background: #EF4444; } .pv-H .pv-dots i { background: #F59E0B; } .pv-T .pv-dots i { background: #22C55E; } .pv-O .pv-dots i { background: #3B82F6; }
+.pv-info { text-align: center; margin-top: 10px; }
+.pv-num { font-size: 38px; font-weight: bold; letter-spacing: 1px; }
+.pv-exp { font-size: 18px; color: var(--ink-soft); }
+.pv-ok { margin-top: 6px; color: #15803D; font-weight: bold; }
+
+/* ×10 */
+.tt-table { display: grid; grid-template-columns: repeat(4, 64px); gap: 4px; justify-content: center; }
+.tt-h { text-align: center; font-weight: bold; background: var(--accent-soft); border-radius: 10px; padding: 4px; }
+.tt-d { height: 64px; background: #FFFFFF; border: 3px solid var(--line); border-radius: 12px; font-size: 34px; font-weight: bold; display: flex; align-items: center; justify-content: center; }
+.tt-d.left1 { animation: tt-l1 0.5s ease; } .tt-d.left2 { animation: tt-l2 0.6s ease; }
+.tt-d.right1 { animation: tt-r1 0.5s ease; } .tt-d.right2 { animation: tt-r2 0.6s ease; }
+@keyframes tt-l1 { from { transform: translateX(68px); } }
+@keyframes tt-l2 { from { transform: translateX(136px); } }
+@keyframes tt-r1 { from { transform: translateX(-68px); } }
+@keyframes tt-r2 { from { transform: translateX(-136px); } }
+.tt-eq { text-align: center; font-size: 24px; margin: 10px 0; }
+.tt-btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.tt-msg { text-align: center; min-height: 1.5em; font-size: 16px; }
+
+/* termometer */
+.th-wrap { display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.th-svg { width: 130px; }
+.th-tube { fill: #FFFFFF; stroke: #94A3B8; stroke-width: 3; }
+.th-bulb { fill: #EF4444; }
+.th-merc { fill: #EF4444; transition: y 0.3s, height 0.3s; }
+.th-tick { stroke: #475569; stroke-width: 2; }
+.th-num { font-size: 14px; font-weight: bold; fill: #334155; font-family: inherit; }
+.th-num.neg { fill: #2563EB; } .th-num.zero { fill: #DC2626; }
+.th-side { display: flex; flex-direction: column; gap: 10px; min-width: 220px; }
+.th-read { font-size: 30px; text-align: center; }
+.th-read small { display: block; font-size: 14px; color: var(--ink-soft); }
+.th-msg { font-size: 15px; color: #15803D; }
+
+@media (max-width: 600px) {
+  .pv-digit { font-size: 32px; }
+  .pv-btn { width: 46px; }
+  .tt-table { grid-template-columns: repeat(4, 56px); }
+}

@@ -27,7 +27,7 @@ window.TAMAN_MENU = {
         {
           unit: 1, title: 'Numbers and the Number System', emoji: '🧮', examQuestions: 3,
           modules: [
-            { id: 'math/numbers', title: 'Counting, Negative Numbers & Place Value', icon: '🔢', desc: 'Pola bilangan, bilangan negatif, dan nilai tempat.', href: 'math/numbers.html', status: 'soon', maxStars: 3 }
+            { id: 'math/numbers', title: 'Counting, Negative Numbers & Place Value', icon: '🔢', desc: 'Pola bilangan, bilangan negatif, dan nilai tempat.', href: 'math/numbers.html', status: 'ready', maxStars: 3 }
           ]
         },
         {

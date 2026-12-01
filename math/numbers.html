@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Numbers - Matematika Ajaib</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/topic.css">
+  <link rel="stylesheet" href="../shared/math.css">
+</head>
+<body class="math" data-root="../">
+
+  <div class="page">
+    <nav class="top-nav">
+      <a href="index.html" class="nav-btn">⬅️ Menu Matematika</a>
+      <div class="star-pill small">⭐ <span id="topic-stars">0 / 3</span></div>
+    </nav>
+
+    <header class="topic-header">
+      <div class="big-emoji">🔢</div>
+      <div>
+        <h1>Unit 1 · Numbers and the Number System</h1>
+        <p>Place value · × and ÷ by 10 and 100 · rounding · negative numbers · sequences · <b>3 soal ujian</b></p>
+      </div>
+    </header>
+
+    <div class="topic-tabs">
+      <button class="topic-tab active" data-tab="learn">📖 Penjelasan</button>
+      <button class="topic-tab" data-tab="practice">✏️ Latihan</button>
+    </div>
+
+    <section id="tab-learn">
+      <div class="steps">
+
+        <article class="step" data-title="Nilai tempat">
+          <h2>1. Place Value 🏷️</h2>
+          <p>Bilangan 4 angka punya 4 kolom: <span class="en">thousands</span> (ribuan), <span class="en">hundreds</span> (ratusan), <span class="en">tens</span> (puluhan), dan <span class="en">ones</span> (satuan). <b>Nilai sebuah angka bergantung pada posisinya.</b></p>
+          <div data-widget="place-value" data-params='{"target":3507,"gate":true}' data-gate></div>
+          <div class="key-box">
+            💡 3 507 = 3 000 + 500 + 0 + 7. Bentuk ini disebut <span class="en">expanded form</span> (bentuk panjang).<br>
+            🔁 <span class="en">Regrouping</span>: 3 507 juga bisa disebut 35 hundreds + 7 ones, atau 350 tens + 7 ones.
+          </div>
+        </article>
+
+        <article class="step" data-title="× dan ÷ 10, 100">
+          <h2>2. Multiply and Divide by 10 and 100 ✖️</h2>
+          <p>Saat dikali 10, setiap angka <b>bergeser 1 tempat ke kiri</b>. Saat dikali 100, bergeser <b>2 tempat</b>. Kalau dibagi, angkanya bergeser ke <b>kanan</b>.</p>
+          <p><b>Coba tombol × 10 dan × 100!</b></p>
+          <div data-widget="times-ten" data-params='{"start":35,"gate":true}' data-gate></div>
+        </article>
+
+        <article class="step" data-title="Pembulatan">
+          <h2>3. Rounding 🎯</h2>
+          <p><span class="en">Round to the nearest 10</span>: lihat angka satuan. <span class="en">Round to the nearest 100</span>: lihat angka puluhan. Kalau angkanya <b>5 atau lebih</b>, bulatkan <b>ke atas</b>. Kalau 4 atau kurang, bulatkan <b>ke bawah</b>.</p>
+          <div data-widget="number-line" data-params='{"min":3400,"max":3500,"step":50,"minor":10,"marks":[3476],"highlight":3500,"caption":"3 476 → nearest 100 → 3 500 (puluhan 7 ≥ 5)"}'></div>
+          <div class="check" data-gate>
+            <p class="check-q">Round 2 341 to the nearest 100.</p>
+            <button class="check-opt" data-correct>2 300</button>
+            <button class="check-opt" data-hint="Angka puluhannya 4, jadi bulatkan ke BAWAH.">2 400</button>
+            <button class="check-opt" data-hint="Itu pembulatan ke puluhan. Ini diminta ke ratusan.">2 340</button>
+            <p class="check-fb" data-yes="Benar! Puluhan 4 → bulatkan ke bawah → 2 300 👍"></p>
+          </div>
+        </article>
+
+        <article class="step" data-title="Bilangan negatif">
+          <h2>4. Negative Numbers 🥶</h2>
+          <p>Bilangan di bawah nol disebut <span class="en">negative numbers</span> (bilangan negatif), ditulis dengan tanda minus: −1, −2, −3, … Contohnya suhu di musim dingin.</p>
+          <div data-widget="thermometer" data-params='{"start":3,"target":-4,"gate":true}' data-gate></div>
+          <div class="key-box">❄️ −8 lebih kecil (lebih dingin) dari −3. Di garis bilangan, bilangan <b>makin ke kanan makin besar</b>.</div>
+        </article>
+
+        <article class="step" data-title="Barisan">
+          <h2>5. Counting and Sequences 🔁</h2>
+          <p><span class="en">Sequence</span> (barisan) adalah deret bilangan yang mengikuti aturan. Aturan dari satu bilangan ke bilangan berikutnya disebut <span class="en">term-to-term rule</span>.</p>
+          <div data-widget="number-line" data-params='{"min":0,"max":1000,"step":250,"minor":50,"jumps":[[250,400],[400,550],[550,700],[700,850]],"marks":[250,400,550,700,850]}'></div>
+          <div class="check" data-gate>
+            <p class="check-q">250, 400, 550, 700, 850. What is the rule?</p>
+            <button class="check-opt" data-hint="Hitung selisih 400 − 250.">add 100</button>
+            <button class="check-opt" data-correct>add 150</button>
+            <button class="check-opt" data-hint="Bilangannya makin BESAR, jadi bukan dikurangi.">subtract 150</button>
+            <p class="check-fb" data-yes="Tepat! Setiap bilangan +150 👏"></p>
+          </div>
+        </article>
+
+        <article class="step" data-title="Kata kunci">
+          <h2>6. Key Words 📚</h2>
+          <div class="vocab-grid" id="vocab"></div>
+          <div class="key-box">✏️ Sudah siap? Tekan <b>Siap Latihan!</b></div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="tab-practice" hidden>
+      <div id="quiz"></div>
+    </section>
+
+    <p class="footer-note">Cambridge Primary Mathematics Stage 4 · EASE 1 · Unit 1</p>
+  </div>
+
+  <script src="../shared/progress.js"></script>
+  <script src="../shared/topic.js"></script>
+  <script src="../shared/math-widgets.js"></script>
+  <script src="numbers.data.js"></script>
+  <script>
+    TamanTopic.init({
+      id: 'math/numbers',
+      questions: window.TOPIC_QUESTIONS['math/numbers'],
+      quizLength: 12,
+      vocab: [
+        ['digit', 'angka'], ['place value', 'nilai tempat'], ['thousands', 'ribuan'], ['hundreds', 'ratusan'],
+        ['tens', 'puluhan'], ['ones', 'satuan'], ['regroup', 'menyusun ulang'], ['round', 'membulatkan'],
+        ['nearest', 'terdekat'], ['negative number', 'bilangan negatif'], ['temperature', 'suhu'],
+        ['sequence', 'barisan'], ['term', 'suku'], ['rule', 'aturan'], ['greater than', 'lebih besar dari'], ['less than', 'lebih kecil dari']
+      ]
+    });
+  </script>
+</body>
+</html>
