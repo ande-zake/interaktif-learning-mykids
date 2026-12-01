@@ -129,25 +129,25 @@ window.TAMAN_MENU = {
         {
           title: 'Listening', emoji: '🎧', examQuestions: 5,
           modules: [
-            { id: 'english/listening', title: 'Listen & Answer', icon: '🎧', desc: 'Dengarkan cerita pendek Unit 1–5, lalu jawab.', href: 'english/listening.html', status: 'soon', maxStars: 3 }
+            { id: 'english/listening', title: 'Listen & Answer', icon: '🎧', desc: 'Dengarkan cerita pendek Unit 1–5, lalu jawab.', href: 'english/listening.html', status: 'ready', maxStars: 3 }
           ]
         },
         {
           title: 'Vocabulary', emoji: '📚', examQuestions: 5,
           modules: [
-            { id: 'english/vocabulary', title: 'Word Power Unit 1–5', icon: '📚', desc: 'Jobs, landscape, rooms, food adjectives, parts of a book.', href: 'english/vocabulary.html', status: 'soon', maxStars: 3 }
+            { id: 'english/vocabulary', title: 'Word Power Unit 1–5', icon: '📚', desc: 'Jobs, landscape, rooms, food adjectives, parts of a book.', href: 'english/vocabulary.html', status: 'ready', maxStars: 3 }
           ]
         },
         {
           title: 'Reading Comprehension', emoji: '📖', examQuestions: 5,
           modules: [
-            { id: 'english/reading', title: 'Read & Understand', icon: '📖', desc: 'Sports star, planets, eco-house, chocolate, superhero.', href: 'english/reading.html', status: 'soon', maxStars: 3 }
+            { id: 'english/reading', title: 'Read & Understand', icon: '📖', desc: 'Sports star, planets, eco-house, chocolate, superhero.', href: 'english/reading.html', status: 'ready', maxStars: 3 }
           ]
         },
         {
           title: 'Short Writing', emoji: '📝', examQuestions: 5,
           modules: [
-            { id: 'english/writing', title: 'Write It!', icon: '📝', desc: 'Leaflet, fact file, landmark, poem, story & dialogue punctuation.', href: 'english/writing.html', status: 'soon', maxStars: 3 }
+            { id: 'english/writing', title: 'Write It!', icon: '📝', desc: 'Leaflet, fact file, landmark, poem, story & dialogue punctuation.', href: 'english/writing.html', status: 'ready', maxStars: 3 }
           ]
         }
       ]

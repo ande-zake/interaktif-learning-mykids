@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Listening - English Adventure</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/topic.css">
+  <link rel="stylesheet" href="../shared/english.css">
+</head>
+<body class="english" data-root="../">
+
+  <div class="page">
+    <nav class="top-nav">
+      <a href="index.html" class="nav-btn">⬅️ Menu English</a>
+      <div class="star-pill small">⭐ <span id="topic-stars">0 / 3</span></div>
+    </nav>
+
+    <header class="topic-header">
+      <div class="big-emoji">🎧</div>
+      <div>
+        <h1>Listening</h1>
+        <p>School helpers · natural events · breakfast · stories · <b>5 soal ujian</b></p>
+      </div>
+    </header>
+
+    <div class="topic-tabs">
+      <button class="topic-tab active" data-tab="learn">📖 Penjelasan</button>
+      <button class="topic-tab" data-tab="practice">✏️ Latihan</button>
+    </div>
+
+    <section id="tab-learn">
+      <div class="steps">
+
+        <article class="step" data-title="Tips mendengar">
+          <h2>1. Listening Tips 👂</h2>
+          <div class="key-box">
+            1️⃣ <b>Baca pertanyaan dan pilihan jawaban</b> SEBELUM mendengarkan.<br>
+            2️⃣ Tebak kata yang akan kamu dengar: angka? waktu? nama? tempat?<br>
+            3️⃣ Dengarkan pertama kali untuk <b>ide umum</b>, kedua kali untuk <b>detail</b>.<br>
+            4️⃣ Hati-hati jebakan! Semua pilihan bisa disebut, tapi hanya satu yang menjawab pertanyaan.
+          </div>
+          <p>🔊 Pastikan suara iPad menyala. Tekan <b>Listen</b>:</p>
+          <div data-widget="listen-play" data-gate id="w-l1"></div>
+          <div class="check" data-gate>
+            <p class="check-q">What is Mr Brown's job?</p>
+            <button class="check-opt" data-hint="Dengarkan lagi kalimat kedua.">teacher</button>
+            <button class="check-opt" data-correct>caretaker</button>
+            <button class="check-opt" data-hint="Ia merawat taman, tapi itu bukan pekerjaan utamanya.">gardener</button>
+            <p class="check-fb" data-yes="Benar! 'I'm the school caretaker' 🧹"></p>
+          </div>
+        </article>
+
+        <article class="step" data-title="Jebakan">
+          <h2>2. Watch Out for Traps! ⚠️</h2>
+          <p>Dengarkan Lily. Ia menyebut beberapa makanan. Pertanyaannya: makanan apa yang <b>biasanya</b> (usually) ia makan?</p>
+          <div data-widget="listen-play" data-gate id="w-l2"></div>
+          <div class="check" data-gate>
+            <p class="check-q">What does Lily USUALLY have for breakfast?</p>
+            <button class="check-opt" data-hint="Pancake hanya hari Sabtu!">pancakes with honey</button>
+            <button class="check-opt" data-correct>cereal with milk and a banana</button>
+            <button class="check-opt" data-hint="Itu yang dimakan Sam di sekolah.">toast</button>
+            <p class="check-fb" data-yes="Hebat! Kata kuncinya 'usually' 🥣"></p>
+          </div>
+        </article>
+
+        <article class="step" data-title="Cerita">
+          <h2>3. Listening to a Story 📜</h2>
+          <p>Saat mendengarkan cerita, perhatikan: <b>siapa</b>, <b>di mana</b>, <b>apa yang terjadi</b>.</p>
+          <div data-widget="listen-play" data-gate id="w-l3"></div>
+          <div class="check" data-gate>
+            <p class="check-q">Where was the secret cave?</p>
+            <button class="check-opt" data-correct>by the sea</button>
+            <button class="check-opt" data-hint="Peta ditemukan di loteng, tapi guanya bukan di sana.">in the attic</button>
+            <button class="check-opt" data-hint="Dengarkan lagi: 'a secret cave by the …'">in the mountains</button>
+            <p class="check-fb" data-yes="Tepat! 'a secret cave by the sea' 🌊"></p>
+          </div>
+          <div class="key-box">✏️ Di latihan ada 5 rekaman. Tekan <b>Siap Latihan!</b></div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="tab-practice" hidden>
+      <div id="quiz"></div>
+    </section>
+
+    <p class="footer-note">Global English 4 · EASE 1 · Listening (suara dibacakan oleh browser)</p>
+  </div>
+
+  <script src="../shared/progress.js"></script>
+  <script src="../shared/topic.js"></script>
+  <script src="../shared/english-widgets.js"></script>
+  <script src="listening.data.js"></script>
+  <script>
+    function setP(id, obj) { document.getElementById(id).setAttribute('data-params', JSON.stringify(obj)); }
+    setP('w-l1', { text: LISTEN.helper, title: 'Listen: Mr Brown', gate: true });
+    setP('w-l2', { text: LISTEN.breakfast, title: 'Listen: Lily', gate: true });
+    setP('w-l3', { text: LISTEN.story, title: 'Listen: Zara', gate: true });
+    TamanTopic.init({ id: 'english/listening', questions: window.TOPIC_QUESTIONS['english/listening'], quizLength: 10 });
+  </script>
+</body>
+</html>

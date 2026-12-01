@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reading - English Adventure</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/topic.css">
+  <link rel="stylesheet" href="../shared/english.css">
+</head>
+<body class="english" data-root="../">
+
+  <div class="page">
+    <nav class="top-nav">
+      <a href="index.html" class="nav-btn">⬅️ Menu English</a>
+      <div class="star-pill small">⭐ <span id="topic-stars">0 / 3</span></div>
+    </nav>
+
+    <header class="topic-header">
+      <div class="big-emoji">📖</div>
+      <div>
+        <h1>Reading Comprehension</h1>
+        <p>A sports star · planets · an eco-house · chocolate · a superhero · <b>5 soal ujian</b></p>
+      </div>
+    </header>
+
+    <div class="topic-tabs">
+      <button class="topic-tab active" data-tab="learn">📖 Penjelasan</button>
+      <button class="topic-tab" data-tab="practice">✏️ Latihan</button>
+    </div>
+
+    <section id="tab-learn">
+      <div class="steps">
+
+        <article class="step" data-title="Strategi membaca">
+          <h2>1. How to Answer Reading Questions 🔍</h2>
+          <div class="key-box">
+            1️⃣ <b>Baca pertanyaannya dulu</b>, lalu cari kata kuncinya (who? when? where? why?).<br>
+            2️⃣ <b>Scan</b>: cari kata kunci itu di teks.<br>
+            3️⃣ <b>Baca kalimat di sekitarnya</b> dengan teliti. Jawabannya ada di sana!<br>
+            4️⃣ Untuk "<b>Why…?</b>", jawab dengan <i>because…</i> atau <i>to…</i>.<br>
+            5️⃣ Untuk "<b>Find and copy</b>", salin kata persis seperti di teks.
+          </div>
+          <p>Coba baca teks ini. Ketuk kata yang <u>bergaris bawah</u> untuk melihat artinya.</p>
+          <div data-widget="read-tap" id="w-runner"></div>
+          <div class="check" data-gate>
+            <p class="check-q">Where did Maya live?</p>
+            <button class="check-opt" data-hint="Baca lagi kalimat pertama.">in a big city</button>
+            <button class="check-opt" data-correct>in a small village at the bottom of a mountain</button>
+            <button class="check-opt" data-hint="Itu tempat pelatihnya berasal.">near the sea</button>
+            <p class="check-fb" data-yes="Benar! Jawabannya ada di kalimat pertama 🏔️"></p>
+          </div>
+        </article>
+
+        <article class="step" data-title="Arti kata">
+          <h2>2. Words in Context 🧩</h2>
+          <p>Kadang teks <b>menjelaskan</b> arti kata sulit. Cari kalimat dengan "<i>is called</i>", "<i>means</i>", atau kalimat di sekitarnya.</p>
+          <div data-widget="read-tap" id="w-planets"></div>
+          <div class="check" data-gate>
+            <p class="check-q">Which planet takes the longest to orbit the Sun?</p>
+            <button class="check-opt" data-hint="Mercury hanya 88 hari.">Mercury</button>
+            <button class="check-opt" data-hint="Bumi 365 hari.">Earth</button>
+            <button class="check-opt" data-correct>Neptune</button>
+            <p class="check-fb" data-yes="Tepat! Neptune butuh sekitar 165 tahun 🪐"></p>
+          </div>
+        </article>
+
+        <article class="step" data-title="Urutan & instruksi">
+          <h2>3. Order and Instructions 🔢</h2>
+          <p>Di teks yang menjelaskan proses, cari kata urutan: <b>First, Next, Then, Finally</b>.</p>
+          <div data-widget="read-tap" id="w-choc"></div>
+          <div class="check" data-gate>
+            <p class="check-q">What is the LAST step?</p>
+            <button class="check-opt" data-hint="Itu langkah pertama.">The pods are cut from the trees.</button>
+            <button class="check-opt" data-correct>The chocolate is poured into moulds.</button>
+            <button class="check-opt" data-hint="Itu terjadi di tengah proses.">The beans are roasted.</button>
+            <p class="check-fb" data-yes="Benar! Kata 'Finally' menunjukkan langkah terakhir 🍫"></p>
+          </div>
+        </article>
+
+        <article class="step" data-title="Ringkasan">
+          <h2>4. Summary ✅</h2>
+          <div class="key-box">
+            🔍 Baca pertanyaan → cari kata kunci → temukan di teks → baca kalimatnya.<br>
+            ✍️ Jawab dengan kata-kata dari teks.<br>
+            🤔 Pertanyaan pendapat (Do you think…?) tetap butuh <b>alasan dari teks</b>.
+          </div>
+          <div class="key-box">✏️ Di latihan ada 5 teks: sports star, planets, eco-house, chocolate, superhero. Tekan <b>Siap Latihan!</b></div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="tab-practice" hidden>
+      <div id="quiz"></div>
+    </section>
+
+    <p class="footer-note">Global English 4 · EASE 1 · Reading (teks latihan dibuat khusus untuk aplikasi ini)</p>
+  </div>
+
+  <script src="../shared/progress.js"></script>
+  <script src="../shared/topic.js"></script>
+  <script src="../shared/english-widgets.js"></script>
+  <script src="reading.data.js"></script>
+  <script>
+    function tapify(html, words) {
+      Object.keys(words).forEach(function (w) {
+        html = html.replace(new RegExp('\\b' + w + '\\b'), '<span data-w="' + words[w] + '">' + w + '</span>');
+      });
+      return html;
+    }
+    function setP(id, obj) { document.getElementById(id).setAttribute('data-params', JSON.stringify(obj)); }
+    setP('w-runner', { html: tapify(READING.runner.html, { dusty: 'berdebu', steep: 'curam', coach: 'pelatih', nervous: 'gugup', 'gave up': 'menyerah', athlete: 'atlet' }) });
+    setP('w-planets', { html: tapify(READING.planets.html, { centre: 'pusat', travel: 'bergerak', path: 'lintasan', furthest: 'terjauh', fit: 'muat' }) });
+    setP('w-choc', { html: tapify(READING.chocolate.html, { pods: 'buah (polong)', roasted: 'dipanggang', crushed: 'dihancurkan', paste: 'pasta', moulds: 'cetakan', wrapped: 'dibungkus' }) });
+    TamanTopic.init({ id: 'english/reading', questions: window.TOPIC_QUESTIONS['english/reading'], quizLength: 12 });
+  </script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vocabulary - English Adventure</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/topic.css">
+  <link rel="stylesheet" href="../shared/english.css">
+</head>
+<body class="english" data-root="../">
+
+  <div class="page">
+    <nav class="top-nav">
+      <a href="index.html" class="nav-btn">⬅️ Menu English</a>
+      <div class="star-pill small">⭐ <span id="topic-stars">0 / 3</span></div>
+    </nav>
+
+    <header class="topic-header">
+      <div class="big-emoji">📚</div>
+      <div>
+        <h1>Vocabulary · Units 1–5</h1>
+        <p>Jobs & family · space & nature · homes · food · books & people · <b>5 soal ujian</b></p>
+      </div>
+    </header>
+
+    <div class="topic-tabs">
+      <button class="topic-tab active" data-tab="learn">📖 Penjelasan</button>
+      <button class="topic-tab" data-tab="practice">✏️ Latihan</button>
+    </div>
+
+    <section id="tab-learn">
+      <div class="steps">
+        <article class="step" data-title="Unit 1">
+          <h2>Unit 1 · Our Community 🏘️</h2>
+          <p>Kata tentang <b>pekerjaan</b>, <b>keluarga</b>, dan <b>hobi</b>. Ketuk kartu untuk mendengarnya, lalu masukkan ke kotak yang benar.</p>
+          <div data-widget="vocab-u1" data-gate></div>
+          <div class="key-box">😊 Adjectives: <b>friendly</b> (ramah) · <b>helpful</b> (suka menolong) · <b>kind</b> (baik hati) · <b>brave</b> (berani)</div>
+        </article>
+        <article class="step" data-title="Unit 2">
+          <h2>Unit 2 · Earth &amp; Beyond 🪐</h2>
+          <div data-widget="vocab-u2" data-gate></div>
+          <div class="key-box">🔬 Scientific words: <b>gravity</b> (gaya tarik) · <b>astronaut</b> · <b>erupt</b> (meletus) · <b>earthquake</b> (gempa bumi)</div>
+        </article>
+        <article class="step" data-title="Unit 3">
+          <h2>Unit 3 · Homes 🏠</h2>
+          <div data-widget="vocab-u3" data-gate></div>
+          <div class="key-box">🛋️ Adjectives: <b>cosy</b> (nyaman) · <b>spacious</b> (luas) · <b>modern</b> · <b>old-fashioned</b> (kuno)</div>
+        </article>
+        <article class="step" data-title="Unit 4">
+          <h2>Unit 4 · Food 🍫</h2>
+          <p>Kata sifat untuk menggambarkan makanan: <b>rasa</b> (taste) dan <b>tekstur</b> (texture).</p>
+          <div data-widget="vocab-u4" data-gate></div>
+        </article>
+        <article class="step" data-title="Unit 5">
+          <h2>Unit 5 · Adventures 🦸</h2>
+          <div data-widget="vocab-u5" data-gate></div>
+        </article>
+        <article class="step" data-title="Semua kata">
+          <h2>All Key Words 🔊</h2>
+          <div class="vocab-grid" id="vocab"></div>
+          <div class="key-box">✏️ Sudah siap? Tekan <b>Siap Latihan!</b></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="tab-practice" hidden>
+      <div id="quiz"></div>
+    </section>
+
+    <p class="footer-note">Global English 4 · EASE 1 · Vocabulary</p>
+  </div>
+
+  <script src="../shared/progress.js"></script>
+  <script src="../shared/topic.js"></script>
+  <script src="../shared/english-widgets.js"></script>
+  <script src="vocabulary.data.js"></script>
+  <script>
+    TamanTopic.init({
+      id: 'english/vocabulary',
+      questions: window.TOPIC_QUESTIONS['english/vocabulary'],
+      quizLength: 12,
+      vocab: [
+        ['librarian', 'pustakawan'], ['caretaker', 'penjaga gedung'], ['cousin', 'sepupu'], ['helpful', 'suka menolong'],
+        ['orbit', 'orbit / lintasan'], ['volcano', 'gunung berapi'], ['steep', 'curam'], ['telescope', 'teleskop'],
+        ['bungalow', 'rumah satu lantai'], ['attic', 'loteng'], ['cosy', 'nyaman'], ['sour', 'asam'],
+        ['crunchy', 'renyah'], ['juicy', 'berair'], ['illustrator', 'ilustrator'], ['glossary', 'daftar istilah'],
+        ['brave', 'berani'], ['sketch', 'sketsa']
+      ]
+    });
+  </script>
+</body>
+</html>
