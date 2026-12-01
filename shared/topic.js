@@ -610,6 +610,15 @@
         b.addEventListener('click', function () { beep('tap'); showTab(b.getAttribute('data-tab')); });
       });
 
+      // kartu kosakata (opsional): cfg.vocab = [['word', 'arti'], ...] → dirender ke #vocab
+      var vg = $('#vocab');
+      if (vg && cfg.vocab) {
+        cfg.vocab.forEach(function (v) {
+          var vb = el('button', 'vocab', '<div class="w">🔊 ' + v[0] + '</div><div class="t">' + v[1] + '</div>');
+          vb.addEventListener('click', function () { speak(v[0]); });
+          vg.appendChild(vb);
+        });
+      }
       setupSteps(function () { showTab('practice'); });
       updateHeaderStars();
       showTab('learn', true);

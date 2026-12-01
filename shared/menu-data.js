@@ -94,7 +94,7 @@ window.TAMAN_MENU = {
         {
           unit: 2, title: 'Energy', emoji: '⚡', examQuestions: 8,
           modules: [
-            { id: 'science/energy', title: 'Energy Around Us', icon: '⚡', desc: 'Bentuk energi, perpindahan energi, dan energi makhluk hidup.', href: 'science/energy.html', status: 'soon', maxStars: 3 }
+            { id: 'science/energy', title: 'Energy Around Us', icon: '⚡', desc: 'Bentuk energi, perpindahan energi, dan energi makhluk hidup.', href: 'science/energy.html', status: 'ready', maxStars: 3 }
           ]
         },
         {

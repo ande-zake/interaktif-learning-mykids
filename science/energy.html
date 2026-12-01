@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Energy - Science Explorer</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/topic.css">
+  <link rel="stylesheet" href="energy.css">
+</head>
+<body class="science" data-root="../">
+
+  <div class="page">
+    <nav class="top-nav">
+      <a href="index.html" class="nav-btn">⬅️ Menu Science</a>
+      <div class="star-pill small">⭐ <span id="topic-stars">0 / 3</span></div>
+    </nav>
+
+    <header class="topic-header">
+      <div class="big-emoji">⚡</div>
+      <div>
+        <h1>Unit 2 · Energy</h1>
+        <p>Energy around us · energy transfers · energy to the surroundings · energy & living things · <b>8 soal ujian</b></p>
+      </div>
+    </header>
+
+    <div class="topic-tabs">
+      <button class="topic-tab active" data-tab="learn">📖 Penjelasan</button>
+      <button class="topic-tab" data-tab="practice">✏️ Latihan</button>
+    </div>
+
+    <section id="tab-learn">
+      <div class="steps">
+
+        <article class="step" data-title="Energi di sekitar kita">
+          <h2>1. Energy Around Us 🌍</h2>
+          <p><span class="en">Energy</span> (energi) ada di <b>semua benda</b>, dan juga di <span class="en">light</span> (cahaya), <span class="en">sound</span> (bunyi), dan <span class="en">heat</span> (panas). Tanpa energi, <b>tidak ada yang bisa bergerak atau terjadi</b>.</p>
+          <p><b>Cari energinya!</b> Ketuk setiap kartu.</p>
+          <div data-widget="energy-spot" data-params='{"gate":true}' data-gate></div>
+          <div class="key-box">🔋 <span class="en">Stored energy</span> = energi yang disimpan, misalnya di makanan, baterai, dan kayu bakar. Energi ini belum dipakai.</div>
+        </article>
+
+        <article class="step" data-title="Perpindahan energi">
+          <h2>2. Energy Transfers ➜</h2>
+          <p>Energi <b>tidak bisa dibuat</b>, <b>tidak bisa habis</b>, dan <b>tidak bisa dimusnahkan</b>. Energi hanya bisa <span class="en">transferred</span> (dipindahkan) dari satu tempat ke tempat lain.</p>
+          <p><b>Coba 3 alat atau lebih:</b> tekan Start dan lihat ke mana energinya pergi.</p>
+          <div data-widget="energy-chain" data-params='{"gate":true}' data-gate></div>
+        </article>
+
+        <article class="step" data-title="Energi ke lingkungan">
+          <h2>3. Energy Goes to the Surroundings 🌫️</h2>
+          <p>Tidak semua energi berpindah ke tempat yang kita inginkan. Sebagian energi pindah ke <span class="en">surroundings</span> (lingkungan sekitar) sebagai <b>bunyi</b>, <b>cahaya</b>, atau <b>panas</b> (suhu naik).</p>
+          <p><b>Jatuhkan bolanya!</b> Lihat diagram energinya.</p>
+          <div data-widget="bounce" data-params='{"gate":true}' data-gate></div>
+          <div class="check" data-gate>
+            <p class="check-q">Bola akhirnya berhenti. Apa yang terjadi pada energinya?</p>
+            <button class="check-opt" data-hint="Energi tidak pernah musnah! Coba lagi.">It was destroyed</button>
+            <button class="check-opt" data-correct>It was transferred to the surroundings</button>
+            <button class="check-opt" data-hint="Bola tidak menyimpan energi lagi. Coba lagi.">It is still in the ball</button>
+            <p class="check-fb" data-yes="Tepat! Energinya pindah ke lingkungan sebagai bunyi dan panas 🔊♨️"></p>
+          </div>
+        </article>
+
+        <article class="step" data-title="Membaca hasil percobaan">
+          <h2>4. Making a Conclusion 🔬</h2>
+          <p>Ilmuwan melakukan percobaan untuk menjawab sebuah pertanyaan. <span class="en">Conclusion</span> (kesimpulan) adalah jawaban dari pertanyaan itu berdasarkan <span class="en">results</span> (hasil).</p>
+          <div data-widget="results"></div>
+          <div class="check" data-gate>
+            <p class="check-q">Apa kesimpulannya?</p>
+            <button class="check-opt" data-correct>The higher the drop, the higher the bounce</button>
+            <button class="check-opt" data-hint="Lihat angkanya: pantulannya berubah! Coba lagi.">The bounce is always the same</button>
+            <button class="check-opt" data-hint="Saat tinggi jatuh naik, pantulan juga naik. Coba lagi.">The higher the drop, the lower the bounce</button>
+            <p class="check-fb" data-yes="Hebat! Semakin tinggi dijatuhkan, semakin tinggi pantulannya, karena bola punya lebih banyak energi 🏀"></p>
+          </div>
+        </article>
+
+        <article class="step" data-title="Energi makhluk hidup">
+          <h2>5. Energy and Living Things 🌱🐇</h2>
+          <p>Tumbuhan dan hewan butuh energi untuk <b>tumbuh</b>, <b>hidup</b>, dan <b>tetap sehat</b>.</p>
+          <p>🌱 Tumbuhan mendapat energi dari <b>sinar Matahari</b>. 🐇 Hewan mendapat energi dengan <b>memakan tumbuhan atau hewan lain</b>.</p>
+          <p><b>Susun rantai makanan</b> (<span class="en">food chain</span>):</p>
+          <div data-widget="food-chain" data-params='{"chain":0}' data-gate></div>
+        </article>
+
+        <article class="step" data-title="Kata kunci">
+          <h2>6. Key Words 📚</h2>
+          <p>Ketuk kartu untuk mendengar cara membacanya:</p>
+          <div class="vocab-grid" id="vocab"></div>
+          <div class="key-box">✏️ Sudah siap? Tekan <b>Siap Latihan!</b></div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="tab-practice" hidden>
+      <div id="quiz"></div>
+    </section>
+
+    <p class="footer-note">Cambridge Primary Science Stage 4 · EASE 1 · Unit 2 Energy</p>
+  </div>
+
+  <script src="../shared/progress.js"></script>
+  <script src="../shared/topic.js"></script>
+  <script src="energy.data.js"></script>
+  <script>
+    TamanTopic.init({
+      id: 'science/energy',
+      questions: window.TOPIC_QUESTIONS['science/energy'],
+      quizLength: 12,
+      vocab: [
+        ['energy', 'energi'], ['light', 'cahaya'], ['sound', 'bunyi'], ['heat', 'panas'],
+        ['movement', 'gerak'], ['stored energy', 'energi tersimpan'], ['transfer', 'memindahkan'],
+        ['surroundings', 'lingkungan sekitar'], ['useful', 'berguna'], ['destroyed', 'dimusnahkan'],
+        ['electricity', 'listrik'], ['food chain', 'rantai makanan'], ['investigation', 'percobaan'],
+        ['results', 'hasil'], ['conclusion', 'kesimpulan'], ['predict', 'memperkirakan']
+      ]
+    });
+  </script>
+</body>
+</html>
