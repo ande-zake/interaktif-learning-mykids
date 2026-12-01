@@ -337,6 +337,7 @@
       host.appendChild(bar);
 
       var card = el('div', 'quiz-card');
+      card.setAttribute('data-qid', q.id);
       var top = el('div', 'quiz-top');
       top.appendChild(el('span', 'quiz-count', 'Soal ' + (state.idx + 1) + ' / ' + state.list.length));
       var tools = el('div', 'quiz-tools');

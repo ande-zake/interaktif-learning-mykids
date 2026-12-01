@@ -927,4 +927,143 @@
     if (k === 'cuboid') return '<svg viewBox="0 0 180 120" class="net-svg big"><rect x="30" y="35" width="25" height="45"/><rect x="55" y="35" width="50" height="45"/><rect x="105" y="35" width="25" height="45"/><rect x="130" y="35" width="50" height="45"/><rect x="55" y="10" width="50" height="25"/><rect x="55" y="80" width="50" height="25"/></svg>';
     return '';
   };
+
+  /* ================================================================
+     PERSEGI PANJANG: LUAS & KELILING
+     params: { l, w, target: [l, w], unit: 'cm', gate }
+     ================================================================ */
+  function gridShapeSVG(cells, opt) {
+    opt = opt || {};
+    var s = opt.size || 26, mx = opt.cols || 0, my = opt.rows || 0;
+    var set = {};
+    cells.forEach(function (c) { set[c[0] + ',' + c[1]] = 1; mx = Math.max(mx, c[0] + 1); my = Math.max(my, c[1] + 1); });
+    var h = '<svg viewBox="-4 -4 ' + (mx * s + 8) + ' ' + (my * s + 8) + '" class="ag-svg" style="max-width:' + (mx * s + 8) + 'px">';
+    for (var y = 0; y < my; y++) for (var x = 0; x < mx; x++) h += '<rect x="' + x * s + '" y="' + y * s + '" width="' + s + '" height="' + s + '" class="ag-cell' + (set[x + ',' + y] ? ' on' : '') + '"/>';
+    cells.forEach(function (c) {
+      var x = c[0] * s, y = c[1] * s;
+      if (!set[c[0] + ',' + (c[1] - 1)]) h += '<line x1="' + x + '" y1="' + y + '" x2="' + (x + s) + '" y2="' + y + '" class="ag-edge"/>';
+      if (!set[c[0] + ',' + (c[1] + 1)]) h += '<line x1="' + x + '" y1="' + (y + s) + '" x2="' + (x + s) + '" y2="' + (y + s) + '" class="ag-edge"/>';
+      if (!set[(c[0] - 1) + ',' + c[1]]) h += '<line x1="' + x + '" y1="' + y + '" x2="' + x + '" y2="' + (y + s) + '" class="ag-edge"/>';
+      if (!set[(c[0] + 1) + ',' + c[1]]) h += '<line x1="' + (x + s) + '" y1="' + y + '" x2="' + (x + s) + '" y2="' + (y + s) + '" class="ag-edge"/>';
+    });
+    return h + '</svg>';
+  }
+  function perim(cells) {
+    var set = {}, p = 0;
+    cells.forEach(function (c) { set[c[0] + ',' + c[1]] = 1; });
+    cells.forEach(function (c) {
+      [[0, -1], [0, 1], [-1, 0], [1, 0]].forEach(function (d) { if (!set[(c[0] + d[0]) + ',' + (c[1] + d[1])]) p++; });
+    });
+    return p;
+  }
+  window.TamanMath.gridShapeSVG = gridShapeSVG;
+  window.TamanMath.perim = perim;
+
+  W.register('rectangle', function (host, p, api) {
+    var l = p.l || 5, w = p.w || 3, u = p.unit || 'cm', done = false;
+    if (p.target) host.appendChild(el('div', 'pv-target', '🎯 Buat persegi panjang <b>' + p.target[0] + ' ' + u + ' × ' + p.target[1] + ' ' + u + '</b>'));
+    var stage = el('div', 're-stage');
+    host.appendChild(stage);
+    var ctr = el('div', 're-ctr');
+    host.appendChild(ctr);
+    [['length', -1, 0], ['length', 1, 0], ['width', -1, 1], ['width', 1, 1]].forEach(function (b, i) {
+      if (i % 2 === 0) ctr.appendChild(el('span', 're-lab', b[0] === 'length' ? '↔ length' : '↕ width'));
+      var x = el('button', 'pv-btn', b[1] > 0 ? '+' : '−');
+      x.addEventListener('click', function () {
+        if (b[2] === 0) l = Math.max(1, Math.min(10, l + b[1])); else w = Math.max(1, Math.min(7, w + b[1]));
+        render(); api.beep('tap');
+      });
+      ctr.appendChild(x);
+    });
+    var info = el('div', 're-info');
+    host.appendChild(info);
+    function render() {
+      var cells = [];
+      for (var y = 0; y < w; y++) for (var x = 0; x < l; x++) cells.push([x, y]);
+      stage.innerHTML = '<div class="re-top">' + l + ' ' + u + '</div><div class="re-mid"><div class="re-side">' + w + ' ' + u + '</div>' +
+        gridShapeSVG(cells, { size: 30 }) + '<div class="re-side">' + w + ' ' + u + '</div></div><div class="re-top">' + l + ' ' + u + '</div>';
+      info.innerHTML =
+        '<div class="re-row per">🟥 <b>Perimeter</b> (keliling) = ' + l + ' + ' + w + ' + ' + l + ' + ' + w + ' = <b>' + (2 * (l + w)) + ' ' + u + '</b></div>' +
+        '<div class="re-row area">🟦 <b>Area</b> (luas) = ' + l + ' × ' + w + ' = <b>' + (l * w) + ' ' + u + '²</b> <small>(' + (l * w) + ' kotak)</small></div>';
+      if (p.target && l === p.target[0] && w === p.target[1] && !done) {
+        done = true;
+        info.innerHTML += '<div class="pv-ok">🎉 Tepat!</div>';
+        api.beep('good');
+        if (p.gate) api.done();
+      }
+    }
+    render();
+  });
+
+  /* ================================================================
+     GAMBAR BANGUN DI KERTAS BERPETAK (ketuk kotak)
+     params: { target: 8, gate }
+     ================================================================ */
+  W.register('area-grid', function (host, p, api) {
+    var cols = 9, rows = 6, on = {}, done = false;
+    if (p.target) host.appendChild(el('div', 'pv-target', '🎯 Warnai kotak untuk membuat bangun dengan <b>area = ' + p.target + ' squares</b>'));
+    var grid = el('div', 'ag-grid');
+    grid.style.gridTemplateColumns = 'repeat(' + cols + ', 1fr)';
+    host.appendChild(grid);
+    var info = el('div', 're-info');
+    host.appendChild(info);
+    var clear = el('button', 'btn ghost', '🧽 Hapus');
+    host.appendChild(clear);
+    for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) (function (x, y) {
+      var c = el('button', 'ag-btn');
+      c.addEventListener('click', function () {
+        var k = x + ',' + y;
+        if (on[k]) delete on[k]; else on[k] = [x, y];
+        c.classList.toggle('on', !!on[k]);
+        render(); api.beep('tap');
+      });
+      grid.appendChild(c);
+    })(x, y);
+    clear.addEventListener('click', function () { on = {}; Array.prototype.forEach.call(grid.children, function (c) { c.classList.remove('on'); }); render(); });
+    function render() {
+      var cells = Object.keys(on).map(function (k) { return on[k]; });
+      var a = cells.length, pr = perim(cells);
+      info.innerHTML = '<div class="re-row area">🟦 Area = <b>' + a + '</b> squares</div><div class="re-row per">🟥 Perimeter = <b>' + pr + '</b> units <small>(hitung sisi luar kotak)</small></div>';
+      if (p.target && a === p.target && !done) {
+        done = true;
+        info.innerHTML += '<div class="pv-ok">🎉 Area ' + a + '! Coba ubah bentuknya: area tetap ' + a + ', tapi perimeternya bisa berubah!</div>';
+        api.beep('good');
+        if (p.gate) api.done();
+      }
+    }
+    render();
+  });
+
+  /* ================================================================
+     MEMPERKIRAKAN LUAS (kotak penuh & setengah)
+     ================================================================ */
+  var LEAF = { full: [[2, 1], [3, 1], [1, 2], [2, 2], [3, 2], [4, 2], [2, 3], [3, 3]], half: [[1, 1], [4, 1], [1, 3], [4, 3]], cols: 6, rows: 5 };
+  function estimateSVG(show) {
+    var s = 30, h = '<svg viewBox="-2 -2 ' + (LEAF.cols * s + 4) + ' ' + (LEAF.rows * s + 4) + '" class="ag-svg" style="max-width:260px">';
+    for (var y = 0; y < LEAF.rows; y++) for (var x = 0; x < LEAF.cols; x++) h += '<rect x="' + x * s + '" y="' + y * s + '" width="' + s + '" height="' + s + '" class="ag-cell"/>';
+    h += '<path d="M30,75 C30,24 90,21 150,36 C156,72 153,114 90,120 C60,123 30,108 30,75 Z" class="es-leaf"/>';
+    if (show) {
+      LEAF.full.forEach(function (c) { h += '<rect x="' + c[0] * s + '" y="' + c[1] * s + '" width="' + s + '" height="' + s + '" class="es-full"/><text x="' + (c[0] * s + s / 2) + '" y="' + (c[1] * s + s / 2 + 5) + '" class="es-t">1</text>'; });
+      LEAF.half.forEach(function (c) { h += '<rect x="' + c[0] * s + '" y="' + c[1] * s + '" width="' + s + '" height="' + s + '" class="es-half"/><text x="' + (c[0] * s + s / 2) + '" y="' + (c[1] * s + s / 2 + 5) + '" class="es-t">&#189;</text>'; });
+    }
+    return h + '</svg>';
+  }
+  window.TamanMath.estimateSVG = estimateSVG;
+  W.register('area-estimate', function (host, p, api) {
+    var stage = el('div', 're-stage');
+    host.appendChild(stage);
+    stage.innerHTML = estimateSVG(false);
+    var btn = el('button', 'btn primary', '🔍 Count the squares');
+    host.appendChild(btn);
+    var info = el('div', 're-info');
+    host.appendChild(info);
+    btn.addEventListener('click', function () {
+      stage.innerHTML = estimateSVG(true);
+      info.innerHTML = '<div class="re-row area">🟩 Kotak penuh (atau lebih dari setengah) = <b>' + LEAF.full.length + '</b></div>' +
+        '<div class="re-row">🟨 Kira-kira setengah = <b>' + LEAF.half.length + '</b> → ' + LEAF.half.length + ' ÷ 2 = <b>' + LEAF.half.length / 2 + '</b></div>' +
+        '<div class="re-row per">Area ≈ ' + LEAF.full.length + ' + ' + LEAF.half.length / 2 + ' = <b>' + (LEAF.full.length + LEAF.half.length / 2) + ' squares</b> (perkiraan)</div>';
+      api.beep('good');
+      if (p.gate) api.done();
+    });
+  });
 })();

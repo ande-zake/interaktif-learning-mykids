@@ -70,7 +70,7 @@ window.TAMAN_MENU = {
         {
           unit: 14, title: 'Area and Perimeter', emoji: '📐', examQuestions: 3,
           modules: [
-            { id: 'math/area-perimeter', title: 'Area & Perimeter', icon: '📐', desc: 'Keliling dan luas persegi panjang.', href: 'math/area-perimeter.html', status: 'soon', maxStars: 3 }
+            { id: 'math/area-perimeter', title: 'Area & Perimeter', icon: '📐', desc: 'Keliling dan luas persegi panjang.', href: 'math/area-perimeter.html', status: 'ready', maxStars: 3 }
           ]
         }
       ]

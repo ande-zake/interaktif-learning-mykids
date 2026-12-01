@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Area and Perimeter - Matematika Ajaib</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/topic.css">
+  <link rel="stylesheet" href="../shared/math.css">
+</head>
+<body class="math" data-root="../">
+
+  <div class="page">
+    <nav class="top-nav">
+      <a href="index.html" class="nav-btn">⬅️ Menu Matematika</a>
+      <div class="star-pill small">⭐ <span id="topic-stars">0 / 3</span></div>
+    </nav>
+
+    <header class="topic-header">
+      <div class="big-emoji">📐</div>
+      <div>
+        <h1>Unit 14 · Area and Perimeter</h1>
+        <p>Perimeter · area · rectangles · shapes on squared paper · estimating · <b>3 soal ujian</b></p>
+      </div>
+    </header>
+
+    <div class="topic-tabs">
+      <button class="topic-tab active" data-tab="learn">📖 Penjelasan</button>
+      <button class="topic-tab" data-tab="practice">✏️ Latihan</button>
+    </div>
+
+    <section id="tab-learn">
+      <div class="steps">
+
+        <article class="step" data-title="Keliling">
+          <h2>1. Perimeter 🟥</h2>
+          <p><span class="en">Perimeter</span> (keliling) = <b>jarak di sekeliling tepi</b> bangun. Jumlahkan semua sisinya. Satuannya <b>cm</b> atau <b>m</b>.</p>
+          <div data-widget="rectangle" data-params='{"l":5,"w":3}'></div>
+          <div class="key-box">Perimeter of a rectangle = length + width + length + width</div>
+          <div class="check" data-gate>
+            <p class="check-q">A rectangle is 6 cm by 2 cm. What is the perimeter?</p>
+            <button class="check-opt" data-hint="Itu luasnya. Keliling = 6 + 2 + 6 + 2.">12 cm</button>
+            <button class="check-opt" data-correct>16 cm</button>
+            <button class="check-opt" data-hint="Jangan lupa, ada DUA panjang dan DUA lebar.">8 cm</button>
+            <p class="check-fb" data-yes="Benar! 6 + 2 + 6 + 2 = 16 cm 🟥"></p>
+          </div>
+        </article>
+
+        <article class="step" data-title="Luas">
+          <h2>2. Area 🟦</h2>
+          <p><span class="en">Area</span> (luas) = <b>banyaknya persegi</b> yang menutupi bagian dalam bangun. Untuk persegi panjang: <b>area = length × width</b>. Satuannya <b>cm²</b> (centimetre persegi).</p>
+          <div data-widget="rectangle" data-params='{"l":3,"w":2,"target":[6,4],"gate":true}' data-gate></div>
+        </article>
+
+        <article class="step" data-title="Kertas berpetak">
+          <h2>3. Shapes on Squared Paper ✏️</h2>
+          <p>Bangun yang bukan persegi panjang? Hitung kotaknya untuk luas, dan hitung sisi luarnya untuk keliling.</p>
+          <div data-widget="area-grid" data-params='{"target":8,"gate":true}' data-gate></div>
+          <div class="key-box">💡 Bangun dengan <b>luas sama</b> bisa punya <b>keliling berbeda</b>! Contoh: 2 × 3 (P = 10) dan 1 × 6 (P = 14), keduanya luasnya 6.</div>
+        </article>
+
+        <article class="step" data-title="Memperkirakan luas">
+          <h2>4. Estimating Area 🍃</h2>
+          <p>Untuk bangun melengkung, kita <span class="en">estimate</span> (memperkirakan): hitung kotak <b>penuh</b>, lalu <b>dua kotak setengah = satu kotak</b>.</p>
+          <div data-widget="area-estimate" data-params='{"gate":true}' data-gate></div>
+        </article>
+
+        <article class="step" data-title="Kata kunci">
+          <h2>5. Key Words 📚</h2>
+          <div class="vocab-grid" id="vocab"></div>
+          <div class="key-box">✏️ Sudah siap? Tekan <b>Siap Latihan!</b></div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="tab-practice" hidden>
+      <div id="quiz"></div>
+    </section>
+
+    <p class="footer-note">Cambridge Primary Mathematics Stage 4 · EASE 1 · Unit 14</p>
+  </div>
+
+  <script src="../shared/progress.js"></script>
+  <script src="../shared/topic.js"></script>
+  <script src="../shared/math-widgets.js"></script>
+  <script src="area-perimeter.data.js"></script>
+  <script>
+    TamanTopic.init({
+      id: 'math/area-perimeter',
+      questions: window.TOPIC_QUESTIONS['math/area-perimeter'],
+      quizLength: 12,
+      vocab: [
+        ['area', 'luas'], ['perimeter', 'keliling'], ['length', 'panjang'], ['width', 'lebar'],
+        ['square centimetre (cm²)', 'sentimeter persegi'], ['rectangle', 'persegi panjang'], ['square', 'persegi'],
+        ['estimate', 'memperkirakan'], ['squared paper', 'kertas berpetak'], ['around', 'sekeliling'], ['inside', 'di dalam'], ['fence', 'pagar']
+      ]
+    });
+  </script>
+</body>
+</html>
