@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Living Things - Science Explorer</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/topic.css">
+  <link rel="stylesheet" href="living-things.css">
+</head>
+<body class="science" data-root="../">
+
+  <div class="page">
+    <nav class="top-nav">
+      <a href="index.html" class="nav-btn">⬅️ Menu Science</a>
+      <div class="star-pill small">⭐ <span id="topic-stars">0 / 3</span></div>
+    </nav>
+
+    <header class="topic-header">
+      <div class="big-emoji">🦴</div>
+      <div>
+        <h1>Unit 1 · Living Things</h1>
+        <p>Bones & skeletons · muscles & movement · vertebrates · medicines & germs · <b>9 soal ujian</b></p>
+      </div>
+    </header>
+
+    <div class="topic-tabs">
+      <button class="topic-tab active" data-tab="learn">📖 Penjelasan</button>
+      <button class="topic-tab" data-tab="practice">✏️ Latihan</button>
+    </div>
+
+    <!-- ===================== PENJELASAN ===================== -->
+    <section id="tab-learn">
+      <div class="steps">
+
+        <article class="step" data-title="Tulang tubuh">
+          <h2>1. Bones of the Body 🦴</h2>
+          <p>Di dalam tubuhmu ada lebih dari 200 tulang! Semua tulang bersama-sama disebut <span class="en">skeleton</span> (kerangka). Ada 7 tulang penting yang harus kamu hafal untuk ujian.</p>
+          <p><b>Ayo main!</b> Cari tulang yang disebut, lalu ketuk di gambar. Kalau salah, kamu akan diberi tahu nama tulang yang kamu ketuk.</p>
+          <div data-widget="skeleton" data-params='{"mode":"game"}' data-gate></div>
+        </article>
+
+        <article class="step" data-title="Tugas kerangka">
+          <h2>2. Why do we need a skeleton? 🤔</h2>
+          <p>Kerangka punya <b>3 tugas</b> (<span class="en">jobs</span>):</p>
+          <div class="key-box">
+            🏛️ <b>Support</b> (menopang): menahan tubuh tetap tegak dan memberi bentuk. Tanpa kerangka, tubuh kita lemas seperti jeli!<br>
+            🛡️ <b>Protect</b> (melindungi): melindungi organ lunak yang penting.<br>
+            🏃 <b>Movement</b> (bergerak): bersama otot, kerangka membuat kita bisa bergerak.
+          </div>
+          <p><b>Sortir:</b> organ mana yang dilindungi oleh tulang yang mana?</p>
+          <div data-widget="sort-protect" data-gate></div>
+        </article>
+
+        <article class="step" data-title="Otot & gerak">
+          <h2>3. Muscles and Movement 💪</h2>
+          <p>Tulang tidak bisa bergerak sendiri. Tulang digerakkan oleh <span class="en">muscles</span> (otot) yang menempel padanya.</p>
+          <p>Otot hanya bisa <b>menarik</b> (<span class="en">pull</span>). Saat menarik, otot <span class="en">contracts</span> (berkontraksi): menjadi lebih <b>pendek dan gemuk</b>. Saat beristirahat, otot <span class="en">relaxes</span> (mengendur).</p>
+          <p><b>Coba:</b> tekuk lalu luruskan lengannya. Perhatikan otot <b>biceps</b> (atas) dan <b>triceps</b> (bawah)!</p>
+          <div data-widget="muscle-arm" data-params='{"gate":true}' data-gate></div>
+          <div class="check" data-gate>
+            <p class="check-q">Saat kamu menekuk lengan, apa yang terjadi pada biceps?</p>
+            <button class="check-opt" data-correct>It contracts (memendek)</button>
+            <button class="check-opt" data-hint="Itu yang terjadi pada triceps. Coba lagi!">It relaxes (mengendur)</button>
+            <p class="check-fb" data-yes="Benar! Biceps berkontraksi dan menarik lengan bawah ke atas 💪"></p>
+          </div>
+        </article>
+
+        <article class="step" data-title="Jenis kerangka">
+          <h2>4. Vertebrates and Invertebrates 🐟🐌</h2>
+          <p>Hewan yang punya <span class="en">backbone</span> (tulang belakang) disebut <span class="en">vertebrates</span>. Contohnya ikan, katak, ular, burung, kucing, dan kita!</p>
+          <p>Hewan yang <b>tidak</b> punya tulang belakang disebut <span class="en">invertebrates</span>. Contohnya siput, cacing, serangga, laba-laba, dan gurita.</p>
+          <div class="key-box">
+            🦴 <span class="en">Endoskeleton</span> = kerangka di <b>dalam</b> tubuh (manusia, kucing, ikan)<br>
+            🦀 <span class="en">Exoskeleton</span> = kerangka keras di <b>luar</b> tubuh (serangga, laba-laba, kepiting)<br>
+            🪱 Cacing dan gurita tidak punya tulang sama sekali.
+          </div>
+          <p><b>Sortir hewan-hewan ini!</b></p>
+          <div data-widget="sort-backbone" data-gate></div>
+        </article>
+
+        <article class="step" data-title="Obat & kuman">
+          <h2>5. Medicines and Infectious Diseases 💊🦠</h2>
+          <p>Beberapa penyakit disebabkan oleh <span class="en">germs</span> (kuman): <span class="en">viruses</span>, <span class="en">bacteria</span>, jamur (<span class="en">fungi</span>), atau parasit. Penyakit yang bisa menular dari satu orang ke orang lain disebut <span class="en">infectious diseases</span>.</p>
+          <div data-widget="germs"></div>
+          <p><span class="en">Medicines</span> (obat) bisa menyembuhkan <b>beberapa</b> penyakit, tapi harus dipakai dengan <b>aman</b> (<span class="en">safely</span>). Obat yang salah atau terlalu banyak bisa berbahaya!</p>
+          <p><b>Sortir:</b> mana yang aman dan mana yang tidak aman?</p>
+          <div data-widget="sort-medicine" data-gate></div>
+        </article>
+
+        <article class="step" data-title="Model & kata kunci">
+          <h2>6. Models & Key Words 📚</h2>
+          <div class="key-box">
+            🧪 Ilmuwan memakai <span class="en">models</span>, misalnya kerangka plastik di kelas, untuk belajar. Tapi model <b>tidak sama persis</b> dengan aslinya. Tulang asli itu hidup, bisa tumbuh, dan menempel pada otot, sedangkan model plastik tidak.
+          </div>
+          <p>Ketuk kartu untuk mendengar cara membacanya:</p>
+          <div class="vocab-grid" id="vocab"></div>
+          <div class="key-box">✏️ Sudah siap? Tekan <b>Siap Latihan!</b></div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================== LATIHAN ===================== -->
+    <section id="tab-practice" hidden>
+      <div id="quiz"></div>
+    </section>
+
+    <p class="footer-note">Cambridge Primary Science Stage 4 · EASE 1 · Unit 1 Living Things</p>
+  </div>
+
+  <script src="../shared/progress.js"></script>
+  <script src="../shared/topic.js"></script>
+  <script src="living-things.data.js"></script>
+  <script>
+    var VOCAB = [
+      ['skeleton', 'kerangka'], ['bone', 'tulang'], ['skull', 'tengkorak'], ['jaw', 'rahang'],
+      ['ribcage', 'tulang rusuk'], ['spine / backbone', 'tulang belakang'], ['hip bones', 'tulang panggul'],
+      ['support', 'menopang'], ['protect', 'melindungi'], ['muscle', 'otot'],
+      ['contract', 'berkontraksi / memendek'], ['relax', 'mengendur'], ['in pairs', 'berpasangan'],
+      ['vertebrate', 'hewan bertulang belakang'], ['invertebrate', 'hewan tanpa tulang belakang'],
+      ['exoskeleton', 'kerangka luar'], ['germs', 'kuman'], ['infectious disease', 'penyakit menular'],
+      ['medicine', 'obat'], ['dose', 'takaran obat'], ['model', 'model / tiruan']
+    ];
+    var vg = document.getElementById('vocab');
+    VOCAB.forEach(function (v) {
+      var b = document.createElement('button');
+      b.className = 'vocab';
+      b.innerHTML = '<div class="w">🔊 ' + v[0] + '</div><div class="t">' + v[1] + '</div>';
+      b.addEventListener('click', function () { TamanTopic.speak(v[0]); });
+      vg.appendChild(b);
+    });
+
+    TamanTopic.init({
+      id: 'science/living-things',
+      questions: window.TOPIC_QUESTIONS['science/living-things'],
+      quizLength: 12
+    });
+  </script>
+</body>
+</html>

@@ -29,39 +29,6 @@
 .pm-slider { width: 100%; max-width: 420px; height: 44px; accent-color: #EF4444; touch-action: pan-y; }
 .pm-scale { width: 100%; max-width: 420px; display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-soft); }
 
-/* --- sortir --- */
-.sort-help { margin: 0 0 8px; font-weight: bold; color: var(--ink-soft); }
-.sort-tray { display: flex; flex-wrap: wrap; gap: 8px; min-height: 60px; margin-bottom: 12px; }
-.sort-card {
-  display: inline-flex; align-items: center; gap: 6px;
-  font: inherit; font-size: 15px; font-weight: bold;
-  min-height: 52px; padding: 6px 12px;
-  border-radius: 14px; border: 3px solid var(--line); background: #FFFFFF;
-  cursor: pointer; touch-action: manipulation;
-  transition: transform 0.15s;
-}
-.sort-card .e { font-size: 26px; }
-.sort-card.sel { border-color: #F59E0B; background: #FEF3C7; transform: scale(1.06); }
-.sort-card:disabled { cursor: default; opacity: 1; background: #F0FDF4; border-color: #86EFAC; color: var(--ink); }
-.sort-bins { display: grid; gap: 10px; }
-.sort-bin {
-  font: inherit; text-align: center;
-  min-height: 130px; padding: 10px;
-  border-radius: 18px; border: 3px dashed var(--accent, #0FA88E);
-  background: var(--accent-soft, #D5F7EE);
-  cursor: pointer; touch-action: manipulation;
-  display: flex; flex-direction: column; gap: 8px; align-items: center;
-}
-.sort-bin.shake { animation: shake 0.4s; border-color: #F87171; }
-.bin-title { font-weight: bold; font-size: 17px; }
-.bin-title small { font-weight: normal; font-size: 13px; color: var(--ink-soft); }
-.bin-items { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
-.bin-items .sort-card { font-size: 13px; min-height: 40px; padding: 4px 8px; }
-.bin-items .sort-card .e { font-size: 20px; }
-.sort-msg { min-height: 1.4em; font-weight: bold; margin: 10px 0 0; }
-.sort-msg.good { color: #15803D; }
-.sort-msg.bad { color: #B91C1C; }
-
 /* --- tabel sifat --- */
 .st-scroll { overflow-x: auto; }
 .st-table { width: 100%; border-collapse: separate; border-spacing: 4px; font-size: 15px; min-width: 480px; }
@@ -115,6 +82,4 @@
 @media (max-width: 600px) {
   .pm-info { min-width: 0; }
   .pm-state { font-size: 22px; }
-  .sort-bin { min-height: 110px; padding: 8px 4px; }
-  .bin-title { font-size: 15px; }
 }

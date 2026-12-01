@@ -35,3 +35,4 @@ Target environment: Apple iPad (Safari browser) hosted statically on GitHub Page
 - Explanation: `.steps > .step` in Indonesian, key English terms in `<span class="en">`. Gate steps with `.check` mini-questions or widgets (`data-gate`, widget calls `api.done()`).
 - Questions are in ENGLISH (like the real exam) with `qId` translation, `hint`, `help: {widget, params}` reusing explanation widgets, `explain`. Types: mcq, short, essay (model answer + self-check checklist).
 - Scoring: 3 pts no help, 2 with hint, 1 with illustration; module stars 0–3 from best quiz; wrong question ids are stored and repeated.
+- Shared widgets: `TamanWidgets.sort(host, {bins, items, doneText}, api)` (tap card → tap bin) lives in shared/topic.js; register topic presets on top of it. Done topics: science/materials, science/living-things.

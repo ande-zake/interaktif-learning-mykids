@@ -1,0 +1,60 @@
+/* Gaya widget bahasan Living Things */
+
+/* --- kerangka --- */
+.sk-wrap { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; justify-content: center; }
+.sk-svg { width: 100%; max-width: 330px; background: #F8FAFC; border-radius: 20px; touch-action: manipulation; }
+.sk-side { flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 10px; }
+.sk-prompt { font-size: 19px; background: #FFFBEB; border: 3px solid #FCD34D; border-radius: 16px; padding: 10px 14px; }
+.sk-prompt span { font-size: 15px; color: var(--ink-soft); }
+.sk-prompt small { float: right; color: var(--ink-faint); }
+.sk-info { font-size: 16px; line-height: 1.5; min-height: 3em; }
+.sk-name { font-size: 22px; font-weight: bold; color: var(--accent-dark); }
+.sk-name span { font-size: 15px; color: var(--ink-soft); font-weight: normal; }
+.sk-tools .btn.on { border-color: var(--accent); background: var(--accent-soft); }
+
+.sk-bone { cursor: pointer; }
+.sk-stroke { fill: none; stroke: #D6C3A0; stroke-linecap: round; transition: stroke 0.2s; }
+.sk-fill { fill: #E8DAC0; stroke: #B8A27E; stroke-width: 2; transition: fill 0.2s; }
+.sk-hit { fill: none; stroke: rgba(0, 0, 0, 0); stroke-linecap: round; pointer-events: stroke; }
+.sk-hole { fill: #64748B; pointer-events: none; }
+.sk-bone.found .sk-stroke, .sk-bone.picked .sk-stroke { stroke: #22C55E; }
+.sk-bone.found .sk-fill, .sk-bone.picked .sk-fill { fill: #86EFAC; stroke: #16A34A; }
+.sk-bone.picked .sk-stroke { stroke: #F59E0B; }
+.sk-bone.picked .sk-fill { fill: #FCD34D; stroke: #D97706; }
+.sk-bone.nope .sk-stroke { stroke: #F87171; }
+.sk-bone.nope .sk-fill { fill: #FCA5A5; }
+
+.sk-label { opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+.sk-label.on { opacity: 1; }
+.sk-label line { stroke: #475569; stroke-width: 1.5; stroke-dasharray: 3 3; }
+.sk-label text { font-size: 14px; font-weight: bold; fill: #0F172A; font-family: inherit; }
+
+/* --- otot lengan --- */
+.ma-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.ma-svg { width: 100%; max-width: 420px; background: #F8FAFC; border-radius: 20px; }
+.ma-body { fill: none; stroke: #CBD5E1; stroke-width: 6; stroke-linecap: round; }
+.ma-bone { stroke: #D6C3A0; stroke-width: 12; stroke-linecap: round; }
+.ma-joint { fill: #B8A27E; }
+.ma-hand { fill: #FED7AA; stroke: #FDBA74; stroke-width: 3; }
+.ma-bi, .ma-tri { fill: #FCA5A5; stroke: #EF4444; stroke-width: 2; opacity: 0.9; transition: fill 0.3s; }
+.ma-bi.active, .ma-tri.active { fill: #EF4444; stroke: #B91C1C; }
+.ma-tendon { stroke: #F1F5F9; stroke-width: 4; stroke-linecap: round; }
+.ma-txt { font-size: 15px; font-weight: bold; fill: #7F1D1D; font-family: inherit; }
+.ma-msg { font-size: 16px; line-height: 1.5; text-align: center; min-height: 3em; }
+.ma-rule { margin-top: 8px; background: #FFFBEB; border-radius: 12px; padding: 8px 12px; }
+.ma-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+/* --- kuman --- */
+.gm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.gm-card { background: #FFFFFF; border-radius: 14px; padding: 10px; text-align: center; display: flex; flex-direction: column; gap: 2px; font-size: 15px; border: 2px solid #FECACA; }
+.gm-card.good { border-color: #86EFAC; }
+.gm-card .e { font-size: 32px; }
+.gm-card small { color: var(--ink-soft); }
+.gm-title { font-weight: bold; margin: 12px 0 8px; }
+
+.sort-card span:last-child { text-align: left; }
+
+@media (max-width: 600px) {
+  .sk-svg { max-width: 260px; }
+  .sk-side { min-width: 0; }
+}

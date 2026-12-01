@@ -111,6 +111,68 @@
       return fn(host, params || {}, api) || null;
     }
   };
+  /* Widget sortir umum: ketuk kartu → ketuk kotak */
+  function sortWidget(host, cfg, api) {
+    // cfg: { bins: [{key, label}], items: [{e, label, bin, why, hint}], doneText }
+    var items = cfg.items.slice().sort(function () { return Math.random() - 0.5; });
+    var selected = null;
+    host.appendChild(el('p', 'sort-help', '👆 Ketuk sebuah kartu, lalu ketuk kotak yang benar.'));
+    var tray = el('div', 'sort-tray');
+    host.appendChild(tray);
+    var bins = el('div', 'sort-bins');
+    bins.style.gridTemplateColumns = 'repeat(' + cfg.bins.length + ', 1fr)';
+    host.appendChild(bins);
+    var msg = el('p', 'sort-msg');
+    host.appendChild(msg);
+    var left = items.length;
+
+    var binEls = {};
+    cfg.bins.forEach(function (b) {
+      var be = el('button', 'sort-bin', '<div class="bin-title">' + b.label + '</div><div class="bin-items"></div>');
+      be.addEventListener('click', function () { place(b.key); });
+      binEls[b.key] = be;
+      bins.appendChild(be);
+    });
+
+    items.forEach(function (it) {
+      var card = el('button', 'sort-card', '<span class="e">' + it.e + '</span><span>' + it.label + '</span>');
+      card.addEventListener('click', function () {
+        if (selected) selected.el.classList.remove('sel');
+        selected = { el: card, item: it };
+        card.classList.add('sel');
+        api.speak(it.label.replace(/\(.*\)/, ''));
+      });
+      it._el = card;
+      tray.appendChild(card);
+    });
+
+    function place(key) {
+      if (!selected) { msg.className = 'sort-msg'; msg.textContent = 'Pilih kartunya dulu ya 👆'; return; }
+      var it = selected.item;
+      if (it.bin === key) {
+        selected.el.classList.remove('sel');
+        binEls[key].querySelector('.bin-items').appendChild(selected.el);
+        selected.el.disabled = true;
+        selected = null;
+        left--;
+        msg.className = 'sort-msg good';
+        msg.innerHTML = '✅ ' + (it.why || 'Benar!');
+        api.beep('good');
+        if (left === 0) {
+          msg.innerHTML = '🎉 ' + (cfg.doneText || 'Semua benar! Hebat!');
+          api.done();
+        }
+      } else {
+        binEls[key].classList.add('shake');
+        setTimeout(function () { binEls[key].classList.remove('shake'); }, 400);
+        msg.className = 'sort-msg bad';
+        msg.innerHTML = '🤔 ' + (it.hint || 'Coba pikirkan lagi!');
+        api.beep('bad');
+      }
+    }
+  }
+  TamanWidgets.sort = sortWidget;
+
   window.TamanWidgets = TamanWidgets;
 
   function mountWidgetsIn(root) {

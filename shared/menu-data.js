@@ -88,7 +88,7 @@ window.TAMAN_MENU = {
         {
           unit: 1, title: 'Living Things', emoji: '🦴', examQuestions: 9,
           modules: [
-            { id: 'science/living-things', title: 'Skeletons, Muscles & Medicines', icon: '🦴', desc: 'Tulang & kerangka, otot berpasangan, vertebrata, dan obat.', href: 'science/living-things.html', status: 'soon', maxStars: 3 }
+            { id: 'science/living-things', title: 'Skeletons, Muscles & Medicines', icon: '🦴', desc: 'Tulang & kerangka, otot berpasangan, vertebrata, dan obat.', href: 'science/living-things.html', status: 'ready', maxStars: 3 }
           ]
         },
         {
