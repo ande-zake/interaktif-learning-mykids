@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time - Matematika Ajaib</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/topic.css">
+  <link rel="stylesheet" href="../shared/math.css">
+</head>
+<body class="math" data-root="../">
+
+  <div class="page">
+    <nav class="top-nav">
+      <a href="index.html" class="nav-btn">⬅️ Menu Matematika</a>
+      <div class="star-pill small">⭐ <span id="topic-stars">0 / 3</span></div>
+    </nav>
+
+    <header class="topic-header">
+      <div class="big-emoji">⏰</div>
+      <div>
+        <h1>Unit 2 · Time and Timetables</h1>
+        <p>Analogue & digital clocks · 12-hour & 24-hour · time intervals · timetables · <b>2 soal ujian</b></p>
+      </div>
+    </header>
+
+    <div class="topic-tabs">
+      <button class="topic-tab active" data-tab="learn">📖 Penjelasan</button>
+      <button class="topic-tab" data-tab="practice">✏️ Latihan</button>
+    </div>
+
+    <section id="tab-learn">
+      <div class="steps">
+
+        <article class="step" data-title="Membaca jam">
+          <h2>1. Reading the Clock 🕒</h2>
+          <p>Jarum <b>pendek</b> menunjukkan <span class="en">hour</span> (jam). Jarum <b>panjang</b> (merah) menunjukkan <span class="en">minutes</span> (menit). Setiap angka di jam bernilai 5 menit.</p>
+          <div class="key-box">
+            🕐 <b>o'clock</b> = :00 &nbsp; 🕒 <b>quarter past</b> = :15 &nbsp; 🕡 <b>half past</b> = :30 &nbsp; 🕘 <b>quarter to</b> = :45 (menuju jam berikutnya)
+          </div>
+          <p><b>Ayo atur jamnya!</b></p>
+          <div data-widget="clock" data-params='{"time":"09:00","target":"15:45","targetText":"quarter to four in the afternoon","gate":true}' data-gate></div>
+        </article>
+
+        <article class="step" data-title="12 jam & 24 jam">
+          <h2>2. 12-hour and 24-hour Time 🌞🌙</h2>
+          <p><span class="en">a.m.</span> = tengah malam sampai sebelum jam 12 siang. <span class="en">p.m.</span> = jam 12 siang sampai sebelum tengah malam.</p>
+          <p>Format <span class="en">24-hour</span>: untuk waktu p.m., <b>tambahkan 12</b> pada jamnya. Contoh: 3:15 p.m. → 3 + 12 = <b>15:15</b>.</p>
+          <div data-widget="clock" data-params='{"time":"18:15","mode":"show"}'></div>
+          <div class="check" data-gate>
+            <p class="check-q">6:15 p.m. in 24-hour time is…</p>
+            <button class="check-opt" data-hint="p.m. → tambahkan 12 pada jamnya.">06:15</button>
+            <button class="check-opt" data-correct>18:15</button>
+            <button class="check-opt" data-hint="6 + 12 = 18, bukan 16.">16:15</button>
+            <p class="check-fb" data-yes="Benar! 6 + 12 = 18 → 18:15 🌆"></p>
+          </div>
+        </article>
+
+        <article class="step" data-title="Selang waktu">
+          <h2>3. Time Intervals ⏳</h2>
+          <p>Untuk menghitung <b>berapa lama</b> (<span class="en">how long</span>), lompat dulu ke <b>jam bulat</b>, lalu lompat per jam, lalu sisa menitnya.</p>
+          <div data-widget="time-jumps" data-params='{"from":"09:40","to":"11:15"}'></div>
+          <div class="key-box">⚠️ 1 hour = <b>60</b> minutes, bukan 100! Jadi 09:40 + 30 menit = 10:10, bukan 09:70.</div>
+          <div class="check" data-gate>
+            <p class="check-q">How long is it from 13:50 to 15:10?</p>
+            <button class="check-opt" data-correct>1 hour 20 minutes</button>
+            <button class="check-opt" data-hint="13:50 → 14:00 = 10 menit, 14:00 → 15:00 = 1 jam, 15:00 → 15:10 = 10 menit.">1 hour 60 minutes</button>
+            <button class="check-opt" data-hint="Ingat, 1 jam = 60 menit, bukan 100.">2 hours</button>
+            <p class="check-fb" data-yes="Hebat! 10 min + 1 h + 10 min = 1 h 20 min ⏱️"></p>
+          </div>
+        </article>
+
+        <article class="step" data-title="Jadwal">
+          <h2>4. Reading Timetables 🚌</h2>
+          <p><span class="en">Timetable</span> (jadwal): setiap <b>kolom</b> adalah satu bus, dan setiap <b>baris</b> adalah satu halte. Baca dari atas ke bawah untuk mengikuti perjalanan satu bus.</p>
+          <div id="bus-table"></div>
+          <div class="check" data-gate>
+            <p class="check-q">Bus 2 leaves the Station at 09:45. When does it arrive at the Zoo?</p>
+            <button class="check-opt" data-hint="Lihat kolom Bus 2, baris Zoo.">09:05</button>
+            <button class="check-opt" data-correct>10:35</button>
+            <button class="check-opt" data-hint="Itu jam di halte Park.">10:10</button>
+            <p class="check-fb" data-yes="Tepat! Kolom Bus 2, baris Zoo → 10:35 🦁"></p>
+          </div>
+        </article>
+
+        <article class="step" data-title="Kata kunci">
+          <h2>5. Key Words 📚</h2>
+          <div class="vocab-grid" id="vocab"></div>
+          <div class="key-box">✏️ Sudah siap? Tekan <b>Siap Latihan!</b></div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="tab-practice" hidden>
+      <div id="quiz"></div>
+    </section>
+
+    <p class="footer-note">Cambridge Primary Mathematics Stage 4 · EASE 1 · Unit 2</p>
+  </div>
+
+  <script src="../shared/progress.js"></script>
+  <script src="../shared/topic.js"></script>
+  <script src="../shared/math-widgets.js"></script>
+  <script src="time.data.js"></script>
+  <script>
+    document.getElementById('bus-table').innerHTML = window.TIME_BUS_TABLE;
+    TamanTopic.init({
+      id: 'math/time',
+      questions: window.TOPIC_QUESTIONS['math/time'],
+      quizLength: 12,
+      vocab: [
+        ['hour', 'jam'], ['minute', 'menit'], ['o\'clock', 'tepat'], ['quarter past', 'lewat seperempat (:15)'],
+        ['half past', 'setengah (:30)'], ['quarter to', 'kurang seperempat (:45)'], ['a.m.', 'pagi'], ['p.m.', 'siang/malam'],
+        ['24-hour clock', 'jam 24'], ['timetable', 'jadwal'], ['depart / leave', 'berangkat'], ['arrive', 'tiba'],
+        ['how long', 'berapa lama'], ['earlier', 'lebih awal'], ['later', 'lebih akhir']
+      ]
+    });
+  </script>
+</body>
+</html>

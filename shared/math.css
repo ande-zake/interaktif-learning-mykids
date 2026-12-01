@@ -69,6 +69,38 @@
 .th-read small { display: block; font-size: 14px; color: var(--ink-soft); }
 .th-msg { font-size: 15px; color: #15803D; }
 
+/* jam */
+.ck-wrap { display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.ck-svg { max-width: 100%; }
+.ck-face { fill: #FFFFFF; stroke: #334155; stroke-width: 6; }
+.ck-tick { stroke: #94A3B8; stroke-width: 1.5; }
+.ck-tick.big { stroke: #334155; stroke-width: 3; }
+.ck-num { font-size: 18px; font-weight: bold; text-anchor: middle; fill: #0F172A; font-family: inherit; }
+.ck-hour { stroke: #0F172A; stroke-width: 8; stroke-linecap: round; }
+.ck-min { stroke: #EF4444; stroke-width: 5; stroke-linecap: round; }
+.ck-pin { fill: #0F172A; }
+.ck-info { display: flex; flex-direction: column; gap: 8px; min-width: 220px; }
+.ck-row { display: flex; justify-content: space-between; align-items: center; background: #FFFFFF; border-radius: 14px; padding: 8px 14px; border: 3px solid var(--line); }
+.ck-row span { color: var(--ink-soft); font-size: 14px; }
+.ck-row b { font-size: 28px; font-family: 'Courier New', monospace; }
+.ck-words { font-size: 16px; text-align: center; font-style: italic; }
+.ck-btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+.q-visual .ck-svg { width: 160px !important; }
+
+/* selang waktu */
+.tj-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; background: #FFFFFF; border-radius: 16px; padding: 14px 8px; }
+.tj-stop { font-size: 22px; font-weight: bold; font-family: 'Courier New', monospace; background: var(--accent-soft); border-radius: 12px; padding: 6px 10px; }
+.tj-jump { display: flex; flex-direction: column; align-items: center; color: #C2410C; font-size: 22px; line-height: 1; }
+.tj-jump span { font-size: 13px; font-weight: bold; margin-bottom: 2px; }
+.tj-total { text-align: center; font-size: 17px; margin-top: 10px; }
+.tj-total small { color: var(--ink-soft); }
+
+/* tabel jadwal (soal) */
+.tt-sched { border-collapse: collapse; margin: 6px auto; font-size: 15px; background: #FFFFFF; }
+.tt-sched th, .tt-sched td { border: 2px solid var(--line); padding: 6px 12px; text-align: center; }
+.tt-sched th { background: var(--accent-soft); }
+.tt-sched td:first-child { font-weight: bold; text-align: left; }
+
 @media (max-width: 600px) {
   .pv-digit { font-size: 32px; }
   .pv-btn { width: 46px; }

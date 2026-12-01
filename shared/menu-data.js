@@ -33,7 +33,7 @@ window.TAMAN_MENU = {
         {
           unit: 2, title: 'Time and Timetables', emoji: '⏰', examQuestions: 2,
           modules: [
-            { id: 'math/time', title: 'Time & Timetables', icon: '⏰', desc: 'Membaca jam, jadwal, dan menghitung selang waktu.', href: 'math/time.html', status: 'soon', maxStars: 3 }
+            { id: 'math/time', title: 'Time & Timetables', icon: '⏰', desc: 'Membaca jam, jadwal, dan menghitung selang waktu.', href: 'math/time.html', status: 'ready', maxStars: 3 }
           ]
         },
         {

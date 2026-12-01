@@ -202,4 +202,106 @@
     b2.addEventListener('click', function () { if (t > MIN) { t--; render(); api.beep('tap'); } });
     render();
   });
+
+  /* ================================================================
+     JAM ANALOG + DIGITAL (12 jam & 24 jam)
+     params: { time: '15:45', mode: 'set'|'show', target: '15:45', targetText, gate }
+     ================================================================ */
+  function toMin(t) { var a = String(t).split(':'); return (+a[0]) * 60 + (+a[1]); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function t24(m) { m = ((m % 1440) + 1440) % 1440; return pad2(Math.floor(m / 60)) + ':' + pad2(m % 60); }
+  function t12(m) {
+    m = ((m % 1440) + 1440) % 1440;
+    var h = Math.floor(m / 60), mm = m % 60, h12 = h % 12 === 0 ? 12 : h % 12;
+    return h12 + ':' + pad2(mm) + (h < 12 ? ' a.m.' : ' p.m.');
+  }
+  function words(m) {
+    m = ((m % 1440) + 1440) % 1440;
+    var N = ['twelve', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven'];
+    var h = Math.floor(m / 60) % 12, mm = m % 60, next = (h + 1) % 12;
+    if (mm === 0) return N[h] + ' o\'clock';
+    if (mm === 15) return 'quarter past ' + N[h];
+    if (mm === 30) return 'half past ' + N[h];
+    if (mm === 45) return 'quarter to ' + N[next];
+    if (mm < 30) return mm + ' minutes past ' + N[h];
+    return (60 - mm) + ' minutes to ' + N[next];
+  }
+  function clockSVG(m, size) {
+    var h = (m / 60) % 12, mm = m % 60;
+    var out = '<svg viewBox="0 0 200 200" class="ck-svg" style="width:' + (size || 200) + 'px"><circle cx="100" cy="100" r="92" class="ck-face"/>';
+    for (var i = 0; i < 60; i++) {
+      var a = i * 6 * Math.PI / 180, r1 = i % 5 === 0 ? 78 : 84;
+      out += '<line x1="' + (100 + Math.sin(a) * r1) + '" y1="' + (100 - Math.cos(a) * r1) + '" x2="' + (100 + Math.sin(a) * 88) + '" y2="' + (100 - Math.cos(a) * 88) + '" class="ck-tick' + (i % 5 === 0 ? ' big' : '') + '"/>';
+    }
+    for (var n = 1; n <= 12; n++) {
+      var b = n * 30 * Math.PI / 180;
+      out += '<text x="' + (100 + Math.sin(b) * 64) + '" y="' + (100 - Math.cos(b) * 64 + 7) + '" class="ck-num">' + n + '</text>';
+    }
+    out += '<line x1="100" y1="100" x2="100" y2="52" class="ck-hour" transform="rotate(' + (h * 30) + ' 100 100)"/>' +
+      '<line x1="100" y1="100" x2="100" y2="24" class="ck-min" transform="rotate(' + (mm * 6) + ' 100 100)"/>' +
+      '<circle cx="100" cy="100" r="6" class="ck-pin"/></svg>';
+    return out;
+  }
+  window.TamanMath.clockSVG = function (t, size) { return clockSVG(toMin(t), size); };
+  window.TamanMath.t12 = t12;
+  window.TamanMath.t24 = t24;
+
+  W.register('clock', function (host, p, api) {
+    var m = toMin(p.time || '09:00');
+    var target = p.target != null ? toMin(p.target) : null;
+    if (target != null) host.appendChild(el('div', 'pv-target', '🎯 Set the clock to <b>' + (p.targetText || words(target)) + '</b>'));
+    var wrap = el('div', 'ck-wrap');
+    host.appendChild(wrap);
+    var face = el('div', 'ck-face-wrap');
+    var info = el('div', 'ck-info');
+    wrap.appendChild(face); wrap.appendChild(info);
+    var btns = el('div', 'ck-btns');
+    if (p.mode !== 'show') host.appendChild(btns);
+    [['−1 h', -60], ['−5 min', -5], ['+5 min', 5], ['+1 h', 60]].forEach(function (b) {
+      var x = el('button', 'btn ' + (b[1] > 0 ? 'primary' : 'ghost'), b[0]);
+      x.addEventListener('click', function () { m = (m + b[1] + 1440) % 1440; render(); api.beep('tap'); });
+      btns.appendChild(x);
+    });
+    var done = false;
+    function render() {
+      face.innerHTML = clockSVG(m, 220);
+      info.innerHTML =
+        '<div class="ck-row"><span>12-hour</span><b>' + t12(m) + '</b></div>' +
+        '<div class="ck-row"><span>24-hour</span><b>' + t24(m) + '</b></div>' +
+        '<div class="ck-words">"' + words(m) + (m < 720 ? ' in the morning' : m < 1080 ? ' in the afternoon' : ' in the evening') + '"</div>';
+      if (target != null && m === target && !done) {
+        done = true;
+        info.innerHTML += '<div class="pv-ok">🎉 Correct!</div>';
+        api.beep('good');
+        if (p.gate) api.done();
+      }
+    }
+    render();
+  });
+
+  /* ================================================================
+     MENGHITUNG SELANG WAKTU (lompat ke jam bulat)
+     params: { from: '09:40', to: '11:15' }
+     ================================================================ */
+  W.register('time-jumps', function (host, p) {
+    var a = toMin(p.from), b = toMin(p.to);
+    var stops = [a];
+    var nextHour = Math.ceil(a / 60) * 60;
+    if (nextHour > a && nextHour <= b) stops.push(nextHour);
+    var lastHour = Math.floor(b / 60) * 60;
+    if (lastHour > stops[stops.length - 1]) stops.push(lastHour);
+    if (b > stops[stops.length - 1]) stops.push(b);
+    function dur(x) {
+      var h = Math.floor(x / 60), mm = x % 60;
+      return (h ? h + ' h' : '') + (h && mm ? ' ' : '') + (mm ? mm + ' min' : '');
+    }
+    var row = el('div', 'tj-row');
+    host.appendChild(row);
+    stops.forEach(function (s, i) {
+      if (i > 0) row.appendChild(el('div', 'tj-jump', '<span>+' + dur(s - stops[i - 1]) + '</span>➜'));
+      row.appendChild(el('div', 'tj-stop', t24(s)));
+    });
+    host.appendChild(el('div', 'tj-total', 'Total: ' + stops.slice(1).map(function (s, i) { return dur(s - stops[i]); }).join(' + ') +
+      ' = <b>' + dur(b - a) + '</b>' + (b - a >= 60 ? ' <small>(' + (b - a) + ' minutes)</small>' : '')));
+  });
 })();
