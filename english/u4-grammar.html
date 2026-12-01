@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 4 Grammar - English Adventure</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/topic.css">
+  <link rel="stylesheet" href="../shared/english.css">
+</head>
+<body class="english" data-root="../">
+
+  <div class="page">
+    <nav class="top-nav">
+      <a href="index.html" class="nav-btn">⬅️ Menu English</a>
+      <div class="star-pill small">⭐ <span id="topic-stars">0 / 3</span></div>
+    </nav>
+
+    <header class="topic-header">
+      <div class="big-emoji">🍫</div>
+      <div>
+        <h1>Unit 4 · Food — Grammar</h1>
+        <p>some & any · present passive · much, many, a few, a little · connectives · <b>2 soal ujian</b></p>
+      </div>
+    </header>
+
+    <div class="topic-tabs">
+      <button class="topic-tab active" data-tab="learn">📖 Penjelasan</button>
+      <button class="topic-tab" data-tab="practice">✏️ Latihan</button>
+    </div>
+
+    <section id="tab-learn">
+      <div class="steps">
+
+        <article class="step" data-title="some & any">
+          <h2>1. Some and Any 🥚</h2>
+          <table class="rule-table">
+            <tr><th>some</th><th>any</th></tr>
+            <tr><td>kalimat <b>positif</b><br><i>There is <b>some</b> milk.</i><br>menawarkan: <i>Would you like <b>some</b> cake?</i></td><td>kalimat <b>negatif</b> dan <b>pertanyaan</b><br><i>There aren't <b>any</b> eggs.</i><br><i>Are there <b>any</b> apples?</i></td></tr>
+          </table>
+          <div data-widget="gap-fill" data-gate id="w-sa"></div>
+        </article>
+
+        <article class="step" data-title="Present passive">
+          <h2>2. Present Passive 🏭</h2>
+          <p>Kita memakai <span class="en">passive</span> kalau yang penting adalah <b>bendanya</b>, bukan siapa yang membuatnya. Pola: <b>is / are + kata kerja bentuk ke-3</b>.</p>
+          <span class="ex">Chocolate <span class="hl">is made</span> from cocoa beans.</span>
+          <span class="ex">The beans <span class="hl">are dried</span> in the sun.</span>
+          <span class="ex">Rice <span class="hl">is grown</span> in wet fields.</span>
+          <div data-widget="gap-fill" data-gate id="w-pa"></div>
+        </article>
+
+        <article class="step" data-title="Quantifiers">
+          <h2>3. Much, Many, A Few, A Little 🍇</h2>
+          <table class="rule-table">
+            <tr><th></th><th>bisa dihitung<br><small>(apples, eggs)</small></th><th>tidak bisa dihitung<br><small>(milk, sugar)</small></th></tr>
+            <tr><td>banyak?</td><td>How <b>many</b> …?</td><td>How <b>much</b> …?</td></tr>
+            <tr><td>sedikit</td><td><b>a few</b> apples</td><td><b>a little</b> sugar</td></tr>
+            <tr><td>banyak</td><td colspan="2"><b>a lot of</b> apples / <b>a lot of</b> milk</td></tr>
+          </table>
+          <div data-widget="gap-fill" data-gate id="w-q"></div>
+        </article>
+
+        <article class="step" data-title="Connectives">
+          <h2>4. Connectives 🔗</h2>
+          <p><b>and</b> (dan) · <b>but</b> (tetapi) · <b>so</b> (jadi) · <b>because</b> (karena)<br>Urutan: <b>First</b> → <b>Next / Then</b> → <b>Finally</b></p>
+          <div data-widget="gap-fill" data-gate id="w-c"></div>
+        </article>
+
+        <article class="step" data-title="Ringkasan">
+          <h2>5. Summary ✅</h2>
+          <div class="key-box">
+            🥚 some (+) · any (− dan ?)<br>
+            🏭 is/are + V3: <i>is made, are grown</i><br>
+            🍇 many/a few (dihitung) · much/a little (tidak dihitung) · a lot of (keduanya)<br>
+            🔗 and · but · so · because · First · Then · Finally
+          </div>
+          <div class="key-box">✏️ Sudah siap? Tekan <b>Siap Latihan!</b></div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="tab-practice" hidden>
+      <div id="quiz"></div>
+    </section>
+
+    <p class="footer-note">Global English 4 · EASE 1 · Unit 4 Food</p>
+  </div>
+
+  <script src="../shared/progress.js"></script>
+  <script src="../shared/topic.js"></script>
+  <script src="../shared/english-widgets.js"></script>
+  <script src="u4-grammar.data.js"></script>
+  <script>
+    function setP(id, obj) { document.getElementById(id).setAttribute('data-params', JSON.stringify(obj)); }
+    setP('w-sa', { items: U4_GAPS.someany, gate: true });
+    setP('w-pa', { items: U4_GAPS.passive, gate: true });
+    setP('w-q', { items: U4_GAPS.quant, gate: true });
+    setP('w-c', { items: U4_GAPS.conn, gate: true });
+    TamanTopic.init({ id: 'english/u4-grammar', questions: window.TOPIC_QUESTIONS['english/u4-grammar'], quizLength: 12 });
+  </script>
+</body>
+</html>

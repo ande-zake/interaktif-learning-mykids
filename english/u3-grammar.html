@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 3 Grammar - English Adventure</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/topic.css">
+  <link rel="stylesheet" href="../shared/english.css">
+</head>
+<body class="english" data-root="../">
+
+  <div class="page">
+    <nav class="top-nav">
+      <a href="index.html" class="nav-btn">⬅️ Menu English</a>
+      <div class="star-pill small">⭐ <span id="topic-stars">0 / 3</span></div>
+    </nav>
+
+    <header class="topic-header">
+      <div class="big-emoji">🏠</div>
+      <div>
+        <h1>Unit 3 · Homes — Grammar</h1>
+        <p>to + verb (purpose) · yes/no questions · made of / from · might, could, may · <b>2 soal ujian</b></p>
+      </div>
+    </header>
+
+    <div class="topic-tabs">
+      <button class="topic-tab active" data-tab="learn">📖 Penjelasan</button>
+      <button class="topic-tab" data-tab="practice">✏️ Latihan</button>
+    </div>
+
+    <section id="tab-learn">
+      <div class="steps">
+
+        <article class="step" data-title="to + verb">
+          <h2>1. Infinitive of Purpose (untuk …) 🎯</h2>
+          <p>Untuk menjelaskan <b>tujuan</b> atau menjawab <i>Why?</i>, pakai <b>to + kata kerja</b>.</p>
+          <span class="ex">We use a fridge <span class="hl">to keep</span> food cold.</span>
+          <span class="ex">I went to the shop <span class="hl">to buy</span> bread.</span>
+          <div class="key-box">⚠️ Jangan pakai "for + kata kerja": <s>for buy</s> → <b>to buy</b></div>
+          <div data-widget="gap-fill" data-gate id="w-pur"></div>
+        </article>
+
+        <article class="step" data-title="Yes/No questions">
+          <h2>2. Yes/No Questions ❓</h2>
+          <p>Pertanyaan yang dijawab <b>Yes</b> atau <b>No</b>. Kata bantunya pindah ke <b>depan</b>.</p>
+          <table class="rule-table">
+            <tr><th>Pertanyaan</th><th>Jawaban</th></tr>
+            <tr><td><b>Is</b> your house big?</td><td>Yes, it is. / No, it isn't.</td></tr>
+            <tr><td><b>Do</b> you live in a flat?</td><td>Yes, I do. / No, I don't.</td></tr>
+            <tr><td><b>Does</b> it have a garden?</td><td>Yes, it does. / No, it doesn't.</td></tr>
+            <tr><td><b>Can</b> you see the sea?</td><td>Yes, I can. / No, I can't.</td></tr>
+          </table>
+          <div data-widget="gap-fill" data-gate id="w-yn"></div>
+        </article>
+
+        <article class="step" data-title="Made of / from">
+          <h2>3. Made of or Made from? 🧱</h2>
+          <table class="rule-table">
+            <tr><th>made of</th><th>made from</th></tr>
+            <tr><td>Bahannya <b>masih terlihat</b> sama<br><i>The table is made <b>of</b> wood.</i></td><td>Bahannya sudah <b>berubah</b><br><i>Paper is made <b>from</b> trees.</i></td></tr>
+          </table>
+          <div data-widget="gap-fill" data-gate id="w-mo"></div>
+        </article>
+
+        <article class="step" data-title="might / could / may">
+          <h2>4. Might, Could, May (mungkin) 🤷</h2>
+          <p>Untuk sesuatu yang <b>mungkin</b> terjadi, tapi <b>belum pasti</b>: <b>might / could / may + kata kerja dasar</b>.</p>
+          <span class="ex">It <span class="hl">might rain</span> later.</span>
+          <span class="ex">We <span class="hl">could build</span> a treehouse.</span>
+          <div data-widget="gap-fill" data-gate id="w-mod"></div>
+        </article>
+
+        <article class="step" data-title="Ringkasan">
+          <h2>5. Summary ✅</h2>
+          <div class="key-box">
+            🎯 <b>to + verb</b> = tujuan (to keep, to buy)<br>
+            ❓ <b>Is / Do / Does / Can</b> + subjek …?<br>
+            🧱 made <b>of</b> (masih sama) · made <b>from</b> (sudah berubah)<br>
+            🤷 <b>might / could / may</b> + kata kerja dasar
+          </div>
+          <div class="key-box">✏️ Sudah siap? Tekan <b>Siap Latihan!</b></div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="tab-practice" hidden>
+      <div id="quiz"></div>
+    </section>
+
+    <p class="footer-note">Global English 4 · EASE 1 · Unit 3 Homes</p>
+  </div>
+
+  <script src="../shared/progress.js"></script>
+  <script src="../shared/topic.js"></script>
+  <script src="../shared/english-widgets.js"></script>
+  <script src="u3-grammar.data.js"></script>
+  <script>
+    function setP(id, obj) { document.getElementById(id).setAttribute('data-params', JSON.stringify(obj)); }
+    setP('w-pur', { items: U3_GAPS.purpose, gate: true });
+    setP('w-yn', { items: U3_GAPS.yesno, gate: true });
+    setP('w-mo', { items: U3_GAPS.madeof, gate: true });
+    setP('w-mod', { items: U3_GAPS.modal, gate: true });
+    TamanTopic.init({ id: 'english/u3-grammar', questions: window.TOPIC_QUESTIONS['english/u3-grammar'], quizLength: 12 });
+  </script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 5 Grammar - English Adventure</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/topic.css">
+  <link rel="stylesheet" href="../shared/english.css">
+</head>
+<body class="english" data-root="../">
+
+  <div class="page">
+    <nav class="top-nav">
+      <a href="index.html" class="nav-btn">⬅️ Menu English</a>
+      <div class="star-pill small">⭐ <span id="topic-stars">0 / 3</span></div>
+    </nav>
+
+    <header class="topic-header">
+      <div class="big-emoji">🦸</div>
+      <div>
+        <h1>Unit 5 · Adventures — Grammar</h1>
+        <p>Instructions · past simple regular (-ed) & irregular verbs · <b>2 soal ujian</b></p>
+      </div>
+    </header>
+
+    <div class="topic-tabs">
+      <button class="topic-tab active" data-tab="learn">📖 Penjelasan</button>
+      <button class="topic-tab" data-tab="practice">✏️ Latihan</button>
+    </div>
+
+    <section id="tab-learn">
+      <div class="steps">
+
+        <article class="step" data-title="Instructions">
+          <h2>1. Instructions 📋</h2>
+          <p><span class="en">Instructions</span> (petunjuk) memakai <b>kata kerja dasar di awal</b> dan kata urutan seperti <b>First, Then, Next, Finally</b>.</p>
+          <span class="ex"><span class="hl">First,</span> draw your superhero.</span>
+          <span class="ex"><span class="hl">Then,</span> give him a special power.</span>
+          <span class="ex"><span class="hl">Finally,</span> write his name.</span>
+          <div data-widget="build-sentence" data-gate id="w-ins"></div>
+        </article>
+
+        <article class="step" data-title="Regular -ed">
+          <h2>2. Past Simple: Regular Verbs ⏪</h2>
+          <p>Untuk cerita yang <b>sudah terjadi</b> (yesterday, last week, …), kebanyakan kata kerja ditambah <b>-ed</b>.</p>
+          <table class="rule-table">
+            <tr><th>Aturan</th><th>Contoh</th></tr>
+            <tr><td>+ ed</td><td>walk → walk<b>ed</b>, play → play<b>ed</b></td></tr>
+            <tr><td>berakhiran e → + d</td><td>smile → smile<b>d</b></td></tr>
+            <tr><td>konsonan + y → ied</td><td>carry → carr<b>ied</b>, cry → cr<b>ied</b></td></tr>
+            <tr><td>vokal pendek + konsonan → gandakan</td><td>stop → sto<b>pped</b>, hop → ho<b>pped</b></td></tr>
+          </table>
+          <div data-widget="gap-fill" data-gate id="w-reg"></div>
+        </article>
+
+        <article class="step" data-title="Irregular verbs">
+          <h2>3. Past Simple: Irregular Verbs 🌀</h2>
+          <p>Beberapa kata kerja <b>tidak memakai -ed</b>. Bentuknya harus dihafal! Balik semua kartu:</p>
+          <div data-widget="verb-cards" data-gate id="w-cards"></div>
+        </article>
+
+        <article class="step" data-title="Latihan irregular">
+          <h2>4. Practise Irregular Verbs ✍️</h2>
+          <div data-widget="gap-fill" data-gate id="w-irr"></div>
+        </article>
+
+        <article class="step" data-title="Ringkasan">
+          <h2>5. Summary ✅</h2>
+          <div class="key-box">
+            📋 Instructions: <b>kata kerja dasar</b> + First / Then / Finally<br>
+            ⏪ Regular: <b>-ed</b> (walked, smiled, carried, stopped)<br>
+            🌀 Irregular: went, saw, ate, came, found, ran, flew, made, took, swam, had, wrote
+          </div>
+          <div class="key-box">✏️ Sudah siap? Tekan <b>Siap Latihan!</b></div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="tab-practice" hidden>
+      <div id="quiz"></div>
+    </section>
+
+    <p class="footer-note">Global English 4 · EASE 1 · Unit 5 Adventures</p>
+  </div>
+
+  <script src="../shared/progress.js"></script>
+  <script src="../shared/topic.js"></script>
+  <script src="../shared/english-widgets.js"></script>
+  <script src="u5-grammar.data.js"></script>
+  <script>
+    function setP(id, obj) { document.getElementById(id).setAttribute('data-params', JSON.stringify(obj)); }
+    setP('w-ins', { items: U5_BUILD, gate: true });
+    setP('w-reg', { items: U5_GAPS.regular, gate: true });
+    setP('w-cards', { verbs: U5_VERBS, gate: true });
+    setP('w-irr', { items: U5_GAPS.irregular, gate: true });
+    TamanTopic.init({ id: 'english/u5-grammar', questions: window.TOPIC_QUESTIONS['english/u5-grammar'], quizLength: 12 });
+  </script>
+</body>
+</html>

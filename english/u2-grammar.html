@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 2 Grammar - English Adventure</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/topic.css">
+  <link rel="stylesheet" href="../shared/english.css">
+</head>
+<body class="english" data-root="../">
+
+  <div class="page">
+    <nav class="top-nav">
+      <a href="index.html" class="nav-btn">⬅️ Menu English</a>
+      <div class="star-pill small">⭐ <span id="topic-stars">0 / 3</span></div>
+    </nav>
+
+    <header class="topic-header">
+      <div class="big-emoji">🪐</div>
+      <div>
+        <h1>Unit 2 · Earth &amp; Beyond — Grammar</h1>
+        <p>Comparatives · superlatives · <b>2 soal ujian</b></p>
+      </div>
+    </header>
+
+    <div class="topic-tabs">
+      <button class="topic-tab active" data-tab="learn">📖 Penjelasan</button>
+      <button class="topic-tab" data-tab="practice">✏️ Latihan</button>
+    </div>
+
+    <section id="tab-learn">
+      <div class="steps">
+
+        <article class="step" data-title="Comparatives">
+          <h2>1. Comparatives (lebih …) 🌍 vs 🪐</h2>
+          <p>Untuk membandingkan <b>dua</b> benda, pakai <span class="en">comparative</span> + <span class="en">than</span>.</p>
+          <table class="rule-table">
+            <tr><th>Kata sifat</th><th>Aturan</th><th>Contoh</th></tr>
+            <tr><td>pendek</td><td>+ er</td><td>small → small<b>er</b>, high → high<b>er</b></td></tr>
+            <tr><td>berakhiran -e</td><td>+ r</td><td>large → large<b>r</b></td></tr>
+            <tr><td>vokal + konsonan</td><td>gandakan + er</td><td>big → big<b>ger</b>, hot → hot<b>ter</b></td></tr>
+            <tr><td>berakhiran -y</td><td>y → ier</td><td>dry → dr<b>ier</b>, happy → happ<b>ier</b></td></tr>
+            <tr><td>panjang</td><td>more + …</td><td><b>more</b> dangerous, <b>more</b> beautiful</td></tr>
+            <tr><td>tidak beraturan</td><td>hafalkan!</td><td>good → <b>better</b>, bad → <b>worse</b></td></tr>
+          </table>
+          <span class="ex">Jupiter is <span class="hl">bigger than</span> Earth.</span>
+          <div data-widget="gap-fill" data-gate id="w-comp"></div>
+        </article>
+
+        <article class="step" data-title="Superlatives">
+          <h2>2. Superlatives (paling …) 🏆</h2>
+          <p>Untuk yang <b>paling</b> di antara tiga atau lebih, pakai <span class="en">the</span> + <span class="en">superlative</span>.</p>
+          <table class="rule-table">
+            <tr><th>Kata sifat</th><th>Superlative</th></tr>
+            <tr><td>small / big / dry</td><td>the small<b>est</b> / the big<b>gest</b> / the dr<b>iest</b></td></tr>
+            <tr><td>dangerous</td><td>the <b>most</b> dangerous</td></tr>
+            <tr><td>good / bad</td><td>the <b>best</b> / the <b>worst</b></td></tr>
+          </table>
+          <span class="ex">Jupiter is <span class="hl">the biggest</span> planet in the solar system.</span>
+          <div data-widget="gap-fill" data-gate id="w-sup"></div>
+        </article>
+
+        <article class="step" data-title="Ringkasan">
+          <h2>3. Summary ✅</h2>
+          <div class="key-box">
+            2 benda → <b>-er / more … than</b><br>
+            3+ benda → <b>the -est / the most …</b><br>
+            good → better → best · bad → worse → worst
+          </div>
+          <div class="check" data-gate>
+            <p class="check-q">The cheetah is the ___ animal on land.</p>
+            <button class="check-opt" data-hint="Ada 'the … on land' → superlative.">faster</button>
+            <button class="check-opt" data-correct>fastest</button>
+            <button class="check-opt" data-hint="fast adalah kata pendek → -est, bukan most.">most fast</button>
+            <p class="check-fb" data-yes="Benar! the fastest 🐆"></p>
+          </div>
+          <div class="key-box">✏️ Sudah siap? Tekan <b>Siap Latihan!</b></div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="tab-practice" hidden>
+      <div id="quiz"></div>
+    </section>
+
+    <p class="footer-note">Global English 4 · EASE 1 · Unit 2 Earth &amp; Beyond</p>
+  </div>
+
+  <script src="../shared/progress.js"></script>
+  <script src="../shared/topic.js"></script>
+  <script src="../shared/english-widgets.js"></script>
+  <script src="u2-grammar.data.js"></script>
+  <script>
+    document.getElementById('w-comp').setAttribute('data-params', JSON.stringify({ items: U2_GAPS.comp, gate: true }));
+    document.getElementById('w-sup').setAttribute('data-params', JSON.stringify({ items: U2_GAPS.sup, gate: true }));
+    TamanTopic.init({ id: 'english/u2-grammar', questions: window.TOPIC_QUESTIONS['english/u2-grammar'], quizLength: 12 });
+  </script>
+</body>
+</html>
