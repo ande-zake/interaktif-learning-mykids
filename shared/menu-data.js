@@ -46,7 +46,7 @@ window.TAMAN_MENU = {
         {
           unit: 5, title: 'Multiplication, Multiples and Factors', emoji: '✖️', examQuestions: 2,
           modules: [
-            { id: 'math/multiplication', title: 'Tables, Multiples & Factors', icon: '✖️', desc: 'Perkalian, kelipatan, dan faktor.', href: 'math/multiplication.html', status: 'soon', maxStars: 3 }
+            { id: 'math/multiplication', title: 'Tables, Multiples & Factors', icon: '✖️', desc: 'Perkalian, kelipatan, dan faktor.', href: 'math/multiplication.html', status: 'ready', maxStars: 3 }
           ]
         },
         {

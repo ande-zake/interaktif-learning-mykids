@@ -437,4 +437,124 @@
     }
     render();
   });
+
+  /* ================================================================
+     KOTAK 100 — KELIPATAN
+     params: { n: 6, also: 4, pick: true }
+     ================================================================ */
+  W.register('hundred-square', function (host, p, api) {
+    var n = p.n || 3, also = p.also || null;
+    var bar = el('div', 'hs-bar');
+    if (p.pick !== false) host.appendChild(bar);
+    var grid = el('div', 'hs-grid');
+    host.appendChild(grid);
+    var info = el('div', 'hs-info');
+    host.appendChild(info);
+    for (var k = 2; k <= 10; k++) (function (k) {
+      var b = el('button', 'pm-btn', '×' + k);
+      b.addEventListener('click', function () {
+        if (k === n) return;
+        also = n; n = k; render(); api.beep('tap');
+      });
+      b.setAttribute('data-k', k);
+      bar.appendChild(b);
+    })(k);
+    function render() {
+      var h = '', common = [];
+      for (var i = 1; i <= 100; i++) {
+        var a = i % n === 0, b = also && i % also === 0;
+        if (a && b) common.push(i);
+        h += '<div class="hs-c' + (a ? ' a' : '') + (b ? ' b' : '') + '">' + i + '</div>';
+      }
+      grid.innerHTML = h;
+      Array.prototype.forEach.call(bar.children, function (x) { var k = +x.getAttribute('data-k'); x.classList.toggle('on', k === n); x.classList.toggle('on2', k === also); });
+      info.innerHTML = '<span class="hs-key a"></span> multiples of <b>' + n + '</b>' +
+        (also ? ' &nbsp; <span class="hs-key b"></span> multiples of <b>' + also + '</b><br>⭐ <b>Common multiples</b> (kelipatan persekutuan): ' + common.slice(0, 8).join(', ') + (common.length > 8 ? ', …' : '') : '');
+    }
+    render();
+  });
+
+  /* ================================================================
+     SUSUNAN (ARRAY) — FAKTOR
+     params: { n: 12, gate }
+     ================================================================ */
+  W.register('array', function (host, p, api) {
+    var n = p.n || 12, rows = 1, found = {};
+    var pairs = [];
+    for (var i = 1; i * i <= n; i++) if (n % i === 0) pairs.push(i);
+    host.appendChild(el('div', 'pv-target', '🎯 Temukan semua cara menyusun <b>' + n + '</b> titik menjadi baris yang sama panjang!'));
+    var ctr = el('div', 'ar-ctr');
+    var minus = el('button', 'pv-btn', '−'), plus = el('button', 'pv-btn', '+');
+    var lab = el('div', 'ar-lab');
+    ctr.appendChild(minus); ctr.appendChild(lab); ctr.appendChild(plus);
+    host.appendChild(ctr);
+    var dots = el('div', 'ar-dots');
+    host.appendChild(dots);
+    var msg = el('div', 'ar-msg');
+    host.appendChild(msg);
+    var list = el('div', 'ar-list');
+    host.appendChild(list);
+    minus.addEventListener('click', function () { if (rows > 1) { rows--; render(); api.beep('tap'); } });
+    plus.addEventListener('click', function () { if (rows < n) { rows++; render(); api.beep('tap'); } });
+    function render() {
+      lab.innerHTML = '<b>' + rows + '</b> row' + (rows > 1 ? 's' : '');
+      var per = Math.floor(n / rows), left = n % rows;
+      var h = '';
+      for (var r = 0; r < rows; r++) { h += '<div class="ar-row">' + new Array(per + 1).join('<i></i>') + '</div>'; }
+      if (left) h += '<div class="ar-row left">' + new Array(left + 1).join('<i></i>') + '</div>';
+      dots.innerHTML = h;
+      if (!left) {
+        var a = Math.min(rows, per), b = Math.max(rows, per);
+        var isNew = !found[a];
+        found[a] = b;
+        msg.innerHTML = '✅ ' + rows + ' × ' + per + ' = ' + n + ' → <b>' + rows + '</b> and <b>' + per + '</b> are factors of ' + n + '!';
+        if (isNew) api.beep('good');
+      } else {
+        msg.innerHTML = '❌ ' + n + ' ÷ ' + rows + ' = ' + per + ' sisa <b>' + left + '</b> → ' + rows + ' is <b>not</b> a factor of ' + n + '.';
+      }
+      var keys = Object.keys(found).map(Number).sort(function (x, y) { return x - y; });
+      list.innerHTML = '<b>Factor pairs found:</b> ' + (keys.map(function (k) { return '(' + k + ', ' + found[k] + ')'; }).join(' ') || '–') +
+        (keys.length === pairs.length ? '<div class="pv-ok">🎉 Semua! Factors of ' + n + ': ' + pairs.concat(pairs.map(function (x) { return n / x; }).reverse()).filter(function (v, i, arr) { return arr.indexOf(v) === i; }).join(', ') + '</div>' : ' <small>(' + keys.length + ' / ' + pairs.length + ')</small>');
+      if (keys.length === pairs.length && p.gate) api.done();
+    }
+    render();
+  });
+
+  /* ================================================================
+     METODE KOTAK (grid method) untuk perkalian
+     params: { a: 34, b: 6, gate }
+     ================================================================ */
+  W.register('grid-method', function (host, p, api) {
+    var a = p.a || 34, b = p.b || 6;
+    var tens = Math.floor(a / 10) * 10, ones = a % 10;
+    var step = 0;
+    var box = el('div', 'gm2');
+    host.appendChild(box);
+    var msg = el('div', 'col-msg');
+    host.appendChild(msg);
+    var btn = el('button', 'btn primary', 'Next step ▶');
+    host.appendChild(btn);
+    var texts = [
+      'Pecah <b>' + a + '</b> menjadi <b>' + tens + '</b> dan <b>' + ones + '</b> (partition).',
+      '<b>' + tens + ' × ' + b + '</b> = ' + (tens / 10) + ' × ' + b + ' × 10 = <b>' + tens * b + '</b>',
+      '<b>' + ones + ' × ' + b + '</b> = <b>' + ones * b + '</b>',
+      'Jumlahkan: ' + tens * b + ' + ' + ones * b + ' = <b>' + a * b + '</b> 🎉'
+    ];
+    function render() {
+      box.innerHTML =
+        '<table class="gm2-t"><tr><th>×</th><th>' + (step >= 1 ? tens : '?') + '</th><th>' + (step >= 1 ? ones : '?') + '</th></tr>' +
+        '<tr><th>' + b + '</th><td class="' + (step === 2 ? 'now' : '') + '">' + (step >= 2 ? tens * b : '') + '</td><td class="' + (step === 3 ? 'now' : '') + '">' + (step >= 3 ? ones * b : '') + '</td></tr></table>' +
+        '<div class="gm2-sum">' + a + ' × ' + b + ' = ' + (step >= 4 ? '<b>' + (a * b) + '</b>' : '?') + '</div>';
+    }
+    btn.addEventListener('click', function () {
+      if (step < 4) {
+        step++;
+        msg.innerHTML = texts[step - 1];
+        render();
+        api.beep(step === 4 ? 'good' : 'tap');
+        if (step === 4) { btn.innerHTML = '🔄 Lagi'; if (p.gate) api.done(); }
+      } else { step = 0; btn.innerHTML = 'Next step ▶'; msg.innerHTML = ''; render(); }
+    });
+    render();
+  });
 })();

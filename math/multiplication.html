@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multiplication - Matematika Ajaib</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/topic.css">
+  <link rel="stylesheet" href="../shared/math.css">
+</head>
+<body class="math" data-root="../">
+
+  <div class="page">
+    <nav class="top-nav">
+      <a href="index.html" class="nav-btn">⬅️ Menu Matematika</a>
+      <div class="star-pill small">⭐ <span id="topic-stars">0 / 3</span></div>
+    </nav>
+
+    <header class="topic-header">
+      <div class="big-emoji">✖️</div>
+      <div>
+        <h1>Unit 5 · Multiplication, Multiples and Factors</h1>
+        <p>Times tables · multiples · factors · grid method · <b>2 soal ujian</b></p>
+      </div>
+    </header>
+
+    <div class="topic-tabs">
+      <button class="topic-tab active" data-tab="learn">📖 Penjelasan</button>
+      <button class="topic-tab" data-tab="practice">✏️ Latihan</button>
+    </div>
+
+    <section id="tab-learn">
+      <div class="steps">
+
+        <article class="step" data-title="Kelipatan">
+          <h2>1. Times Tables and Multiples 🔢</h2>
+          <p><span class="en">Multiples</span> (kelipatan) dari 6 adalah hasil tabel perkalian 6: 6, 12, 18, 24, … Pilih dua tabel untuk melihat <span class="en">common multiples</span> (kelipatan yang sama).</p>
+          <div data-widget="hundred-square" data-params='{"n":4,"also":3}'></div>
+          <div class="key-box">🔍 Pola: kelipatan <b>2</b> selalu genap · kelipatan <b>5</b> berakhiran 0 atau 5 · kelipatan <b>10</b> berakhiran 0</div>
+          <div class="check" data-gate>
+            <p class="check-q">Which number is a common multiple of 3 and 4?</p>
+            <button class="check-opt" data-hint="15 bukan kelipatan 4.">15</button>
+            <button class="check-opt" data-correct>12</button>
+            <button class="check-opt" data-hint="16 bukan kelipatan 3.">16</button>
+            <p class="check-fb" data-yes="Benar! 12 = 3 × 4 dan 12 = 4 × 3 ⭐"></p>
+          </div>
+        </article>
+
+        <article class="step" data-title="Faktor">
+          <h2>2. Factors 🧩</h2>
+          <p><span class="en">Factors</span> (faktor) adalah bilangan yang membagi habis sebuah bilangan. Dua faktor yang jika dikalikan menghasilkan bilangan itu disebut <span class="en">factor pair</span>.</p>
+          <div data-widget="array" data-params='{"n":12,"gate":true}' data-gate></div>
+          <div class="key-box">⚠️ Jangan tertukar: <b>factors</b> of 12 = 1, 2, 3, 4, 6, 12 (lebih kecil atau sama). <b>Multiples</b> of 12 = 12, 24, 36, … (lebih besar).</div>
+        </article>
+
+        <article class="step" data-title="Metode kotak">
+          <h2>3. Multiplying with the Grid Method 📊</h2>
+          <p>Untuk 2 angka × 1 angka: <b>pecah</b> (<span class="en">partition</span>) bilangannya menjadi puluhan dan satuan, kalikan masing-masing, lalu <b>jumlahkan</b>.</p>
+          <div data-widget="grid-method" data-params='{"a":34,"b":6,"gate":true}' data-gate></div>
+          <div class="key-box">💡 Kalikan puluhan dengan cepat: 6 × 40 = 6 × 4 × 10 = 24 × 10 = <b>240</b></div>
+        </article>
+
+        <article class="step" data-title="Soal cerita">
+          <h2>4. Word Problems 📝</h2>
+          <p>Kata-kata seperti <i>each, every, groups of, times, how many in … boxes</i> biasanya berarti <b>perkalian</b>.</p>
+          <div class="check" data-gate>
+            <p class="check-q">A bag has 15 sweets. How many sweets are in 4 bags?</p>
+            <button class="check-opt" data-hint="Ini perkalian: 4 × 15, bukan penjumlahan.">19</button>
+            <button class="check-opt" data-correct>60</button>
+            <button class="check-opt" data-hint="Hitung lagi: 4 × 10 = 40, 4 × 5 = 20.">45</button>
+            <p class="check-fb" data-yes="Tepat! 4 × 15 = 40 + 20 = 60 🍬"></p>
+          </div>
+        </article>
+
+        <article class="step" data-title="Kata kunci">
+          <h2>5. Key Words 📚</h2>
+          <div class="vocab-grid" id="vocab"></div>
+          <div class="key-box">✏️ Sudah siap? Tekan <b>Siap Latihan!</b></div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="tab-practice" hidden>
+      <div id="quiz"></div>
+    </section>
+
+    <p class="footer-note">Cambridge Primary Mathematics Stage 4 · EASE 1 · Unit 5</p>
+  </div>
+
+  <script src="../shared/progress.js"></script>
+  <script src="../shared/topic.js"></script>
+  <script src="../shared/math-widgets.js"></script>
+  <script src="multiplication.data.js"></script>
+  <script>
+    TamanTopic.init({
+      id: 'math/multiplication',
+      questions: window.TOPIC_QUESTIONS['math/multiplication'],
+      quizLength: 12,
+      vocab: [
+        ['multiply / times', 'kali'], ['product', 'hasil kali'], ['multiple', 'kelipatan'], ['common multiple', 'kelipatan persekutuan'],
+        ['factor', 'faktor'], ['factor pair', 'pasangan faktor'], ['divide', 'bagi'], ['remainder', 'sisa'],
+        ['array', 'susunan baris'], ['partition', 'memecah'], ['grid method', 'metode kotak'], ['each', 'masing-masing']
+      ]
+    });
+  </script>
+</body>
+</html>

@@ -128,7 +128,38 @@
 .oe-plus { font-size: 30px; font-weight: bold; }
 .oe-res { text-align: center; margin-top: 10px; font-size: 16px; }
 
+/* kotak 100 */
+.hs-bar { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px; }
+.hs-bar .pm-btn { min-height: 42px; padding: 4px 10px; }
+.hs-bar .pm-btn.on2 { background: #FDE68A; border-color: #F59E0B; }
+.hs-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; max-width: 460px; margin: 0 auto; }
+.hs-c { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border-radius: 6px; font-size: 13px; font-weight: bold; color: #94A3B8; }
+.hs-c.a { background: var(--accent); color: #FFFFFF; }
+.hs-c.b { background: #FDE68A; color: #92400E; }
+.hs-c.a.b { background: linear-gradient(135deg, var(--accent) 50%, #FBBF24 50%); color: #FFFFFF; outline: 3px solid #0F172A; }
+.hs-info { text-align: center; margin-top: 8px; font-size: 15px; }
+.hs-key { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: middle; }
+.hs-key.a { background: var(--accent); } .hs-key.b { background: #FDE68A; }
+
+/* array */
+.ar-ctr { display: flex; gap: 12px; align-items: center; justify-content: center; }
+.ar-lab { font-size: 20px; min-width: 90px; text-align: center; }
+.ar-dots { display: flex; flex-direction: column; align-items: center; gap: 5px; margin: 12px 0; min-height: 40px; }
+.ar-row { display: flex; gap: 5px; }
+.ar-row i { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); display: block; }
+.ar-row.left i { background: #CBD5E1; }
+.ar-msg { text-align: center; font-size: 16px; }
+.ar-list { text-align: center; margin-top: 8px; font-size: 15px; }
+
+/* metode kotak */
+.gm2-t { border-collapse: collapse; margin: 0 auto; font-size: 26px; }
+.gm2-t th, .gm2-t td { border: 3px solid var(--accent); min-width: 90px; height: 56px; text-align: center; background: #FFFFFF; }
+.gm2-t th { background: var(--accent-soft); }
+.gm2-t td.now { background: #FEF3C7; }
+.gm2-sum { text-align: center; font-size: 26px; margin-top: 10px; }
+
 @media (max-width: 600px) {
+  .gm2-t th, .gm2-t td { min-width: 70px; }
   .pv-digit { font-size: 32px; }
   .pv-btn { width: 46px; }
   .tt-table { grid-template-columns: repeat(4, 56px); }
