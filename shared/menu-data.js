@@ -52,7 +52,7 @@ window.TAMAN_MENU = {
         {
           unit: 6, title: '2D Shapes', emoji: '🔷', examQuestions: 2,
           modules: [
-            { id: 'math/2d-shapes', title: '2D Shapes, Tessellation & Symmetry', icon: '🔷', desc: 'Bangun datar, pola ubin, dan garis simetri.', href: 'math/2d-shapes.html', status: 'soon', maxStars: 3 }
+            { id: 'math/2d-shapes', title: '2D Shapes, Tessellation & Symmetry', icon: '🔷', desc: 'Bangun datar, pola ubin, dan garis simetri.', href: 'math/2d-shapes.html', status: 'ready', maxStars: 3 }
           ]
         },
         {

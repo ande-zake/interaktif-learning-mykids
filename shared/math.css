@@ -158,6 +158,28 @@
 .gm2-t td.now { background: #FEF3C7; }
 .gm2-sum { text-align: center; font-size: 26px; margin-top: 10px; }
 
+/* bangun datar */
+.sh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.sh-card { font: inherit; font-weight: bold; font-size: 13px; background: #FFFFFF; border: 3px solid var(--line); border-radius: 16px; padding: 8px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; touch-action: manipulation; }
+.sh-card.on { border-color: var(--accent); background: var(--accent-soft); }
+.sh-svg { width: 64px; height: 64px; }
+.sh-svg polygon, .sh-svg circle { fill: #93C5FD; stroke: #1D4ED8; stroke-width: 3; stroke-linejoin: round; }
+.q-visual .sh-svg { width: 90px; height: 90px; margin: 0 6px; }
+.sh-info { text-align: center; font-size: 16px; margin-top: 10px; min-height: 1.5em; }
+
+/* tessellation & simetri */
+.ts-stage { text-align: center; }
+.ts-svg { width: 100%; max-width: 420px; border-radius: 14px; }
+.ts-msg { text-align: center; font-size: 16px; margin-top: 8px; }
+.sy-stage { text-align: center; }
+.sy-svg { width: 100%; max-width: 280px; background: #FFFFFF; border-radius: 16px; }
+.sy-shape { fill: #BFDBFE; stroke: #1D4ED8; stroke-width: 2; }
+.sy-line { stroke: #64748B; stroke-width: 1.5; stroke-dasharray: 4 3; pointer-events: none; }
+.sy-line.yes { stroke: #16A34A; stroke-width: 3; stroke-dasharray: none; }
+.sy-line.no { stroke: #EF4444; stroke-width: 2; opacity: 0.5; }
+.sy-hit { stroke: rgba(0,0,0,0); stroke-width: 12; cursor: pointer; pointer-events: stroke; }
+.sy-count { margin-top: 6px; font-size: 16px; }
+
 @media (max-width: 600px) {
   .gm2-t th, .gm2-t td { min-width: 70px; }
   .pv-digit { font-size: 32px; }

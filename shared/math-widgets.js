@@ -557,4 +557,193 @@
     });
     render();
   });
+
+  /* ================================================================
+     BANGUN DATAR (polygon)
+     ================================================================ */
+  function regPoly(n, r, cx, cy, rot) {
+    var pts = [];
+    for (var i = 0; i < n; i++) {
+      var a = (rot || -90) * Math.PI / 180 + i * 2 * Math.PI / n;
+      pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+    }
+    return pts;
+  }
+  function ptsStr(pts) { return pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); }
+  var SHAPES = {
+    triangle: { name: 'triangle', id: 'segitiga', sides: 3, reg: 'regular (equilateral)', pts: regPoly(3, 42, 50, 56) },
+    square: { name: 'square', id: 'persegi', sides: 4, reg: 'regular', pts: [[14, 14], [86, 14], [86, 86], [14, 86]] },
+    rectangle: { name: 'rectangle', id: 'persegi panjang', sides: 4, reg: 'irregular (quadrilateral)', pts: [[6, 26], [94, 26], [94, 74], [6, 74]] },
+    pentagon: { name: 'pentagon', id: 'segi lima', sides: 5, reg: 'regular', pts: regPoly(5, 42, 50, 54) },
+    hexagon: { name: 'hexagon', id: 'segi enam', sides: 6, reg: 'regular', pts: regPoly(6, 42, 50, 50, 0) },
+    octagon: { name: 'octagon', id: 'segi delapan', sides: 8, reg: 'regular', pts: regPoly(8, 42, 50, 50, 22.5) },
+    ipent: { name: 'pentagon', id: 'segi lima', sides: 5, reg: 'irregular', pts: [[10, 40], [50, 8], [92, 30], [80, 90], [22, 84]] },
+    kite: { name: 'kite (quadrilateral)', id: 'layang-layang', sides: 4, reg: 'irregular', pts: [[50, 6], [80, 36], [50, 94], [20, 36]] },
+    parallelogram: { name: 'parallelogram (quadrilateral)', id: 'jajar genjang', sides: 4, reg: 'irregular', pts: [[24, 22], [94, 22], [76, 78], [6, 78]] },
+    circle: { name: 'circle', id: 'lingkaran', sides: 0, reg: 'not a polygon (curved)', circle: true }
+  };
+  function shapeSVG(key, cls) {
+    var s = SHAPES[key];
+    return '<svg viewBox="0 0 100 100" class="' + (cls || 'sh-svg') + '">' +
+      (s.circle ? '<circle cx="50" cy="50" r="42"/>' : '<polygon points="' + ptsStr(s.pts) + '"/>') + '</svg>';
+  }
+  window.TamanMath.shapeSVG = shapeSVG;
+
+  W.register('polygons', function (host, p, api) {
+    var keys = p.only || ['triangle', 'square', 'rectangle', 'pentagon', 'hexagon', 'octagon', 'ipent', 'kite', 'circle'];
+    var seen = {};
+    host.appendChild(el('p', 'sort-help', '👆 Ketuk setiap bangun untuk melihat nama dan sifatnya.'));
+    var grid = el('div', 'sh-grid');
+    host.appendChild(grid);
+    var info = el('div', 'sh-info', '&nbsp;');
+    host.appendChild(info);
+    keys.forEach(function (k) {
+      var s = SHAPES[k];
+      var b = el('button', 'sh-card' + (p.highlight === k ? ' on' : ''), shapeSVG(k) + '<span>' + (seen[k] ? s.name : '?') + '</span>');
+      b.addEventListener('click', function () {
+        seen[k] = true;
+        b.querySelector('span').textContent = s.name.split(' (')[0];
+        Array.prototype.forEach.call(grid.children, function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+        info.innerHTML = '<b>' + s.name + '</b> (' + s.id + ') · ' +
+          (s.circle ? 'curved side, <b>no</b> straight sides, <b>not a polygon</b>' : '<b>' + s.sides + '</b> straight sides · <b>' + s.sides + '</b> vertices (sudut/titik) · ' + s.reg);
+        api.speak(s.name.split(' (')[0]);
+        api.beep('tap');
+        if (p.gate && Object.keys(seen).length === keys.length) api.done();
+      });
+      grid.appendChild(b);
+    });
+  });
+
+  /* ================================================================
+     POLA UBIN (TESSELLATION)
+     params: { shape: 'hexagon', gate }
+     ================================================================ */
+  W.register('tessellation', function (host, p, api) {
+    var opts = [['square', '⬛ square', true], ['triangle', '🔺 triangle', true], ['hexagon', '⬢ hexagon', true], ['circle', '⚪ circle', false], ['octagon', '🛑 octagon', false], ['pentagon', '⬟ pentagon', false]];
+    var cur = p.shape || 'square', seen = {};
+    var bar = el('div', 'hs-bar');
+    host.appendChild(bar);
+    var stage = el('div', 'ts-stage');
+    host.appendChild(stage);
+    var msg = el('div', 'ts-msg');
+    host.appendChild(msg);
+    var COL = ['#FCA5A5', '#FDE68A', '#86EFAC', '#93C5FD', '#C4B5FD', '#F9A8D4'];
+    function poly(pts, i) { return '<polygon points="' + ptsStr(pts) + '" fill="' + COL[i % COL.length] + '" stroke="#334155" stroke-width="1.5"/>'; }
+    function draw(k) {
+      var h = '', i = 0, x, y, r;
+      if (k === 'square') { for (y = 0; y < 200; y += 40) for (x = 0; x < 320; x += 40) h += poly([[x, y], [x + 40, y], [x + 40, y + 40], [x, y + 40]], i++ + (y / 40)); }
+      if (k === 'triangle') {
+        var s2 = 48, th = s2 * Math.sqrt(3) / 2;
+        for (y = 0, r = 0; y < 220; y += th, r++) for (x = -s2; x < 340; x += s2) {
+          var o = (r % 2) * s2 / 2;
+          h += poly([[x + o, y + th], [x + o + s2, y + th], [x + o + s2 / 2, y]], i++);
+          h += poly([[x + o + s2 / 2, y], [x + o + s2 * 1.5, y], [x + o + s2, y + th]], i++ + 3);
+        }
+      }
+      if (k === 'hexagon') {
+        r = 26; var w = Math.sqrt(3) * r;
+        for (y = 0, row = 0; y < 240; y += 1.5 * r, row++) for (x = (row % 2) * w / 2 - w; x < 360; x += w) { var row; h += poly(regPoly(6, r, x, y, -90), i++ + row); }
+      }
+      if (k === 'circle') { for (y = 22; y < 220; y += 44) for (x = 22; x < 340; x += 44) h += '<circle cx="' + x + '" cy="' + y + '" r="22" fill="' + COL[i++ % 6] + '" stroke="#334155" stroke-width="1.5"/>'; }
+      if (k === 'octagon') {
+        var R = 28 / Math.cos(Math.PI / 8);
+        for (y = 28; y < 230; y += 56) for (x = 28; x < 350; x += 56) h += poly(regPoly(8, R, x, y, 22.5), i++);
+      }
+      if (k === 'pentagon') {
+        for (y = 30; y < 230; y += 66) for (x = 30; x < 350; x += 68) { h += poly(regPoly(5, 36, x, y, -90), i++); }
+      }
+      return '<svg viewBox="0 0 320 200" class="ts-svg"><defs><clipPath id="tsclip"><rect x="0" y="0" width="320" height="200" rx="14"/></clipPath></defs>' +
+        '<rect x="0" y="0" width="320" height="200" rx="14" fill="#EF4444" opacity="0.55"/><g clip-path="url(#tsclip)">' + h + '</g></svg>';
+    }
+    function show(k) {
+      cur = k; seen[k] = true;
+      var info = opts.filter(function (o) { return o[0] === k; })[0];
+      Array.prototype.forEach.call(bar.children, function (b) { b.classList.toggle('on', b.getAttribute('data-k') === k); });
+      stage.innerHTML = draw(k);
+      msg.innerHTML = info[2]
+        ? '✅ <b>' + k + 's tessellate!</b> Bangun ini menutup bidang <b>tanpa celah dan tanpa tumpang tindih</b>.'
+        : '❌ <b>' + k + 's do not tessellate.</b> Lihat bagian <b style="color:#DC2626">merah</b>: ada <b>celah (gaps)</b>' + (k === 'octagon' ? ' berbentuk persegi.' : '.');
+      api.beep(info[2] ? 'good' : 'bad');
+      if (p.gate && Object.keys(seen).length >= 4) api.done();
+    }
+    opts.forEach(function (o) {
+      var b = el('button', 'pm-btn', o[1]);
+      b.setAttribute('data-k', o[0]);
+      b.addEventListener('click', function () { show(o[0]); });
+      bar.appendChild(b);
+    });
+    show(cur);
+  });
+
+  /* ================================================================
+     GARIS SIMETRI (dicek dengan pencerminan sungguhan)
+     params: { shape: 'rectangle', gate }
+     ================================================================ */
+  var SYM = {
+    square: { label: '⬛ square', key: 'square', angles: [0, 45, 90, 135] },
+    rectangle: { label: '▭ rectangle', key: 'rectangle', angles: [0, 45, 90, 135] },
+    triangle: { label: '🔺 equilateral triangle', key: 'triangle', angles: [90, 30, 150, 0] },
+    kite: { label: '🪁 kite', key: 'kite', angles: [90, 0, 45] },
+    parallelogram: { label: '▱ parallelogram', key: 'parallelogram', angles: [0, 90, 45, 135] },
+    hexagon: { label: '⬢ regular hexagon', key: 'hexagon', angles: [0, 30, 60, 90, 120, 150] }
+  };
+  function isSymmetric(pts, cx, cy, deg) {
+    var a = deg * Math.PI / 180, dx = Math.cos(a), dy = Math.sin(a);
+    return pts.every(function (pt) {
+      var vx = pt[0] - cx, vy = pt[1] - cy, d = vx * dx + vy * dy;
+      var rx = cx + 2 * d * dx - vx, ry = cy + 2 * d * dy - vy;
+      return pts.some(function (q) { return Math.abs(q[0] - rx) < 0.8 && Math.abs(q[1] - ry) < 0.8; });
+    });
+  }
+  W.register('symmetry', function (host, p, api) {
+    var cur = p.shape || 'rectangle', found = {};
+    var bar = el('div', 'hs-bar');
+    if (!p.only) host.appendChild(bar);
+    var stage = el('div', 'sy-stage');
+    host.appendChild(stage);
+    var msg = el('div', 'ts-msg', '👆 Ketuk sebuah <b>garis putus-putus</b>. Apakah kedua bagiannya sama persis jika dilipat?');
+    host.appendChild(msg);
+    Object.keys(SYM).forEach(function (k) {
+      var b = el('button', 'pm-btn', SYM[k].label);
+      b.setAttribute('data-k', k);
+      b.addEventListener('click', function () { cur = k; render(); api.beep('tap'); });
+      bar.appendChild(b);
+    });
+    function render() {
+      var S = SYM[cur], sh = SHAPES[S.key];
+      var cx = 0, cy = 0;
+      sh.pts.forEach(function (q) { cx += q[0]; cy += q[1]; });
+      cx /= sh.pts.length; cy /= sh.pts.length;
+      if (S.key === 'triangle') { cx = 50; cy = 56; }
+      var total = S.angles.filter(function (a) { return isSymmetric(sh.pts, cx, cy, a); }).length;
+      found[cur] = found[cur] || {};
+      Array.prototype.forEach.call(bar.children, function (b) { b.classList.toggle('on', b.getAttribute('data-k') === cur); });
+      var h = '<svg viewBox="-10 -10 120 120" class="sy-svg"><polygon points="' + ptsStr(sh.pts) + '" class="sy-shape"/>';
+      S.angles.forEach(function (deg, i) {
+        var a = deg * Math.PI / 180, L = 62;
+        var x1 = cx - Math.cos(a) * L, y1 = cy - Math.sin(a) * L, x2 = cx + Math.cos(a) * L, y2 = cy + Math.sin(a) * L;
+        var st = found[cur][i];
+        h += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" class="sy-line ' + (st || '') + '"/>' +
+          '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" class="sy-hit" data-i="' + i + '"/>';
+      });
+      stage.innerHTML = h + '</svg><div class="sy-count">Lines of symmetry found: <b>' +
+        Object.keys(found[cur]).filter(function (i) { return found[cur][i] === 'yes'; }).length + '</b></div>';
+      Array.prototype.forEach.call(stage.querySelectorAll('.sy-hit'), function (ln) {
+        ln.addEventListener('click', function () {
+          var i = +ln.getAttribute('data-i'), ok = isSymmetric(sh.pts, cx, cy, S.angles[i]);
+          found[cur][i] = ok ? 'yes' : 'no';
+          var yes = Object.keys(found[cur]).filter(function (j) { return found[cur][j] === 'yes'; }).length;
+          render();
+          msg.innerHTML = ok ? '✅ Ya! Ini <b>line of symmetry</b>: kedua bagian sama persis seperti bayangan cermin.' : '❌ Bukan. Kalau dilipat di garis ini, kedua bagian <b>tidak</b> sama persis.';
+          if (yes === total && (total > 0 || Object.keys(found[cur]).length === S.angles.length)) {
+            msg.innerHTML += '<br>🎉 A ' + sh.name.split(' (')[0] + ' has <b>' + total + '</b> line' + (total === 1 ? '' : 's') + ' of symmetry' + (total === 0 ? ' — tidak ada sama sekali!' : '.');
+            if (p.gate) api.done();
+          }
+          api.beep(ok ? 'good' : 'bad');
+        });
+      });
+    }
+    render();
+  });
 })();

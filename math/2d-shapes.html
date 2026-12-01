@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2D Shapes - Matematika Ajaib</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/topic.css">
+  <link rel="stylesheet" href="../shared/math.css">
+</head>
+<body class="math" data-root="../">
+
+  <div class="page">
+    <nav class="top-nav">
+      <a href="index.html" class="nav-btn">⬅️ Menu Matematika</a>
+      <div class="star-pill small">⭐ <span id="topic-stars">0 / 3</span></div>
+    </nav>
+
+    <header class="topic-header">
+      <div class="big-emoji">🔷</div>
+      <div>
+        <h1>Unit 6 · 2D Shapes</h1>
+        <p>Polygons · regular & irregular · tessellation · lines of symmetry · <b>2 soal ujian</b></p>
+      </div>
+    </header>
+
+    <div class="topic-tabs">
+      <button class="topic-tab active" data-tab="learn">📖 Penjelasan</button>
+      <button class="topic-tab" data-tab="practice">✏️ Latihan</button>
+    </div>
+
+    <section id="tab-learn">
+      <div class="steps">
+
+        <article class="step" data-title="Poligon">
+          <h2>1. Polygons 🔺⬛⬟</h2>
+          <p><span class="en">Polygon</span> (poligon) adalah bangun datar dengan <b>sisi lurus</b> (<span class="en">sides</span>). Titik pojoknya disebut <span class="en">vertices</span>. Namanya diambil dari jumlah sisinya: tri = 3, quad = 4, penta = 5, hexa = 6, octa = 8.</p>
+          <div data-widget="polygons" data-params='{"gate":true}' data-gate></div>
+        </article>
+
+        <article class="step" data-title="Beraturan">
+          <h2>2. Regular and Irregular 📏</h2>
+          <p><span class="en">Regular polygon</span>: <b>semua sisi sama panjang</b> dan <b>semua sudut sama besar</b>. Kalau tidak, disebut <span class="en">irregular</span>.</p>
+          <div data-widget="polygons" data-params='{"only":["pentagon","ipent","square","rectangle"]}'></div>
+          <div class="key-box">⚠️ Persegi panjang (rectangle) itu <b>irregular</b>, karena sisinya tidak sama panjang walaupun semua sudutnya siku-siku.</div>
+          <div class="check" data-gate>
+            <p class="check-q">Is a square a regular polygon?</p>
+            <button class="check-opt" data-correct>Yes</button>
+            <button class="check-opt" data-hint="Sisi persegi semuanya sama, dan sudutnya juga sama (90°).">No</button>
+            <p class="check-fb" data-yes="Benar! Persegi = segi empat beraturan ⬛"></p>
+          </div>
+        </article>
+
+        <article class="step" data-title="Pola ubin">
+          <h2>3. Tessellation 🧱</h2>
+          <p>Bangun dikatakan <span class="en">tessellate</span> kalau bisa disusun menutup bidang <b>tanpa celah (gaps)</b> dan <b>tanpa tumpang tindih (overlaps)</b>, seperti ubin lantai. Coba minimal 4 bangun!</p>
+          <div data-widget="tessellation" data-params='{"gate":true}' data-gate></div>
+        </article>
+
+        <article class="step" data-title="Simetri">
+          <h2>4. Lines of Symmetry 🪞</h2>
+          <p><span class="en">Line of symmetry</span> (garis simetri): kalau bangun dilipat di garis itu, kedua bagiannya <b>sama persis</b> seperti bayangan di cermin. Temukan <b>semua</b> garis simetri satu bangun!</p>
+          <div data-widget="symmetry" data-params='{"shape":"rectangle","gate":true}' data-gate></div>
+          <div class="key-box">square = 4 · rectangle = 2 · equilateral triangle = 3 · regular hexagon = 6 · parallelogram = 0</div>
+        </article>
+
+        <article class="step" data-title="Kata kunci">
+          <h2>5. Key Words 📚</h2>
+          <div class="vocab-grid" id="vocab"></div>
+          <div class="key-box">✏️ Sudah siap? Tekan <b>Siap Latihan!</b></div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="tab-practice" hidden>
+      <div id="quiz"></div>
+    </section>
+
+    <p class="footer-note">Cambridge Primary Mathematics Stage 4 · EASE 1 · Unit 6</p>
+  </div>
+
+  <script src="../shared/progress.js"></script>
+  <script src="../shared/topic.js"></script>
+  <script src="../shared/math-widgets.js"></script>
+  <script src="2d-shapes.data.js"></script>
+  <script>
+    TamanTopic.init({
+      id: 'math/2d-shapes',
+      questions: window.TOPIC_QUESTIONS['math/2d-shapes'],
+      quizLength: 12,
+      vocab: [
+        ['polygon', 'poligon'], ['side', 'sisi'], ['vertex / vertices', 'titik sudut'], ['triangle', 'segitiga'],
+        ['quadrilateral', 'segi empat'], ['pentagon', 'segi lima'], ['hexagon', 'segi enam'], ['octagon', 'segi delapan'],
+        ['regular', 'beraturan'], ['irregular', 'tidak beraturan'], ['tessellate', 'membentuk pola ubin'], ['gap', 'celah'],
+        ['overlap', 'tumpang tindih'], ['line of symmetry', 'garis simetri'], ['reflection', 'pencerminan']
+      ]
+    });
+  </script>
+</body>
+</html>
