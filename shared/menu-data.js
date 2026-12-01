@@ -16,8 +16,8 @@ window.TAMAN_MENU = {
   subjects: [
     {
       id: 'math',
-      name: 'Matematika',
-      nickname: 'Matematika Ajaib',
+      name: 'Math',
+      nickname: 'Math Ajaib',
       emoji: '🔢',
       folder: 'math',
       theme: 'math',

@@ -62,7 +62,7 @@
       var MENU = window.TAMAN_MENU, P = window.TamanProgress;
       // mock ujian
       var ex = document.getElementById('exam');
-      [['math', '🔢 Matematika'], ['science', '🔬 Science'], ['english', '🌍 English']].forEach(function (e) {
+      [['math', '🔢 Math'], ['science', '🔬 Science'], ['english', '🌍 English']].forEach(function (e) {
         var d = P.getData('exam/' + e[0]);
         var hist = (d.history || []).map(function (h) { return h.pct + '%'; }).join(' → ');
         var div = document.createElement('div');

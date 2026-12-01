@@ -3,21 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jago Pecahan & Persen - Kelas 4 SD</title>
+    <title>Jago Pecahan & Persen - Math Ajaib</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Fredoka (Judul Ramah Anak) & Plus Jakarta Sans (Teks Jelas) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        display: ['Fredoka', 'sans-serif'],
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Comic Sans MS', 'Chalkboard SE', 'Arial Rounded MT Bold', 'sans-serif'],
+                        sans: ['Comic Sans MS', 'Chalkboard SE', 'Arial Rounded MT Bold', 'sans-serif'],
                     },
                     colors: {
                         brand: {
@@ -49,13 +45,37 @@
     </script>
 
     <style>
-        body {
-            background-color: #f4f7fb;
-            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-            background-size: 24px 24px;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
+        /* Tema mengikuti shared/style.css + topic.css (body.math) */
+        body { padding: 20px 0 40px; }
+        .pc-top { padding: 0 16px; gap: 16px; }
+        .topic-header h1 { font-weight: bold; }
+        .pc-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .pc-icon-btn {
+            min-height: 44px; min-width: 44px; padding: 6px 12px;
+            border-radius: 999px; background: #FFFFFF; border: 3px solid var(--line);
+            font: inherit; font-weight: bold; font-size: 15px; color: var(--ink);
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
         }
+        .pc-tabs {
+            display: flex; gap: 8px; overflow-x: auto; padding: 8px;
+            background: #FFFFFF; border-radius: 22px; border: 3px solid var(--line);
+            -webkit-overflow-scrolling: touch;
+        }
+        .pc-tab {
+            flex: none; display: inline-flex; align-items: center; gap: 8px;
+            min-height: 48px; padding: 8px 14px; border-radius: 16px; border: none;
+            font: inherit; font-weight: bold; font-size: 15px;
+            background: transparent; color: var(--ink-soft); cursor: pointer; white-space: nowrap;
+        }
+        .pc-tab.active { background: var(--accent); color: #FFFFFF; box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12); }
+        .pc-tab .num {
+            width: 24px; height: 24px; border-radius: 50%; background: rgba(255, 255, 255, 0.85);
+            color: var(--accent-dark); font-size: 12px; display: inline-flex; align-items: center; justify-content: center;
+        }
+        .pc-tab:not(.active) .num { background: var(--accent-soft); }
+        .pc-primary { background: var(--accent) !important; color: #FFFFFF !important; box-shadow: 0 5px 0 var(--accent-dark) !important; }
+        .pc-primary:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--accent-dark) !important; }
+        main > section > div:first-child.bg-white { border-width: 3px; }
 
         /* Kartu 3D Flip untuk Modul 4 */
         .perspective-1000 {
@@ -156,85 +176,64 @@
             transform: scale(0.9);
         }
     </style>
+    <link rel="stylesheet" href="../shared/style.css">
+    <link rel="stylesheet" href="../shared/topic.css">
 </head>
-<body class="font-sans text-slate-800 min-h-screen flex flex-col">
+<body class="math font-sans text-slate-800 min-h-screen flex flex-col" data-root="../">
 
-    <!-- ==================== HEADER UTAMA ==================== -->
-    <header class="bg-white/95 backdrop-blur-md border-b-2 border-slate-200 sticky top-0 z-40 shadow-sm">
-        <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-            <!-- Logo & Judul -->
-            <div class="flex items-center gap-3">
-                <a href="index.html" class="px-3 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 border-2 border-slate-200 text-slate-700 font-bold text-sm flex items-center gap-1.5 transition active:scale-95" title="Kembali ke Menu Matematika">
-                    <span>🏠</span>
-                    <span class="hidden sm:inline">Menu</span>
-                </a>
-                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white font-display text-2xl shadow-md shadow-sky-200">
-                    %
-                </div>
-                <div>
-                    <h1 class="font-display text-xl sm:text-2xl font-bold text-slate-800 leading-tight">
-                        Jago Pecahan & Persen
-                    </h1>
-                    <p class="text-xs sm:text-sm font-semibold text-slate-500">Matematika Seru Kelas 4 SD</p>
-                </div>
-            </div>
-
-            <!-- Indikator Skor, Suara, & Pengaturan -->
-            <div class="flex items-center gap-2 sm:gap-3">
-                <!-- Total Bintang -->
-                <div class="bg-amber-50 border-2 border-amber-300 px-3 py-1.5 rounded-2xl flex items-center gap-1.5 shadow-sm" title="Total Bintang Terkumpul">
-                    <span class="text-lg">⭐</span>
-                    <span id="header-stars" class="font-display font-bold text-amber-700 text-base sm:text-lg">0 / 15</span>
-                </div>
-
-                <!-- Tombol Suara -->
-                <button id="btn-sound" onclick="toggleSound()" class="p-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 border-2 border-slate-200 text-slate-700 transition active:scale-95" title="Suara Efek">
-                    <span id="icon-sound" class="text-lg">🔊</span>
-                </button>
-
-                <!-- Tombol Pengaturan -->
-                <button onclick="openSettingsModal()" class="px-3.5 py-2 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border-2 border-indigo-200 text-indigo-700 font-bold text-sm flex items-center gap-2 transition active:scale-95 shadow-sm">
+    <!-- ==================== HEADER (tema bersama) ==================== -->
+    <div class="page pc-top">
+        <nav class="top-nav">
+            <a href="index.html" class="nav-btn">⬅️ Menu Math</a>
+            <div class="pc-tools">
+                <div class="star-pill small" title="Total Bintang Terkumpul">⭐ <span id="header-stars">0 / 15</span></div>
+                <button id="btn-sound" onclick="toggleSound()" class="pc-icon-btn" title="Suara Efek"><span id="icon-sound">🔊</span></button>
+                <button onclick="openSettingsModal()" class="pc-icon-btn" title="Pengaturan">
                     <span>⚙️</span>
-                    <span class="hidden sm:inline">Pengaturan</span>
-                    <span id="lock-badge" class="hidden text-xs bg-amber-400 text-slate-900 px-1.5 py-0.5 rounded-lg">🔒</span>
-                </button>
-            </div>
-        </div>
-
-        <!-- ==================== NAVIGASI 5 MODUL ==================== -->
-        <nav class="bg-slate-50 border-t border-slate-200 overflow-x-auto">
-            <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex gap-2 min-w-max">
-                <button onclick="switchTab(1)" id="tab-btn-1" class="tab-btn px-3.5 py-2 rounded-xl font-bold text-sm flex items-center gap-2 transition border-2">
-                    <span class="w-6 h-6 rounded-full bg-white/80 text-xs flex items-center justify-center font-extrabold">1</span>
-                    <span>Kenal Pecahan · <i>Fractions</i></span>
-                    <span id="tab-stars-1" class="text-xs">☆☆☆</span>
-                </button>
-                <button onclick="switchTab(2)" id="tab-btn-2" class="tab-btn px-3.5 py-2 rounded-xl font-bold text-sm flex items-center gap-2 transition border-2">
-                    <span class="w-6 h-6 rounded-full bg-white/80 text-xs flex items-center justify-center font-extrabold">2</span>
-                    <span>Pecahan Senilai · <i>Equivalent</i></span>
-                    <span id="tab-stars-2" class="text-xs">☆☆☆</span>
-                </button>
-                <button onclick="switchTab(3)" id="tab-btn-3" class="tab-btn px-3.5 py-2 rounded-xl font-bold text-sm flex items-center gap-2 transition border-2">
-                    <span class="w-6 h-6 rounded-full bg-white/80 text-xs flex items-center justify-center font-extrabold">3</span>
-                    <span>Jembatan Persen · <i>Percentages</i></span>
-                    <span id="tab-stars-3" class="text-xs">☆☆☆</span>
-                </button>
-                <button onclick="switchTab(4)" id="tab-btn-4" class="tab-btn px-3.5 py-2 rounded-xl font-bold text-sm flex items-center gap-2 transition border-2">
-                    <span class="w-6 h-6 rounded-full bg-white/80 text-xs flex items-center justify-center font-extrabold">4</span>
-                    <span>Trik Cepat & Sandbox</span>
-                    <span id="tab-stars-4" class="text-xs">☆☆☆</span>
-                </button>
-                <button onclick="switchTab(5)" id="tab-btn-5" class="tab-btn px-3.5 py-2 rounded-xl font-bold text-sm flex items-center gap-2 transition border-2">
-                    <span class="w-6 h-6 rounded-full bg-white/80 text-xs flex items-center justify-center font-extrabold">5</span>
-                    <span>Practice Arena ⚡</span>
-                    <span id="tab-stars-5" class="text-xs">☆☆☆</span>
+                    <span id="lock-badge" class="hidden text-xs">🔒</span>
                 </button>
             </div>
         </nav>
-    </header>
+
+        <header class="topic-header">
+            <div class="big-emoji">🍕</div>
+            <div>
+                <h1>Jago Pecahan &amp; Persen</h1>
+                <p>Fractions · equivalent fractions · fractions of amounts · percentages · game latihan tambahan</p>
+            </div>
+        </header>
+
+        <nav class="pc-tabs">
+            <button onclick="switchTab(1)" id="tab-btn-1" class="tab-btn pc-tab">
+                <span class="num">1</span>
+                <span>Kenal Pecahan · <i>Fractions</i></span>
+                <span id="tab-stars-1" class="text-xs">☆☆☆</span>
+            </button>
+            <button onclick="switchTab(2)" id="tab-btn-2" class="tab-btn pc-tab">
+                <span class="num">2</span>
+                <span>Pecahan Senilai · <i>Equivalent</i></span>
+                <span id="tab-stars-2" class="text-xs">☆☆☆</span>
+            </button>
+            <button onclick="switchTab(3)" id="tab-btn-3" class="tab-btn pc-tab">
+                <span class="num">3</span>
+                <span>Jembatan Persen · <i>Percentages</i></span>
+                <span id="tab-stars-3" class="text-xs">☆☆☆</span>
+            </button>
+            <button onclick="switchTab(4)" id="tab-btn-4" class="tab-btn pc-tab">
+                <span class="num">4</span>
+                <span>Trik Cepat & Sandbox</span>
+                <span id="tab-stars-4" class="text-xs">☆☆☆</span>
+            </button>
+            <button onclick="switchTab(5)" id="tab-btn-5" class="tab-btn pc-tab">
+                <span class="num">5</span>
+                <span>Practice Arena ⚡</span>
+                <span id="tab-stars-5" class="text-xs">☆☆☆</span>
+            </button>
+        </nav>
+    </div>
 
     <!-- ==================== KONTEN UTAMA ==================== -->
-    <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-6">
+    <main class="flex-1 w-full mx-auto px-4 py-5" style="max-width: 980px;">
 
         <!-- =========================================================
              MODUL 1: KENAL PECAHAN (PIZZA, COKELAT, BATERAI)
@@ -655,7 +654,7 @@
                 </div>
 
                 <div class="flex flex-wrap justify-center gap-3 pt-2">
-                    <button onclick="startQuiz()" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-600 hover:to-indigo-700 text-white font-display font-bold text-xl shadow-lg shadow-indigo-200 transition transform hover:scale-105 active:scale-95">
+                    <button onclick="startQuiz()" class="px-8 py-4 rounded-2xl pc-primary font-display font-bold text-xl shadow-lg shadow-indigo-200 transition transform hover:scale-105 active:scale-95">
                         Mulai Tantangan! 🚀
                     </button>
                     <button onclick="openSettingsModal()" class="px-5 py-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-base transition">
@@ -730,7 +729,7 @@
                 </div>
 
                 <div class="flex flex-wrap justify-center gap-3 pt-2">
-                    <button onclick="startQuiz()" class="px-6 py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-display font-bold text-lg shadow-md transition">
+                    <button onclick="startQuiz()" class="px-6 py-3.5 rounded-2xl pc-primary font-display font-bold text-lg shadow-md transition">
                         Main Lagi 🔄
                     </button>
                     <button onclick="switchTab(1)" class="px-6 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-base transition">
@@ -761,7 +760,7 @@
                 <div id="lock-math-question" class="font-display text-2xl font-bold text-indigo-600">7 × 8 = ?</div>
                 <div class="flex justify-center gap-2 max-w-xs mx-auto">
                     <input type="number" id="lock-math-input" placeholder="Jawaban..." class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 text-center font-bold text-lg focus:border-indigo-500 outline-none">
-                    <button onclick="verifySettingsUnlock()" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold">Buka</button>
+                    <button onclick="verifySettingsUnlock()" class="px-5 py-2.5 rounded-xl pc-primary font-bold">Buka</button>
                 </div>
                 <p id="lock-error-msg" class="text-xs font-bold text-rose-600 hidden">Jawaban belum tepat, coba lagi ya!</p>
             </div>
@@ -856,7 +855,7 @@
             </div>
 
             <div class="pt-2">
-                <button onclick="closeSettingsModal()" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-base shadow-md">
+                <button onclick="closeSettingsModal()" class="w-full py-3 rounded-2xl pc-primary font-display font-bold text-base shadow-md">
                     Simpan & Tutup ✓
                 </button>
             </div>
@@ -1043,9 +1042,9 @@
             for (let i = 1; i <= 5; i++) {
                 const btn = document.getElementById(`tab-btn-${i}`);
                 if (i === tabNum) {
-                    btn.className = 'tab-btn px-3.5 py-2 rounded-xl font-bold text-sm flex items-center gap-2 transition border-2 bg-sky-600 text-white border-sky-600 shadow-sm';
+                    btn.className = 'tab-btn pc-tab active';
                 } else {
-                    btn.className = 'tab-btn px-3.5 py-2 rounded-xl font-bold text-sm flex items-center gap-2 transition border-2 bg-white text-slate-600 border-slate-200 hover:border-sky-300';
+                    btn.className = 'tab-btn pc-tab';
                 }
             }
 

@@ -1,13 +1,13 @@
 # Taman Belajar Petualang 🎒
 
 Web belajar interaktif untuk persiapan ujian **Cambridge Primary Stage 4 (Grade 4) — EASE 1 Semester 1**:
-Matematika, Science, dan English. Dibuat untuk iPad (Safari) dan di-host statis di GitHub Pages, tanpa build tools.
+Math, Science, dan English. Dibuat untuk iPad (Safari) dan di-host statis di GitHub Pages, tanpa build tools.
 
 ## Isi
 
 | Mapel | Bahasan (sesuai kisi-kisi EASE 1) |
 |---|---|
-| 🔢 Matematika (25 soal) | Numbers · Time & timetables · Addition & subtraction (+13.1) · Multiplication, multiples & factors · 2D shapes · Fractions & percentages (7, 11, 13.2) · 3D shapes & nets · Area & perimeter · *(plus game lama: Kotak Misteri Persamaan, Jago Pecahan)* |
+| 🔢 Math (25 soal) | Numbers · Time & timetables · Addition & subtraction (+13.1) · Multiplication, multiples & factors · 2D shapes · Fractions & percentages (7, 11, 13.2) · 3D shapes & nets · Area & perimeter · *(plus game lama: Kotak Misteri Persamaan, Jago Pecahan)* |
 | 🔬 Science (25 soal) | Unit 1 Living things · Unit 2 Energy · Unit 3 Materials |
 | 🌍 English (30 soal) | Grammar Unit 1–5 · Vocabulary · Reading · Listening · Writing |
 | 🎯 Mock Ujian | Simulasi per mapel dengan jumlah soal per topik seperti kisi-kisi, hasil per topik + pembahasan |
