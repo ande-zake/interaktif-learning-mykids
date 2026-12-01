@@ -304,4 +304,137 @@
     host.appendChild(el('div', 'tj-total', 'Total: ' + stops.slice(1).map(function (s, i) { return dur(s - stops[i]); }).join(' + ') +
       ' = <b>' + dur(b - a) + '</b>' + (b - a >= 60 ? ' <small>(' + (b - a) + ' minutes)</small>' : '')));
   });
+
+  /* ================================================================
+     PENJUMLAHAN / PENGURANGAN BERSUSUN (langkah demi langkah)
+     params: { a, b, op: '+'|'-', gate }
+     ================================================================ */
+  W.register('column', function (host, p, api) {
+    var a = p.a, b = p.b, op = p.op || '+';
+    var n = Math.max(String(a).length, String(b).length, String(op === '+' ? a + b : a - b).length);
+    var A = String(a).padStart(n, ' ').split('').map(function (c) { return c === ' ' ? null : +c; });
+    var B = String(b).padStart(n, ' ').split('').map(function (c) { return c === ' ' ? null : +c; });
+    var heads = ['Th', 'H', 'T', 'O'].slice(4 - n);
+    var steps = [], carry = 0, work = A.slice(), changed = {}, res = new Array(n).fill(null), carries = new Array(n).fill(null);
+    var names = { Th: 'thousands', H: 'hundreds', T: 'tens', O: 'ones' };
+    for (var i = n - 1; i >= 0; i--) {
+      var da = work[i] || 0, db = B[i] || 0, text;
+      if (op === '+') {
+        var s = da + db + carry;
+        text = '<b>' + names[heads[i]] + '</b>: ' + da + ' + ' + db + (carry ? ' + ' + carry + ' (carried)' : '') + ' = ' + s;
+        res[i] = s % 10;
+        carry = Math.floor(s / 10);
+        if (carry && i > 0) { carries[i - 1] = carry; text += ' → write <b>' + (s % 10) + '</b>, carry <b>1</b> to the ' + names[heads[i - 1]]; }
+        else if (carry) { res[i] = s; }
+        else text += ' → write <b>' + s + '</b>';
+      } else {
+        text = '';
+        if (da < db) {
+          var j = i - 1;
+          while (j >= 0 && (work[j] || 0) === 0) j--;
+          for (var k = j; k < i; k++) {
+            work[k] = (work[k] || 0) - 1; changed[k] = work[k];
+            work[k + 1] = (k + 1 === i ? da : work[k + 1]) + 10; changed[k + 1] = work[k + 1];
+            if (k + 1 < i) { work[k + 1] -= 0; }
+          }
+          da = work[i];
+          text += '<b>' + names[heads[i]] + '</b>: ' + (da - 10) + ' − ' + db + ' tidak bisa → <b>exchange</b> (tukar) 1 dari kolom kiri: ';
+        } else text += '<b>' + names[heads[i]] + '</b>: ';
+        res[i] = da - db;
+        text += da + ' − ' + db + ' = <b>' + (da - db) + '</b>';
+      }
+      steps.push({ col: i, text: text, res: res.slice(), carries: carries.slice(), work: work.slice(), changed: JSON.parse(JSON.stringify(changed)) });
+    }
+    var shown = -1;
+    var grid = el('div', 'col-grid');
+    grid.style.gridTemplateColumns = '40px repeat(' + n + ', 54px)';
+    host.appendChild(grid);
+    var msg = el('div', 'col-msg', 'Mulai dari kolom <b>ones</b> (paling kanan) ➡️ tekan <b>Next step</b>.');
+    host.appendChild(msg);
+    var btn = el('button', 'btn primary', 'Next step ▶');
+    host.appendChild(btn);
+    function render() {
+      var st = steps[shown] || { res: new Array(n).fill(null), carries: new Array(n).fill(null), work: A, changed: {} };
+      var h = '<div></div>' + heads.map(function (x) { return '<div class="col-h">' + x + '</div>'; }).join('');
+      h += '<div></div>' + A.map(function (d, i) {
+        var c = st.carries[i], ch = st.changed[i];
+        return '<div class="col-carry">' + (op === '+' && c ? c : (ch != null ? ch : '')) + '</div>';
+      }).join('');
+      h += '<div></div>' + A.map(function (d, i) { return '<div class="col-d' + (st.changed[i] != null ? ' crossed' : '') + (shown >= 0 && steps[shown].col === i ? ' now' : '') + '">' + (d == null ? '' : d) + '</div>'; }).join('');
+      h += '<div class="col-op">' + (op === '+' ? '+' : '−') + '</div>' + B.map(function (d, i) { return '<div class="col-d' + (shown >= 0 && steps[shown].col === i ? ' now' : '') + '">' + (d == null ? '' : d) + '</div>'; }).join('');
+      h += '<div></div>' + st.res.map(function (d) { return '<div class="col-r">' + (d == null ? '' : d) + '</div>'; }).join('');
+      grid.innerHTML = h;
+    }
+    btn.addEventListener('click', function () {
+      if (shown < steps.length - 1) {
+        shown++;
+        msg.innerHTML = steps[shown].text;
+        api.beep('tap');
+        render();
+        if (shown === steps.length - 1) {
+          btn.innerHTML = '🔄 Lagi';
+          msg.innerHTML += '<div class="pv-ok">🎉 ' + fmt(a) + ' ' + (op === '+' ? '+' : '−') + ' ' + fmt(b) + ' = ' + fmt(op === '+' ? a + b : a - b) + '</div>';
+          api.beep('good');
+          if (p.gate) api.done();
+        }
+      } else {
+        shown = -1; btn.innerHTML = 'Next step ▶';
+        msg.innerHTML = 'Mulai dari kolom <b>ones</b> (paling kanan) ➡️ tekan <b>Next step</b>.';
+        render();
+      }
+    });
+    render();
+  });
+
+  /* ================================================================
+     GANJIL & GENAP (titik berpasangan)
+     params: { a, b, gate }
+     ================================================================ */
+  W.register('odd-even', function (host, p, api) {
+    var a = p.a || 3, b = p.b || 5, tried = {};
+    var wrap = el('div', 'oe-wrap');
+    host.appendChild(wrap);
+    var res = el('div', 'oe-res');
+    host.appendChild(res);
+    function dots(n, cls) {
+      var h = '<div class="oe-dots">';
+      for (var i = 0; i < n; i += 2) h += '<div class="oe-pair"><i class="' + cls + '"></i>' + (i + 1 < n ? '<i class="' + cls + '"></i>' : '<i class="oe-empty"></i>') + '</div>';
+      return h + '</div>';
+    }
+    function kind(n) { return n % 2 ? 'odd' : 'even'; }
+    function render() {
+      wrap.innerHTML = '';
+      [['a', a, 'x'], ['b', b, 'y']].forEach(function (v) {
+        var box = el('div', 'oe-box');
+        box.innerHTML = '<div class="oe-n">' + v[1] + ' <small>' + kind(v[1]) + '</small></div>' + dots(v[1], v[2]);
+        var ctr = el('div', 'oe-ctr');
+        var m = el('button', 'pv-btn', '−'), pl = el('button', 'pv-btn', '+');
+        m.addEventListener('click', function () { if (v[0] === 'a' && a > 1) a--; if (v[0] === 'b' && b > 1) b--; render(); api.beep('tap'); });
+        pl.addEventListener('click', function () { if (v[0] === 'a' && a < 15) a++; if (v[0] === 'b' && b < 15) b++; render(); api.beep('tap'); });
+        ctr.appendChild(m); ctr.appendChild(pl);
+        box.appendChild(ctr);
+        wrap.appendChild(box);
+        if (v[0] === 'a') wrap.appendChild(el('div', 'oe-plus', '+'));
+      });
+      var sum = a + b;
+      var sumBox = el('div', 'oe-box sum');
+      var h = '<div class="oe-n">= ' + sum + ' <small>' + kind(sum) + '</small></div><div class="oe-dots">';
+      var all = [];
+      for (var i = 0; i < a; i++) all.push('x');
+      for (var j = 0; j < b; j++) all.push('y');
+      // pasangkan sisa a dengan sisa b agar terlihat "dua sisa jadi pasangan"
+      if (a % 2 && b % 2) { var last = all.splice(a - 1, 1)[0]; all.push(last); all.push(all.splice(all.length - 2, 1)[0]); }
+      for (var k = 0; k < all.length; k += 2) h += '<div class="oe-pair"><i class="' + all[k] + '"></i>' + (k + 1 < all.length ? '<i class="' + all[k + 1] + '"></i>' : '<i class="oe-empty"></i>') + '</div>';
+      sumBox.innerHTML = h + '</div>';
+      wrap.appendChild(el('div', 'oe-plus', '='));
+      wrap.appendChild(sumBox);
+      var rule = kind(a) + ' + ' + kind(b) + ' = ' + kind(sum);
+      tried[rule] = true;
+      res.innerHTML = '<b>' + rule.toUpperCase() + '</b>' +
+        (a % 2 && b % 2 ? '<br>Dua titik sisa (yang tidak punya pasangan) bergabung menjadi <b>satu pasangan baru</b>, jadi hasilnya genap!' :
+          (a % 2 || b % 2) ? '<br>Masih ada <b>satu titik sisa</b>, jadi hasilnya ganjil.' : '<br>Semua titik sudah berpasangan, jadi hasilnya genap.');
+      if (p.gate && tried['odd + odd = even'] && (tried['odd + even = odd'] || tried['even + odd = odd'])) api.done();
+    }
+    render();
+  });
 })();

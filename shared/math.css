@@ -101,6 +101,33 @@
 .tt-sched th { background: var(--accent-soft); }
 .tt-sched td:first-child { font-weight: bold; text-align: left; }
 
+/* bersusun */
+.col-grid { display: grid; gap: 4px; justify-content: center; font-family: 'Courier New', monospace; }
+.col-h { text-align: center; font-weight: bold; font-family: inherit; background: var(--accent-soft); border-radius: 8px; padding: 2px; font-size: 14px; }
+.col-carry { text-align: center; color: #DC2626; font-weight: bold; font-size: 18px; min-height: 22px; }
+.col-d, .col-r, .col-op { height: 52px; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: bold; }
+.col-d { background: #FFFFFF; border-radius: 10px; }
+.col-d.now { background: #FEF3C7; outline: 3px solid #F59E0B; }
+.col-d.crossed { text-decoration: line-through; text-decoration-color: #DC2626; color: #94A3B8; }
+.col-r { border-top: 4px solid #0F172A; color: #15803D; }
+.col-op { color: #475569; }
+.col-msg { text-align: center; font-size: 16px; margin-top: 10px; min-height: 2.6em; }
+
+/* ganjil genap */
+.oe-wrap { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.oe-box { background: #FFFFFF; border: 3px solid var(--line); border-radius: 16px; padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 96px; }
+.oe-box.sum { border-color: var(--accent); }
+.oe-n { font-size: 24px; font-weight: bold; }
+.oe-n small { font-size: 14px; color: var(--accent-dark); }
+.oe-dots { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; max-width: 170px; }
+.oe-pair { display: flex; flex-direction: column; gap: 3px; background: #F1F5F9; border-radius: 8px; padding: 3px; }
+.oe-pair i { width: 14px; height: 14px; border-radius: 50%; display: block; }
+.oe-pair i.x { background: #3B82F6; } .oe-pair i.y { background: #F97316; }
+.oe-pair i.oe-empty { background: transparent; border: 2px dashed #CBD5E1; width: 10px; height: 10px; }
+.oe-ctr { display: flex; gap: 6px; }
+.oe-plus { font-size: 30px; font-weight: bold; }
+.oe-res { text-align: center; margin-top: 10px; font-size: 16px; }
+
 @media (max-width: 600px) {
   .pv-digit { font-size: 32px; }
   .pv-btn { width: 46px; }

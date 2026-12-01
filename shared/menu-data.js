@@ -40,7 +40,7 @@ window.TAMAN_MENU = {
           unit: 3, title: 'Addition and Subtraction of Whole Numbers', emoji: '⚖️', examQuestions: 4,
           modules: [
             { id: 'math/persamaan', title: 'Kotak Misteri Persamaan', icon: '🎁', desc: 'Cari angka yang hilang dengan menggeser kartu melewati tanda =.', href: 'math/persamaan-simple.html', status: 'ready', maxStars: 12 },
-            { id: 'math/add-subtract', title: 'Odd & Even, Smart Adding', icon: '➕', desc: 'Ganjil-genap dan cara cepat menjumlah & mengurang (termasuk unit 13.1).', href: 'math/add-subtract.html', status: 'soon', maxStars: 3 }
+            { id: 'math/add-subtract', title: 'Odd & Even, Smart Adding', icon: '➕', desc: 'Ganjil-genap dan cara cepat menjumlah & mengurang (termasuk unit 13.1).', href: 'math/add-subtract.html', status: 'ready', maxStars: 3 }
           ]
         },
         {

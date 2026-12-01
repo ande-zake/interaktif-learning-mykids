@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Addition and Subtraction - Matematika Ajaib</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/topic.css">
+  <link rel="stylesheet" href="../shared/math.css">
+</head>
+<body class="math" data-root="../">
+
+  <div class="page">
+    <nav class="top-nav">
+      <a href="index.html" class="nav-btn">⬅️ Menu Matematika</a>
+      <div class="star-pill small">⭐ <span id="topic-stars">0 / 3</span></div>
+    </nav>
+
+    <header class="topic-header">
+      <div class="big-emoji">➕</div>
+      <div>
+        <h1>Unit 3 · Addition and Subtraction</h1>
+        <p>Missing numbers · column methods · odd & even · quick methods (13.1) · <b>4 soal ujian</b></p>
+      </div>
+    </header>
+
+    <div class="topic-tabs">
+      <button class="topic-tab active" data-tab="learn">📖 Penjelasan</button>
+      <button class="topic-tab" data-tab="practice">✏️ Latihan</button>
+    </div>
+
+    <section id="tab-learn">
+      <div class="steps">
+
+        <article class="step" data-title="Bilangan hilang">
+          <h2>1. Missing Numbers and Symbols ☐</h2>
+          <p>Kotak ☐ adalah bilangan yang hilang. Gunakan <span class="en">inverse operation</span> (operasi kebalikan): <b>+ ↔ −</b> dan <b>× ↔ ÷</b>.</p>
+          <div class="key-box">
+            245 + ☐ = 500 → ☐ = 500 − 245 = <b>255</b><br>
+            ☐ − 125 = 300 → ☐ = 300 + 125 = <b>425</b><br>
+            36 ☐ 4 = 9 → hasilnya mengecil dan 36 ÷ 4 = 9, jadi ☐ = <b>÷</b>
+          </div>
+          <p>🎁 Mau latihan lebih banyak? Main <a href="persamaan-simple.html">Kotak Misteri Persamaan</a>!</p>
+          <div class="check" data-gate>
+            <p class="check-q">☐ + 35 = 80. What is ☐?</p>
+            <button class="check-opt" data-hint="Pakai kebalikannya: 80 − 35.">115</button>
+            <button class="check-opt" data-correct>45</button>
+            <button class="check-opt" data-hint="Hitung lagi: 80 − 35.">55</button>
+            <p class="check-fb" data-yes="Benar! 80 − 35 = 45. Cek: 45 + 35 = 80 ✅"></p>
+          </div>
+        </article>
+
+        <article class="step" data-title="Penjumlahan bersusun">
+          <h2>2. Column Addition ➕</h2>
+          <p>Tulis bilangan rata kanan, lalu mulai dari kolom <span class="en">ones</span>. Kalau hasilnya 10 atau lebih, <span class="en">carry</span> (simpan) 1 ke kolom kiri.</p>
+          <div data-widget="column" data-params='{"a":2467,"b":1385,"op":"+","gate":true}' data-gate></div>
+        </article>
+
+        <article class="step" data-title="Pengurangan bersusun">
+          <h2>3. Column Subtraction ➖</h2>
+          <p>Kalau angka atas lebih kecil, <span class="en">exchange</span> (tukar) 1 dari kolom kiri menjadi 10. Kalau kolom kirinya 0, tukar dari kolom yang lebih kiri lagi.</p>
+          <div data-widget="column" data-params='{"a":5003,"b":1248,"op":"-","gate":true}' data-gate></div>
+          <div class="key-box">✅ <b>Cek jawabanmu</b> dengan penjumlahan: 3 755 + 1 248 = 5 003.</div>
+        </article>
+
+        <article class="step" data-title="Cara cepat">
+          <h2>4. Quick Methods ⚡</h2>
+          <p>Menambah 99? Tambah <b>100</b> lalu kurangi <b>1</b>. Mengurangi 198? Kurangi <b>200</b> lalu tambah <b>2</b>. Cara ini disebut <span class="en">compensation</span>.</p>
+          <div data-widget="number-line" data-params='{"min":440,"max":570,"step":10,"minor":5,"jumps":[[456,556,"+100"],[556,555,"−1"]],"highlight":555,"caption":"456 + 99 = 456 + 100 − 1 = 555"}'></div>
+          <div class="check" data-gate>
+            <p class="check-q">372 + 199 = ?</p>
+            <button class="check-opt" data-correct>571</button>
+            <button class="check-opt" data-hint="372 + 200 = 572, lalu KURANGI 1.">573</button>
+            <button class="check-opt" data-hint="199 hampir 200, bukan 100.">471</button>
+            <p class="check-fb" data-yes="Hebat! 372 + 200 − 1 = 571 ⚡"></p>
+          </div>
+        </article>
+
+        <article class="step" data-title="Ganjil & genap">
+          <h2>5. Odd and Even 🔵🟠</h2>
+          <p><span class="en">Even</span> (genap) = semua bisa dipasangkan. <span class="en">Odd</span> (ganjil) = ada <b>satu sisa</b>. Ubah bilangannya dan temukan polanya! Coba <b>odd + odd</b> dan <b>odd + even</b>.</p>
+          <div data-widget="odd-even" data-params='{"a":4,"b":6,"gate":true}' data-gate></div>
+          <div class="key-box">even + even = <b>even</b> · odd + odd = <b>even</b> · odd + even = <b>odd</b><br>(Pengurangan juga sama: odd − odd = even, even − odd = odd)</div>
+        </article>
+
+        <article class="step" data-title="Kata kunci">
+          <h2>6. Key Words 📚</h2>
+          <div class="vocab-grid" id="vocab"></div>
+          <div class="key-box">✏️ Sudah siap? Tekan <b>Siap Latihan!</b></div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="tab-practice" hidden>
+      <div id="quiz"></div>
+    </section>
+
+    <p class="footer-note">Cambridge Primary Mathematics Stage 4 · EASE 1 · Unit 3 & 13.1</p>
+  </div>
+
+  <script src="../shared/progress.js"></script>
+  <script src="../shared/topic.js"></script>
+  <script src="../shared/math-widgets.js"></script>
+  <script src="add-subtract.data.js"></script>
+  <script>
+    TamanTopic.init({
+      id: 'math/add-subtract',
+      questions: window.TOPIC_QUESTIONS['math/add-subtract'],
+      quizLength: 12,
+      vocab: [
+        ['add', 'menambah'], ['subtract', 'mengurangi'], ['sum / total', 'jumlah'], ['difference', 'selisih'],
+        ['missing number', 'bilangan yang hilang'], ['inverse', 'kebalikan'], ['carry', 'menyimpan'], ['exchange', 'menukar/meminjam'],
+        ['estimate', 'memperkirakan'], ['check', 'mengecek'], ['odd', 'ganjil'], ['even', 'genap'],
+        ['always', 'selalu'], ['sometimes', 'kadang-kadang'], ['never', 'tidak pernah']
+      ]
+    });
+  </script>
+</body>
+</html>
