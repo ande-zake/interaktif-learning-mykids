@@ -64,7 +64,7 @@ window.TAMAN_MENU = {
         {
           unit: 12, title: '3D Shapes and Nets', emoji: '🧊', examQuestions: 4,
           modules: [
-            { id: 'math/3d-shapes', title: '3D Shapes & Nets', icon: '🧊', desc: 'Faces, edges, vertices, dan jaring-jaring bangun ruang.', href: 'math/3d-shapes.html', status: 'soon', maxStars: 3 }
+            { id: 'math/3d-shapes', title: '3D Shapes & Nets', icon: '🧊', desc: 'Faces, edges, vertices, dan jaring-jaring bangun ruang.', href: 'math/3d-shapes.html', status: 'ready', maxStars: 3 }
           ]
         },
         {

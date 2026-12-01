@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Shapes and Nets - Matematika Ajaib</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/topic.css">
+  <link rel="stylesheet" href="../shared/math.css">
+</head>
+<body class="math" data-root="../">
+
+  <div class="page">
+    <nav class="top-nav">
+      <a href="index.html" class="nav-btn">⬅️ Menu Matematika</a>
+      <div class="star-pill small">⭐ <span id="topic-stars">0 / 3</span></div>
+    </nav>
+
+    <header class="topic-header">
+      <div class="big-emoji">🧊</div>
+      <div>
+        <h1>Unit 12 · 3D Shapes and Nets</h1>
+        <p>Faces, edges & vertices · curved shapes · nets of a cube · nets of other shapes · <b>4 soal ujian</b></p>
+      </div>
+    </header>
+
+    <div class="topic-tabs">
+      <button class="topic-tab active" data-tab="learn">📖 Penjelasan</button>
+      <button class="topic-tab" data-tab="practice">✏️ Latihan</button>
+    </div>
+
+    <section id="tab-learn">
+      <div class="steps">
+
+        <article class="step" data-title="Sisi, rusuk, titik sudut">
+          <h2>1. Faces, Edges and Vertices 🧊</h2>
+          <p>Bangun ruang (<span class="en">3D shape</span>) punya:</p>
+          <div class="key-box">
+            🟦 <span class="en">face</span> = permukaan datar (sisi)<br>
+            📏 <span class="en">edge</span> = garis tempat dua face bertemu (rusuk)<br>
+            🔺 <span class="en">vertex</span> (jamak: <span class="en">vertices</span>) = titik pojok tempat rusuk bertemu (titik sudut)
+          </div>
+          <p><b>Lihat minimal 5 bangun</b> dan perhatikan tabelnya!</p>
+          <div data-widget="solid-3d" data-params='{"only":["cube","cuboid","prism","pyramid","tetra"],"gate":true}' data-gate></div>
+        </article>
+
+        <article class="step" data-title="Bangun lengkung">
+          <h2>2. Shapes with Curved Surfaces ⚽</h2>
+          <p>Tabung, kerucut, dan bola punya <span class="en">curved surface</span> (permukaan lengkung).</p>
+          <div data-widget="solid-3d" data-params='{"only":["cylinder","cone","sphere"]}'></div>
+          <div class="check" data-gate>
+            <p class="check-q">Which shape has 1 vertex?</p>
+            <button class="check-opt" data-hint="Tabung tidak punya titik puncak.">cylinder</button>
+            <button class="check-opt" data-correct>cone</button>
+            <button class="check-opt" data-hint="Bola tidak punya titik sudut sama sekali.">sphere</button>
+            <p class="check-fb" data-yes="Benar! Kerucut punya 1 titik puncak 🍦"></p>
+          </div>
+        </article>
+
+        <article class="step" data-title="Jaring-jaring kubus">
+          <h2>3. Nets 📦</h2>
+          <p><span class="en">Net</span> (jaring-jaring) adalah bentuk <b>datar</b> yang bisa dilipat menjadi bangun ruang. Jaring-jaring kubus terdiri dari <b>6 persegi</b>.</p>
+          <div data-widget="net-fold" data-params='{"gate":true}' data-gate></div>
+        </article>
+
+        <article class="step" data-title="Jaring-jaring benar/salah">
+          <h2>4. Will It Make a Cube? 🤔</h2>
+          <p>Tidak semua susunan 6 persegi bisa menjadi kubus! Kalau ada persegi yang <b>bertumpuk</b> (<span class="en">overlap</span>) saat dilipat, kubusnya tidak bisa tertutup.</p>
+          <div data-widget="net-check" data-params='{"gate":true}' data-gate></div>
+        </article>
+
+        <article class="step" data-title="Jaring-jaring lain">
+          <h2>5. Nets of Other Shapes 🏕️</h2>
+          <div class="nets-row" id="other-nets"></div>
+          <div class="check" data-gate>
+            <p class="check-q">A net has 1 square and 4 triangles. Which shape does it make?</p>
+            <button class="check-opt" data-hint="Prisma segitiga punya 3 persegi panjang.">triangular prism</button>
+            <button class="check-opt" data-correct>square-based pyramid</button>
+            <button class="check-opt" data-hint="Kubus punya 6 persegi.">cube</button>
+            <p class="check-fb" data-yes="Hebat! 1 persegi (alas) + 4 segitiga = limas segi empat 🔺"></p>
+          </div>
+        </article>
+
+        <article class="step" data-title="Kata kunci">
+          <h2>6. Key Words 📚</h2>
+          <div class="vocab-grid" id="vocab"></div>
+          <div class="key-box">✏️ Sudah siap? Tekan <b>Siap Latihan!</b></div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="tab-practice" hidden>
+      <div id="quiz"></div>
+    </section>
+
+    <p class="footer-note">Cambridge Primary Mathematics Stage 4 · EASE 1 · Unit 12</p>
+  </div>
+
+  <script src="../shared/progress.js"></script>
+  <script src="../shared/topic.js"></script>
+  <script src="../shared/math-widgets.js"></script>
+  <script src="3d-shapes.data.js"></script>
+  <script>
+    document.getElementById('other-nets').innerHTML =
+      [['cuboid', 'cuboid'], ['pyramid', 'square-based pyramid'], ['prism', 'triangular prism'], ['cylinder', 'cylinder']]
+        .map(function (n) { return '<div>' + TamanMath.otherNet(n[0]) + '<br>' + n[1] + '</div>'; }).join('');
+    TamanTopic.init({
+      id: 'math/3d-shapes',
+      questions: window.TOPIC_QUESTIONS['math/3d-shapes'],
+      quizLength: 12,
+      vocab: [
+        ['3D shape', 'bangun ruang'], ['face', 'sisi'], ['edge', 'rusuk'], ['vertex / vertices', 'titik sudut'],
+        ['cube', 'kubus'], ['cuboid', 'balok'], ['prism', 'prisma'], ['pyramid', 'limas'],
+        ['cylinder', 'tabung'], ['cone', 'kerucut'], ['sphere', 'bola'], ['curved surface', 'permukaan lengkung'],
+        ['net', 'jaring-jaring'], ['fold', 'melipat'], ['overlap', 'bertumpuk']
+      ]
+    });
+  </script>
+</body>
+</html>

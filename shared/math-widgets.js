@@ -746,4 +746,185 @@
     }
     render();
   });
+
+  /* ================================================================
+     BANGUN RUANG 3D (CSS 3D, berputar)
+     params: { shape: 'cube', only: [...], gate }
+     ================================================================ */
+  var SOLIDS = {
+    cube: { name: 'cube', id: 'kubus', f: 6, e: 12, v: 8, faces: '6 squares' },
+    cuboid: { name: 'cuboid', id: 'balok', f: 6, e: 12, v: 8, faces: '6 rectangles (some may be squares)' },
+    prism: { name: 'triangular prism', id: 'prisma segitiga', f: 5, e: 9, v: 6, faces: '2 triangles + 3 rectangles' },
+    pyramid: { name: 'square-based pyramid', id: 'limas segi empat', f: 5, e: 8, v: 5, faces: '1 square + 4 triangles' },
+    tetra: { name: 'triangular pyramid (tetrahedron)', id: 'limas segitiga', f: 4, e: 6, v: 4, faces: '4 triangles' },
+    cylinder: { name: 'cylinder', id: 'tabung', f: '2 flat + 1 curved', e: 2, v: 0, faces: '2 circles + 1 curved surface', curved: true },
+    cone: { name: 'cone', id: 'kerucut', f: '1 flat + 1 curved', e: 1, v: 1, faces: '1 circle + 1 curved surface', curved: true },
+    sphere: { name: 'sphere', id: 'bola', f: '1 curved', e: 0, v: 0, faces: '1 curved surface', curved: true }
+  };
+  window.TamanMath.SOLIDS = SOLIDS;
+  function face(cls, w, h, tf, extra) {
+    return '<div class="s3-face ' + (cls || '') + '" style="width:' + w + 'px;height:' + h + 'px;margin:' + (-h / 2) + 'px 0 0 ' + (-w / 2) + 'px;transform:' + tf + ';' + (extra || '') + '"></div>';
+  }
+  function solidHTML(k) {
+    var h = '';
+    if (k === 'cube' || k === 'cuboid') {
+      var W2 = k === 'cube' ? 110 : 160, H2 = k === 'cube' ? 110 : 80, D2 = k === 'cube' ? 110 : 80;
+      h += face('a', W2, H2, 'translateZ(' + D2 / 2 + 'px)') + face('a', W2, H2, 'rotateY(180deg) translateZ(' + D2 / 2 + 'px)') +
+        face('b', D2, H2, 'rotateY(90deg) translateZ(' + W2 / 2 + 'px)') + face('b', D2, H2, 'rotateY(-90deg) translateZ(' + W2 / 2 + 'px)') +
+        face('c', W2, D2, 'rotateX(90deg) translateZ(' + H2 / 2 + 'px)') + face('c', W2, D2, 'rotateX(-90deg) translateZ(' + H2 / 2 + 'px)');
+    } else if (k === 'prism') {
+      var L = 170, S2 = 110, r = S2 / (2 * Math.sqrt(3)), th = S2 * Math.sqrt(3) / 2;
+      [-90, 30, 150].forEach(function (a) { h += face('a', L, S2, 'rotateX(' + a + 'deg) translateZ(' + r + 'px)'); });
+      h += face('b tri', S2, th, 'rotateY(90deg) translateZ(' + L / 2 + 'px) translateY(' + (-(th / 2 - r)) + 'px)');
+      h += face('b tri', S2, th, 'rotateY(-90deg) translateZ(' + L / 2 + 'px) translateY(' + (-(th / 2 - r)) + 'px)');
+    } else if (k === 'pyramid') {
+      var B = 120, Hh = 100, sl = Math.sqrt(Hh * Hh + (B / 2) * (B / 2)), al = Math.atan((B / 2) / Hh) * 180 / Math.PI;
+      h += face('c', B, B, 'rotateX(-90deg) translateZ(' + Hh / 2 + 'px)');
+      [0, 90, 180, 270].forEach(function (a, i) {
+        h += '<div class="s3-face tri ' + (i % 2 ? 'a' : 'b') + '" style="width:' + B + 'px;height:' + sl + 'px;margin:' + (-sl) + 'px 0 0 ' + (-B / 2) + 'px;transform-origin:50% 100%;transform:rotateY(' + a + 'deg) translate3d(0,' + Hh / 2 + 'px,' + B / 2 + 'px) rotateX(' + al + 'deg)"></div>';
+      });
+    }
+    return h;
+  }
+  function curvedSVG(k) {
+    if (k === 'cylinder') return '<svg viewBox="0 0 120 140" class="s3-svg"><ellipse cx="60" cy="120" rx="44" ry="12" class="cv-b"/><rect x="16" y="22" width="88" height="98" class="cv-s"/><ellipse cx="60" cy="120" rx="44" ry="12" class="cv-line" stroke-dasharray="4 4"/><ellipse cx="60" cy="22" rx="44" ry="12" class="cv-t"/></svg>';
+    if (k === 'cone') return '<svg viewBox="0 0 120 140" class="s3-svg"><path d="M60,10 L104,116 A44,12 0 0 1 16,116 Z" class="cv-s"/><ellipse cx="60" cy="116" rx="44" ry="12" class="cv-line" stroke-dasharray="4 4"/><circle cx="60" cy="10" r="4" class="cv-v"/></svg>';
+    if (k === 'sphere') return '<svg viewBox="0 0 120 140" class="s3-svg"><circle cx="60" cy="70" r="50" class="cv-sp"/><ellipse cx="60" cy="70" rx="50" ry="14" class="cv-line" stroke-dasharray="4 4"/></svg>';
+    if (k === 'tetra') return '<svg viewBox="0 0 120 140" class="s3-svg"><polygon points="60,12 14,112 84,128" class="cv-f1"/><polygon points="60,12 84,128 108,96" class="cv-f2"/><line x1="14" y1="112" x2="108" y2="96" class="cv-line" stroke-dasharray="4 4"/></svg>';
+    return '';
+  }
+  window.TamanMath.solidPicture = function (k) {
+    return SOLIDS[k].curved || k === 'tetra' ? curvedSVG(k) : '<div class="s3-scene small"><div class="s3-obj">' + solidHTML(k) + '</div></div>';
+  };
+
+  W.register('solid-3d', function (host, p, api) {
+    var keys = p.only || ['cube', 'cuboid', 'prism', 'pyramid', 'tetra', 'cylinder', 'cone', 'sphere'];
+    var cur = p.shape || keys[0], seen = {};
+    var bar = el('div', 'hs-bar');
+    if (keys.length > 1) host.appendChild(bar);
+    var wrap = el('div', 's3-wrap');
+    host.appendChild(wrap);
+    var stage = el('div', 's3-stage');
+    var info = el('div', 's3-info');
+    wrap.appendChild(stage); wrap.appendChild(info);
+    keys.forEach(function (k) {
+      var b = el('button', 'pm-btn', SOLIDS[k].name.split(' (')[0]);
+      b.setAttribute('data-k', k);
+      b.addEventListener('click', function () { show(k); api.beep('tap'); });
+      bar.appendChild(b);
+    });
+    function show(k) {
+      cur = k; seen[k] = true;
+      var S = SOLIDS[k];
+      Array.prototype.forEach.call(bar.children, function (b) { b.classList.toggle('on', b.getAttribute('data-k') === k); });
+      stage.innerHTML = S.curved || k === 'tetra' ? curvedSVG(k) : '<div class="s3-scene"><div class="s3-obj spin">' + solidHTML(k) + '</div></div>';
+      info.innerHTML = '<div class="s3-name">' + S.name + ' <small>(' + S.id + ')</small></div>' +
+        '<table class="s3-t"><tr><th>faces</th><td>' + S.f + '</td></tr><tr><th>edges</th><td>' + S.e + '</td></tr><tr><th>vertices</th><td>' + S.v + '</td></tr></table>' +
+        '<div class="s3-faces">🟦 ' + S.faces + '</div>';
+      api.speak(S.name);
+      if (p.gate && Object.keys(seen).length >= Math.min(5, keys.length)) api.done();
+    }
+    show(cur);
+    seen = {}; seen[cur] = true;
+  });
+
+  /* ================================================================
+     JARING-JARING KUBUS MELIPAT (animasi)
+     params: { gate }
+     ================================================================ */
+  W.register('net-fold', function (host, p, api) {
+    var sc = el('div', 'nf-scene');
+    sc.innerHTML =
+      '<div class="nf-rot"><div class="nf-f base">1' +
+        '<div class="nf-f nf-l">2</div>' +
+        '<div class="nf-f nf-r">3</div>' +
+        '<div class="nf-f nf-b">4</div>' +
+        '<div class="nf-f nf-t">5<div class="nf-f nf-lid">6</div></div>' +
+      '</div></div>';
+    host.appendChild(sc);
+    var ctr = el('div', 'nf-ctr');
+    var slider = el('input', 'pm-slider');
+    slider.type = 'range'; slider.min = 0; slider.max = 100; slider.value = 0;
+    var btn = el('button', 'btn primary', '📦 Fold it!');
+    ctr.appendChild(el('span', '', 'Net (jaring-jaring)'));
+    ctr.appendChild(slider);
+    ctr.appendChild(el('span', '', 'Cube'));
+    host.appendChild(ctr);
+    host.appendChild(btn);
+    var msg = el('p', 'ts-msg', 'Geser slider atau tekan tombol untuk melipat jaring-jaringnya.');
+    host.appendChild(msg);
+    function set(v) {
+      var a = 90 * v / 100;
+      sc.style.setProperty('--fa', a + 'deg');
+      sc.classList.toggle('tilted', v > 0);
+      if (v >= 100) {
+        msg.innerHTML = '🎉 6 squares → <b>1 cube</b>! Jaring-jaring yang benar menutup tanpa ada sisi yang bertumpuk.';
+        if (p.gate) api.done();
+      }
+    }
+    slider.addEventListener('input', function () { set(+slider.value); });
+    btn.addEventListener('click', function () {
+      var v = +slider.value >= 100 ? 0 : +slider.value, target = v === 0 ? 100 : 0;
+      if (+slider.value >= 100) target = 0;
+      var start = null, from = +slider.value;
+      function step(ts) {
+        if (!start) start = ts;
+        var t = Math.min(1, (ts - start) / 1400);
+        var val = from + (target - from) * t;
+        slider.value = val; set(val);
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+      api.beep('tap');
+    });
+    set(0);
+  });
+
+  /* ================================================================
+     MANA YANG JARING-JARING KUBUS? (galeri)
+     ================================================================ */
+  var NETS = [
+    { cells: [[1, 0], [0, 1], [1, 1], [2, 1], [3, 1], [1, 2]], ok: true },
+    { cells: [[0, 0], [0, 1], [1, 1], [2, 1], [3, 1], [3, 2]], ok: true },
+    { cells: [[0, 0], [1, 0], [1, 1], [2, 1], [2, 2], [3, 2]], ok: true },
+    { cells: [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1]], ok: false, why: '2 × 3 block: sisi-sisinya bertumpuk.' },
+    { cells: [[0, 0], [1, 0], [0, 1], [1, 1], [2, 1], [3, 1]], ok: false, why: 'Dua persegi di sisi yang sama bertumpuk saat dilipat.' },
+    { cells: [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [2, 0]], ok: false, why: '5 persegi berjajar: ujungnya bertumpuk.' }
+  ];
+  function netSVG(cells, s) {
+    s = s || 22;
+    var mx = 0, my = 0;
+    cells.forEach(function (c) { mx = Math.max(mx, c[0]); my = Math.max(my, c[1]); });
+    return '<svg viewBox="-2 -2 ' + ((mx + 1) * s + 4) + ' ' + ((my + 1) * s + 4) + '" class="net-svg">' +
+      cells.map(function (c) { return '<rect x="' + c[0] * s + '" y="' + c[1] * s + '" width="' + s + '" height="' + s + '"/>'; }).join('') + '</svg>';
+  }
+  window.TamanMath.netSVG = netSVG;
+  window.TamanMath.NETS = NETS;
+  W.register('net-check', function (host, p, api) {
+    var done = 0;
+    host.appendChild(el('p', 'sort-help', '👆 Ketuk setiap jaring-jaring: bisakah dilipat menjadi kubus?'));
+    var grid = el('div', 'nc-grid');
+    host.appendChild(grid);
+    NETS.forEach(function (n) {
+      var b = el('button', 'nc-card', netSVG(n.cells) + '<span>?</span>');
+      b.addEventListener('click', function () {
+        if (b.classList.contains('open')) return;
+        b.classList.add('open', n.ok ? 'yes' : 'no');
+        b.querySelector('span').innerHTML = n.ok ? '✅ Cube net' : '❌ ' + n.why;
+        api.beep(n.ok ? 'good' : 'bad');
+        done++;
+        if (p.gate && done === NETS.length) api.done();
+      });
+      grid.appendChild(b);
+    });
+  });
+
+  /* gambar jaring-jaring bangun lain (untuk soal) */
+  window.TamanMath.otherNet = function (k) {
+    if (k === 'pyramid') return '<svg viewBox="0 0 140 140" class="net-svg big"><rect x="45" y="45" width="50" height="50"/><polygon points="45,45 95,45 70,5"/><polygon points="95,45 95,95 135,70"/><polygon points="45,95 95,95 70,135"/><polygon points="45,45 45,95 5,70"/></svg>';
+    if (k === 'prism') return '<svg viewBox="0 0 170 120" class="net-svg big"><rect x="40" y="10" width="90" height="34"/><rect x="40" y="44" width="90" height="34"/><rect x="40" y="78" width="90" height="34"/><polygon points="40,44 40,78 10,61"/><polygon points="130,44 130,78 160,61"/></svg>';
+    if (k === 'cylinder') return '<svg viewBox="0 0 160 150" class="net-svg big"><rect x="20" y="40" width="120" height="70"/><circle cx="80" cy="22" r="18"/><circle cx="80" cy="128" r="18"/></svg>';
+    if (k === 'cuboid') return '<svg viewBox="0 0 180 120" class="net-svg big"><rect x="30" y="35" width="25" height="45"/><rect x="55" y="35" width="50" height="45"/><rect x="105" y="35" width="25" height="45"/><rect x="130" y="35" width="50" height="45"/><rect x="55" y="10" width="50" height="25"/><rect x="55" y="80" width="50" height="25"/></svg>';
+    return '';
+  };
 })();
