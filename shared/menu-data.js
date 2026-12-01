@@ -2,10 +2,15 @@
  * DAFTAR MENU TAMAN BELAJAR PETUALANG
  * ------------------------------------
  * Satu-satunya tempat untuk menambah / membuka modul.
- * - href   : path dari root repo (tanpa "../").
- * - status : 'ready' = bisa dimainkan, 'soon' = tampil terkunci "Segera Hadir".
+ * Disusun mengikuti kisi-kisi EASE 1 (Semester 1) Grade 4, 2026/2027.
+ *
+ * Chapter:
+ * - unit          : nomor unit di buku (opsional, tampil di lingkaran nomor).
+ * - examQuestions : jumlah soal di ujian (tampil sebagai chip "📝 n soal").
+ * Module:
+ * - href     : path dari root repo (tanpa "../").
+ * - status   : 'ready' = bisa dimainkan, 'soon' = tampil terkunci "Segera Hadir".
  * - maxStars : jumlah bintang maksimal modul (dipakai untuk progres).
- * Untuk membuka modul baru: buat file-nya, lalu ganti status menjadi 'ready'.
  */
 window.TAMAN_MENU = {
   subjects: [
@@ -16,102 +21,86 @@ window.TAMAN_MENU = {
       emoji: '🔢',
       folder: 'math',
       theme: 'math',
-      tagline: 'Angka, pecahan, ukuran, dan bangun datar!',
+      tagline: 'Numbers, fractions, shapes, area & perimeter!',
+      exam: 'EASE 1 · 25 soal',
       chapters: [
         {
-          title: 'Bilangan Cacah sampai 10.000',
-          emoji: '🧮',
+          unit: 1, title: 'Numbers and the Number System', emoji: '🧮', examQuestions: 3,
           modules: [
-            { id: 'math/nilai-tempat', title: 'Nilai Tempat & Pembulatan', icon: '🏷️', desc: 'Ribuan, ratusan, puluhan, satuan, lalu bulatkan!', href: 'math/nilai-tempat.html', status: 'soon', maxStars: 9 }
+            { id: 'math/numbers', title: 'Counting, Negative Numbers & Place Value', icon: '🔢', desc: 'Pola bilangan, bilangan negatif, dan nilai tempat.', href: 'math/numbers.html', status: 'soon', maxStars: 3 }
           ]
         },
         {
-          title: 'Operasi Hitung',
-          emoji: '⚖️',
+          unit: 2, title: 'Time and Timetables', emoji: '⏰', examQuestions: 2,
           modules: [
-            { id: 'math/persamaan', title: 'Kotak Misteri Persamaan', icon: '🎁', desc: 'Geser kartu angka melewati tanda = untuk membuka kotak rahasia!', href: 'math/persamaan-simple.html', status: 'ready', maxStars: 12 }
+            { id: 'math/time', title: 'Time & Timetables', icon: '⏰', desc: 'Membaca jam, jadwal, dan menghitung selang waktu.', href: 'math/time.html', status: 'soon', maxStars: 3 }
           ]
         },
         {
-          title: 'Pecahan, Desimal & Persen',
-          emoji: '🍕',
+          unit: 3, title: 'Addition and Subtraction of Whole Numbers', emoji: '⚖️', examQuestions: 4,
           modules: [
-            { id: 'math/pecahan', title: 'Jago Pecahan & Persen', icon: '🍕', desc: 'Pecahan senilai, desimal, dan persen lewat permainan seru!', href: 'math/pecahan.html', status: 'ready', maxStars: 15 }
+            { id: 'math/persamaan', title: 'Kotak Misteri Persamaan', icon: '🎁', desc: 'Cari angka yang hilang dengan menggeser kartu melewati tanda =.', href: 'math/persamaan-simple.html', status: 'ready', maxStars: 12 },
+            { id: 'math/add-subtract', title: 'Odd & Even, Smart Adding', icon: '➕', desc: 'Ganjil-genap dan cara cepat menjumlah & mengurang (termasuk unit 13.1).', href: 'math/add-subtract.html', status: 'soon', maxStars: 3 }
           ]
         },
         {
-          title: 'Faktor & Kelipatan',
-          emoji: '🌳',
+          unit: 5, title: 'Multiplication, Multiples and Factors', emoji: '✖️', examQuestions: 2,
           modules: [
-            { id: 'math/faktor-kelipatan', title: 'Pohon Faktor & Kelipatan', icon: '🌳', desc: 'Cari faktor dan kelipatan sebuah bilangan.', href: 'math/faktor-kelipatan.html', status: 'soon', maxStars: 9 }
+            { id: 'math/multiplication', title: 'Tables, Multiples & Factors', icon: '✖️', desc: 'Perkalian, kelipatan, dan faktor.', href: 'math/multiplication.html', status: 'soon', maxStars: 3 }
           ]
         },
         {
-          title: 'Pengukuran',
-          emoji: '📏',
+          unit: 6, title: '2D Shapes', emoji: '🔷', examQuestions: 2,
           modules: [
-            { id: 'math/pengukuran', title: 'Ukur Panjang & Berat', icon: '📏', desc: 'km, m, cm, kg, g: tangga satuan yang seru.', href: 'math/pengukuran.html', status: 'soon', maxStars: 9 },
-            { id: 'math/waktu', title: 'Jam & Waktu', icon: '⏰', desc: 'Baca jam dan hitung lama waktu.', href: 'math/waktu.html', status: 'soon', maxStars: 9 }
+            { id: 'math/2d-shapes', title: '2D Shapes, Tessellation & Symmetry', icon: '🔷', desc: 'Bangun datar, pola ubin, dan garis simetri.', href: 'math/2d-shapes.html', status: 'soon', maxStars: 3 }
           ]
         },
         {
-          title: 'Bangun Datar',
-          emoji: '🔷',
+          unit: '7·11', title: 'Fractions and Percentages', emoji: '🍕', examQuestions: 5,
           modules: [
-            { id: 'math/bangun-datar', title: 'Keliling & Luas', icon: '🔷', desc: 'Hitung keliling dan luas persegi & persegi panjang.', href: 'math/bangun-datar.html', status: 'soon', maxStars: 9 }
+            { id: 'math/pecahan', title: 'Jago Pecahan & Persen', icon: '🍕', desc: 'Fractions, equivalent fractions, fractions of amounts & percentages (juga 13.2).', href: 'math/pecahan.html', status: 'ready', maxStars: 15 }
           ]
         },
         {
-          title: 'Data & Diagram',
-          emoji: '📊',
+          unit: 12, title: '3D Shapes and Nets', emoji: '🧊', examQuestions: 4,
           modules: [
-            { id: 'math/diagram', title: 'Baca Diagram', icon: '📊', desc: 'Diagram gambar dan diagram batang.', href: 'math/diagram.html', status: 'soon', maxStars: 9 }
+            { id: 'math/3d-shapes', title: '3D Shapes & Nets', icon: '🧊', desc: 'Faces, edges, vertices, dan jaring-jaring bangun ruang.', href: 'math/3d-shapes.html', status: 'soon', maxStars: 3 }
+          ]
+        },
+        {
+          unit: 14, title: 'Area and Perimeter', emoji: '📐', examQuestions: 3,
+          modules: [
+            { id: 'math/area-perimeter', title: 'Area & Perimeter', icon: '📐', desc: 'Keliling dan luas persegi panjang.', href: 'math/area-perimeter.html', status: 'soon', maxStars: 3 }
           ]
         }
       ]
     },
     {
       id: 'science',
-      name: 'IPAS',
-      nickname: 'Sains & Alam Cilik',
-      emoji: '🌱',
+      name: 'Science',
+      nickname: 'Science Explorer',
+      emoji: '🔬',
       folder: 'science',
       theme: 'science',
-      tagline: 'Tumbuhan, wujud zat, gaya, dan energi!',
+      tagline: 'Living things, energy, and materials!',
+      exam: 'EASE 1 · 25 soal',
       chapters: [
         {
-          title: 'Tumbuhan, Sumber Kehidupan',
-          emoji: '🌿',
+          unit: 1, title: 'Living Things', emoji: '🦴', examQuestions: 9,
           modules: [
-            { id: 'science/bagian-tumbuhan', title: 'Bagian Tumbuhan & Fotosintesis', icon: '🌻', desc: 'Seret label ke akar, batang, daun, dan bunga.', href: 'science/bagian-tumbuhan.html', status: 'soon', maxStars: 9 }
+            { id: 'science/living-things', title: 'Skeletons, Muscles & Medicines', icon: '🦴', desc: 'Tulang & kerangka, otot berpasangan, vertebrata, dan obat.', href: 'science/living-things.html', status: 'soon', maxStars: 3 }
           ]
         },
         {
-          title: 'Wujud Zat & Perubahannya',
-          emoji: '🧊',
+          unit: 2, title: 'Energy', emoji: '⚡', examQuestions: 8,
           modules: [
-            { id: 'science/wujud-zat', title: 'Padat, Cair, Gas', icon: '🧊', desc: 'Sortir benda dan kenali mencair, membeku, menguap.', href: 'science/wujud-zat.html', status: 'soon', maxStars: 9 }
+            { id: 'science/energy', title: 'Energy Around Us', icon: '⚡', desc: 'Bentuk energi, perpindahan energi, dan energi makhluk hidup.', href: 'science/energy.html', status: 'soon', maxStars: 3 }
           ]
         },
         {
-          title: 'Gaya di Sekitar Kita',
-          emoji: '🧲',
+          unit: 3, title: 'Materials', emoji: '🧊', examQuestions: 8,
           modules: [
-            { id: 'science/gaya', title: 'Tebak Jenis Gaya', icon: '🧲', desc: 'Gaya otot, gesek, magnet, dan gravitasi.', href: 'science/gaya.html', status: 'soon', maxStars: 9 }
-          ]
-        },
-        {
-          title: 'Energi & Perubahannya',
-          emoji: '⚡',
-          modules: [
-            { id: 'science/energi', title: 'Petualangan Energi', icon: '⚡', desc: 'Cocokkan sumber energi dan perubahannya.', href: 'science/energi.html', status: 'soon', maxStars: 9 }
-          ]
-        },
-        {
-          title: 'Bonus: Luar Angkasa',
-          emoji: '🪐',
-          modules: [
-            { id: 'science/tata-surya', title: 'Jelajah Tata Surya', icon: '🪐', desc: 'Kunjungi planet Mars, Jupiter, dan Saturnus!', href: 'science/tata-surya.html', status: 'soon', maxStars: 9 }
+            { id: 'science/materials', title: 'Solids, Liquids, Gases & Particles', icon: '🧊', desc: 'Model partikel, mencair & membeku, dan reaksi kimia.', href: 'science/materials.html', status: 'ready', maxStars: 3 }
           ]
         }
       ]
@@ -123,48 +112,41 @@ window.TAMAN_MENU = {
       emoji: '🌍',
       folder: 'english',
       theme: 'english',
-      tagline: 'Greetings, animals, family, and time!',
+      tagline: 'Global English 4 · Units 1–5',
+      exam: 'EASE 1 · 30 soal',
       chapters: [
         {
-          title: 'Greetings & Introduction',
-          emoji: '👋',
+          title: 'Use of English (Grammar)', emoji: '✍️', examQuestions: 10,
           modules: [
-            { id: 'english/greetings', title: 'Hello, Friends!', icon: '👋', desc: 'Pilih jawaban yang tepat dalam percakapan.', href: 'english/greetings.html', status: 'soon', maxStars: 9 }
+            { id: 'english/u1-grammar', title: 'Unit 1 · Our Community', icon: '🏘️', desc: 'Imperatives, both & too, adverbs of frequency, -ing / to.', href: 'english/u1-grammar.html', status: 'soon', maxStars: 3 },
+            { id: 'english/u2-grammar', title: 'Unit 2 · Earth & Beyond', icon: '🪐', desc: 'Comparatives & superlatives.', href: 'english/u2-grammar.html', status: 'soon', maxStars: 3 },
+            { id: 'english/u3-grammar', title: 'Unit 3 · Homes', icon: '🏠', desc: 'Infinitive of purpose, yes/no questions, made of/from, might/could.', href: 'english/u3-grammar.html', status: 'soon', maxStars: 3 },
+            { id: 'english/u4-grammar', title: 'Unit 4 · Food', icon: '🍫', desc: 'Some & any, present passive, quantifiers, connectives.', href: 'english/u4-grammar.html', status: 'soon', maxStars: 3 },
+            { id: 'english/u5-grammar', title: 'Unit 5 · Adventures', icon: '🦸', desc: 'Instructions, past simple (regular & irregular verbs).', href: 'english/u5-grammar.html', status: 'soon', maxStars: 3 }
           ]
         },
         {
-          title: 'Numbers & Colors',
-          emoji: '🎨',
+          title: 'Listening', emoji: '🎧', examQuestions: 5,
           modules: [
-            { id: 'english/numbers-colors', title: 'Listen & Tap', icon: '🎨', desc: 'Dengarkan angka atau warna, lalu ketuk jawabannya.', href: 'english/numbers-colors.html', status: 'soon', maxStars: 9 }
+            { id: 'english/listening', title: 'Listen & Answer', icon: '🎧', desc: 'Dengarkan cerita pendek Unit 1–5, lalu jawab.', href: 'english/listening.html', status: 'soon', maxStars: 3 }
           ]
         },
         {
-          title: 'Animals',
-          emoji: '🦁',
+          title: 'Vocabulary', emoji: '📚', examQuestions: 5,
           modules: [
-            { id: 'english/animals', title: 'Tebak Nama Hewan', icon: '🦁', desc: 'Kosakata binatang dan suaranya dalam Bahasa Inggris.', href: 'english/animals.html', status: 'soon', maxStars: 9 }
+            { id: 'english/vocabulary', title: 'Word Power Unit 1–5', icon: '📚', desc: 'Jobs, landscape, rooms, food adjectives, parts of a book.', href: 'english/vocabulary.html', status: 'soon', maxStars: 3 }
           ]
         },
         {
-          title: 'Family & Body Parts',
-          emoji: '👨‍👩‍👧',
+          title: 'Reading Comprehension', emoji: '📖', examQuestions: 5,
           modules: [
-            { id: 'english/family-body', title: 'My Family & My Body', icon: '👨‍👩‍👧', desc: 'Seret kata ke gambar yang tepat.', href: 'english/family-body.html', status: 'soon', maxStars: 9 }
+            { id: 'english/reading', title: 'Read & Understand', icon: '📖', desc: 'Sports star, planets, eco-house, chocolate, superhero.', href: 'english/reading.html', status: 'soon', maxStars: 3 }
           ]
         },
         {
-          title: 'Days, Months & Time',
-          emoji: '⏰',
+          title: 'Short Writing', emoji: '📝', examQuestions: 5,
           modules: [
-            { id: 'english/telling-time', title: 'Telling Time', icon: '⏰', desc: 'Putar jarum jam dan sebutkan waktunya.', href: 'english/telling-time.html', status: 'soon', maxStars: 9 }
-          ]
-        },
-        {
-          title: 'My House & School',
-          emoji: '🏫',
-          modules: [
-            { id: 'english/house-school', title: 'Find the Things', icon: '🏫', desc: 'Cari benda di dalam gambar ruangan.', href: 'english/house-school.html', status: 'soon', maxStars: 9 }
+            { id: 'english/writing', title: 'Write It!', icon: '📝', desc: 'Leaflet, fact file, landmark, poem, story & dialogue punctuation.', href: 'english/writing.html', status: 'soon', maxStars: 3 }
           ]
         }
       ]
@@ -173,7 +155,7 @@ window.TAMAN_MENU = {
 
   // Tombol khusus di dashboard
   specials: [
-    { id: 'misi-ujian', title: 'Misi Ujian', icon: '🎯', desc: 'Latihan soal campuran Matematika, IPAS & English.', href: 'misi-ujian.html', status: 'soon' },
+    { id: 'misi-ujian', title: 'Mock Ujian', icon: '🎯', desc: 'Simulasi EASE 1: Math, Science & English seperti ujian asli.', href: 'misi-ujian.html', status: 'soon' },
     { id: 'progres', title: 'Progres Bintangku', icon: '⭐', desc: 'Lihat bab mana yang sudah jago dan mana yang perlu diulang.', href: 'progres.html', status: 'soon' }
   ]
 };

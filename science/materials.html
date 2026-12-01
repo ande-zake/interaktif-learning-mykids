@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materials - Science Explorer</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/topic.css">
+  <link rel="stylesheet" href="materials.css">
+</head>
+<body class="science" data-root="../">
+
+  <div class="page">
+    <nav class="top-nav">
+      <a href="index.html" class="nav-btn">⬅️ Menu Science</a>
+      <div class="star-pill small">⭐ <span id="topic-stars">0 / 3</span></div>
+    </nav>
+
+    <header class="topic-header">
+      <div class="big-emoji">🧊</div>
+      <div>
+        <h1>Unit 3 · Materials</h1>
+        <p>Solids, liquids & gases · particle model · melting & solidifying · chemical reactions · <b>8 soal ujian</b></p>
+      </div>
+    </header>
+
+    <div class="topic-tabs">
+      <button class="topic-tab active" data-tab="learn">📖 Penjelasan</button>
+      <button class="topic-tab" data-tab="practice">✏️ Latihan</button>
+    </div>
+
+    <!-- ===================== PENJELASAN ===================== -->
+    <section id="tab-learn">
+      <div class="steps">
+
+        <article class="step" data-title="3 wujud zat">
+          <h2>1. Solid, Liquid, Gas 🧱💧💨</h2>
+          <p>Semua benda di sekitar kita terbuat dari <span class="en">materials</span> (bahan). Setiap material punya salah satu dari 3 wujud, yang disebut <span class="en">states of matter</span>:</p>
+          <p>🧱 <span class="en">solid</span> = padat &nbsp; 💧 <span class="en">liquid</span> = cair &nbsp; 💨 <span class="en">gas</span> = gas</p>
+          <p><b>Ayo coba!</b> Masukkan setiap benda ke kotak wujud yang benar.</p>
+          <div data-widget="sort-states" data-gate></div>
+        </article>
+
+        <article class="step" data-title="Sifat wujud zat">
+          <h2>2. How do they behave? 🔍</h2>
+          <p>Setiap wujud punya sifat (<span class="en">properties</span>) yang berbeda. Perhatikan tabel ini baik-baik, karena isinya sering keluar di ujian!</p>
+          <div data-widget="states-table"></div>
+          <div class="key-box">
+            💡 <b>Ingat:</b> liquid <b>mengikuti bentuk wadah</b>, tapi <b>volumenya tetap</b>. Gas <b>memenuhi seluruh wadah</b> dan <b>bisa dimampatkan</b> (<span class="en">squashed</span>).
+          </div>
+          <div class="check" data-gate>
+            <p class="check-q">Udara di dalam balon bisa ditekan sampai mengecil. Udara itu wujud apa?</p>
+            <button class="check-opt" data-hint="Solid tidak bisa dimampatkan. Coba lagi!">Solid</button>
+            <button class="check-opt" data-hint="Liquid juga tidak bisa dimampatkan. Coba lagi!">Liquid</button>
+            <button class="check-opt" data-correct>Gas</button>
+            <p class="check-fb" data-yes="Benar! Gas bisa dimampatkan karena partikelnya berjauhan 🎈"></p>
+          </div>
+        </article>
+
+        <article class="step" data-title="Model partikel">
+          <h2>3. The Particle Model ⚛️</h2>
+          <p>Semua material tersusun dari <span class="en">particles</span>, butiran yang sangat-sangat kecil sampai tidak bisa dilihat. Yang membedakan solid, liquid, dan gas adalah <b>susunan</b> dan <b>gerakan</b> partikelnya.</p>
+          <p><b>Ketuk ketiga tombol</b> dan perhatikan partikelnya bergerak!</p>
+          <div data-widget="particles" data-params='{"state":"solid","mode":"buttons","gate":true}' data-gate></div>
+          <div class="key-box">
+            🧱 <b>Solid:</b> close together, fixed pattern, <b>vibrate</b> (hanya bergetar)<br>
+            💧 <b>Liquid:</b> close together, <b>move past each other</b> → bisa mengalir (<span class="en">flow</span>)<br>
+            💨 <b>Gas:</b> <b>far apart</b>, move quickly in all directions → memenuhi wadah
+          </div>
+          <div class="check" data-gate>
+            <p class="check-q">Kenapa madu bisa dituang?</p>
+            <button class="check-opt" data-hint="Kalau partikelnya tersusun tetap, ia tidak bisa mengalir. Coba lagi!">Particles are in a fixed pattern</button>
+            <button class="check-opt" data-correct>Particles can move past each other</button>
+            <button class="check-opt" data-hint="Itu ciri gas. Madu itu liquid. Coba lagi!">Particles are far apart</button>
+            <p class="check-fb" data-yes="Tepat! Partikel liquid bisa bergerak melewati satu sama lain 🍯"></p>
+          </div>
+        </article>
+
+        <article class="step" data-title="Mencair & membeku">
+          <h2>4. Melting & Solidifying 🔥❄️</h2>
+          <p>Kalau dipanaskan, partikel mendapat <b>energi</b>. Partikel bergetar makin kencang sampai lepas dari susunannya, dan solid berubah menjadi liquid. Ini disebut <span class="en">melting</span> (mencair).</p>
+          <p>Kalau didinginkan, partikel kehilangan energi lalu tersusun rapi lagi. Ini disebut <span class="en">freezing</span> atau <span class="en">solidifying</span> (membeku).</p>
+          <p><b>Geser termometer</b> dan lihat partikel air berubah!</p>
+          <div data-widget="particles" data-params='{"state":"solid","mode":"slider"}'></div>
+          <p><b>Sekarang coba sendiri:</b> panaskan lalu dinginkan bendanya.</p>
+          <div data-widget="melt-freeze" data-params='{"gate":true}' data-gate></div>
+          <div class="key-box">
+            🌡️ Es mencair pada <b>0 °C</b>, dan air membeku pada <b>0 °C</b> juga. Suhu ini disebut <span class="en">melting point</span> (titik lebur) dan merupakan <b>sifat</b> setiap zat.<br>
+            🔁 Melting dan freezing bisa dibalik (<span class="en">reversible</span>), dan <b>tidak ada zat baru</b>.
+          </div>
+        </article>
+
+        <article class="step" data-title="Reaksi kimia">
+          <h2>5. Chemical Reactions ✨</h2>
+          <p>Ada perubahan yang membuat <b>zat baru</b> (<span class="en">new substance</span>). Ini disebut <span class="en">chemical reaction</span> (reaksi kimia). Zat awalnya disebut <span class="en">reactants</span>, dan zat baru yang terbentuk disebut <span class="en">products</span>. Biasanya perubahan ini <b>tidak bisa dikembalikan</b>.</p>
+          <div data-widget="reaction-signs"></div>
+          <p><b>Ayo sortir:</b> mana yang membuat zat baru, dan mana yang zatnya tetap sama?</p>
+          <div data-widget="sort-reactions" data-gate></div>
+        </article>
+
+        <article class="step" data-title="Key words">
+          <h2>6. Key Words 📚</h2>
+          <p>Ketuk kartu untuk mendengar cara membacanya. Kata-kata ini akan muncul di soal ujian!</p>
+          <div class="vocab-grid" id="vocab"></div>
+          <div class="key-box">✏️ Sudah paham semua? Tekan <b>Siap Latihan!</b> untuk mengerjakan soal seperti ujian asli.</div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================== LATIHAN ===================== -->
+    <section id="tab-practice" hidden>
+      <div id="quiz"></div>
+    </section>
+
+    <p class="footer-note">Cambridge Primary Science Stage 4 · EASE 1 · Unit 3 Materials</p>
+  </div>
+
+  <script src="../shared/progress.js"></script>
+  <script src="../shared/topic.js"></script>
+  <script src="materials.data.js"></script>
+  <script>
+    var VOCAB = [
+      ['material', 'bahan'], ['substance', 'zat'], ['particle', 'partikel'],
+      ['solid', 'padat'], ['liquid', 'cair'], ['gas', 'gas'],
+      ['vibrate', 'bergetar'], ['flow', 'mengalir'], ['container', 'wadah'],
+      ['melting', 'mencair'], ['freezing / solidifying', 'membeku'], ['melting point', 'titik lebur'],
+      ['reversible', 'bisa dikembalikan'], ['chemical reaction', 'reaksi kimia'],
+      ['reactants', 'zat awal reaksi'], ['products', 'zat hasil reaksi']
+    ];
+    var vg = document.getElementById('vocab');
+    VOCAB.forEach(function (v) {
+      var b = document.createElement('button');
+      b.className = 'vocab';
+      b.innerHTML = '<div class="w">🔊 ' + v[0] + '</div><div class="t">' + v[1] + '</div>';
+      b.addEventListener('click', function () { TamanTopic.speak(v[0]); });
+      vg.appendChild(b);
+    });
+
+    TamanTopic.init({
+      id: 'science/materials',
+      questions: window.TOPIC_QUESTIONS['science/materials'],
+      quizLength: 12
+    });
+  </script>
+</body>
+</html>

@@ -28,3 +28,10 @@ Target environment: Apple iPad (Safari browser) hosted statically on GitHub Page
 - Menu pages use `shared/style.css` + `shared/menu.js`. Module pages stay single-file, but may include `../shared/progress.js`.
 - Stars: every module calls `TamanProgress.setStars('<subject>/<module>', stars, maxStars)` so the dashboard can show totals. Module back button links to its subject menu (`index.html` in the same folder).
 - Subjects target Kurikulum Merdeka Grade 4: Matematika, IPAS (science), English.
+
+## 6. Topic Pages (Bahasan) — exam: Cambridge Primary Stage 4, EASE 1
+- Kisi-kisi source: school pointers (Math CUP units 1,2,3,5,6,7,11,12,13,14 · Science Unit 1 Living things, 2 Energy, 3 Materials · English Global English 4 Units 1–5). Chapter list + exam question counts live in `shared/menu-data.js`.
+- One topic = `<subject>/<topic>.html` (explanation markup) + `<topic>.data.js` (widgets + question bank) + `<topic>.css` (widget styles). Engine: `shared/topic.js` + `shared/topic.css`. Reference implementation: `science/materials.*`.
+- Explanation: `.steps > .step` in Indonesian, key English terms in `<span class="en">`. Gate steps with `.check` mini-questions or widgets (`data-gate`, widget calls `api.done()`).
+- Questions are in ENGLISH (like the real exam) with `qId` translation, `hint`, `help: {widget, params}` reusing explanation widgets, `explain`. Types: mcq, short, essay (model answer + self-check checklist).
+- Scoring: 3 pts no help, 2 with hint, 1 with illustration; module stars 0–3 from best quiz; wrong question ids are stored and repeated.

@@ -86,7 +86,7 @@
       '<div class="big-emoji">' + sub.emoji + '</div>' +
       '<div class="banner-text">' +
         '<h1>' + sub.nickname + '</h1>' +
-        '<p>' + sub.tagline + '</p>' +
+        '<p>' + sub.tagline + (sub.exam ? ' · <b>' + sub.exam + '</b>' : '') + '</p>' +
         '<div class="stars-line">⭐ ' + sum.stars + ' / ' + sum.max + ' bintang</div>' +
         '<div class="progress"><span style="width:' + pct(sum.stars, sum.max) + '%"></span></div>' +
       '</div>';
@@ -95,8 +95,9 @@
     sub.chapters.forEach(function (ch, idx) {
       var sec = el('section', 'chapter');
       var head = el('div', 'chapter-head');
-      head.appendChild(el('div', 'chapter-num', String(idx + 1)));
+      head.appendChild(el('div', 'chapter-num', String(ch.unit != null ? ch.unit : idx + 1)));
       head.appendChild(el('h2', '', ch.title));
+      if (ch.examQuestions) head.appendChild(el('span', 'exam-chip', '📝 ' + ch.examQuestions + ' soal ujian'));
       head.appendChild(el('span', 'emoji', ch.emoji));
       sec.appendChild(head);
 

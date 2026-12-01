@@ -315,6 +315,21 @@ a { color: inherit; }
 .science .chapter-num, .chapter-num.science { background: var(--science-solid); }
 .english .chapter-num, .chapter-num.english { background: var(--english-solid); }
 .chapter-head h2 { margin: 0; font-size: 20px; flex: 1; }
+.chapter-num { min-width: 38px; width: auto; padding: 0 8px; border-radius: 999px; }
+.exam-chip {
+  flex: none;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #FEF3C7;
+  color: #92400E;
+  border: 2px solid #FCD34D;
+}
+@media (max-width: 600px) {
+  .chapter-head { flex-wrap: wrap; }
+  .chapter-head h2 { flex-basis: calc(100% - 100px); }
+}
 .chapter-head .emoji { font-size: 28px; }
 
 .module-grid {
