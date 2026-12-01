@@ -1,0 +1,33 @@
+/* Terjemahan Indonesia untuk mode 🇮🇩 (lihat shared/topic.js bagian 4).
+   Istilah penting ujian tetap ditulis dalam kurung (English). */
+TamanTopic.addId('science/materials', {
+  'mat-01': { o: ['es', 'susu', 'uap air', 'batu'], e: 'Susu bisa dituang → cair (liquid). Es dan batu padat (solid), uap air adalah gas.' },
+  'mat-02': { o: ['padat (solid)', 'cair (liquid)', 'gas'], e: 'Partikel gas bergerak ke segala arah, jadi gas memenuhi seluruh wadah.' },
+  'mat-03': { o: ['jus', 'udara', 'sendok kayu', 'madu'], e: 'Sendok kayu tetap pada bentuknya sendiri → padat (solid).' },
+  'mat-04': { o: ['Bentuknya berubah tetapi volumenya tetap.', 'Volumenya berubah tetapi bentuknya tetap.', 'Bentuk dan volumenya berubah.', 'Tidak ada yang berubah.'],
+              e: 'Zat cair mengikuti bentuk wadahnya, tetapi volumenya tidak berubah.' },
+  'mat-05': { o: ['padat (solid)', 'cair (liquid)', 'gas'], e: 'Partikel gas berjauhan, jadi bisa ditekan menjadi lebih rapat.' },
+  'mat-06': { o: ['berjauhan dan bergerak cepat', 'berdekatan dan bergetar di tempatnya', 'berdekatan dan bisa bergeser melewati satu sama lain', 'tidak bergerak sama sekali'],
+              e: 'Partikel zat padat berdekatan dalam pola yang tetap. Partikelnya bergetar (vibrate) tetapi tetap di tempat.' },
+  'mat-07': { o: ['Partikelnya berjauhan.', 'Partikelnya bisa bergeser melewati satu sama lain.', 'Partikelnya tersusun dalam pola tetap.', 'Partikelnya sangat berat.'],
+              e: 'Partikel zat cair berdekatan tetapi bisa bergeser, jadi zat cair bisa mengalir (flow).' },
+  'mat-08': { e: 'C: partikelnya berjauhan dan menyebar → gas. A adalah padat (pola rapi), B adalah cair (berdekatan, tanpa pola).' },
+  'mat-09': { a: ['partikel'], e: 'Benda (materials) tersusun dari partikel (particles).' },
+  'mat-10': { a: ['mencair', 'meleleh', 'pencairan'], e: 'Padat → cair = mencair (melting).' },
+  'mat-11': { a: ['membeku', 'pembekuan'], e: 'Cair → padat = membeku (freezing = solidifying).' },
+  'mat-12': { e: 'Air membeku pada 0 °C dan es mencair pada 0 °C. Ini titik lebur (melting point) es.' },
+  'mat-13': { o: ['Partikelnya berhenti bergerak.', 'Partikelnya mengecil.', 'Partikelnya makin kuat bergetar sampai lepas dari pola tetapnya.', 'Partikelnya menghilang.'],
+              e: 'Panas memberi partikel lebih banyak energi. Partikel bergetar makin cepat, lepas dari polanya, dan zat padat menjadi cair.' },
+  'mat-14': { o: ['Cokelatnya mencair. Cokelat bisa padat lagi.', 'Cokelatnya membeku.', 'Terbentuk zat baru.', 'Cokelatnya berubah menjadi gas.'],
+              e: 'Mencair adalah perubahan yang bisa dibalik (reversible). Saat dingin, cokelat padat lagi.' },
+  'mat-15': { o: ['mentega mencair', 'jus membeku', 'memanggang kue', 'menggunting kertas'], e: 'Memanggang menghasilkan zat baru. Kue tidak bisa kembali menjadi tepung, telur, dan gula.' },
+  'mat-16': { o: ['Bentuknya berubah.', 'Muncul gelembung gas.', 'Dipotong menjadi beberapa bagian.', 'Dipindahkan ke tempat lain.'],
+              e: 'Gelembung (berdesis), perubahan warna, muncul panas atau cahaya, dan bau baru adalah tanda reaksi kimia (chemical reaction).' },
+  'mat-17': { o: ['produk (products)', 'reaktan (reactants)', 'partikel (particles)', 'zat padat (solids)'], e: 'Zat di awal disebut reaktan (reactants). Zat baru yang terbentuk disebut produk (products).' },
+  'mat-18': { o: ['Benar', 'Salah'], e: 'Cokelat yang meleleh tetap cokelat. Mencair adalah perubahan wujud (change of state), bukan reaksi kimia.' },
+  'mat-19': { o: ['es mencair', 'air membeku', 'kayu terbakar', 'lilin meleleh'], e: 'Kayu terbakar menghasilkan zat baru (abu, asap). Ini reaksi kimia dan tidak bisa dibalik.' },
+  'mat-20': { e: 'Kunci: pola tetap + bergetar (padat) vs bergeser + mengalir (cair).',
+              c: ['Partikel padat berdekatan dalam pola tetap', 'Partikel padat hanya bergetar (vibrate)', 'Partikel cair bisa bergeser melewati satu sama lain', 'Jadi zat cair bisa mengalir / mengikuti bentuk wadah'] },
+  'mat-21': { c: ['Menjawab "Ya, ini reaksi kimia (chemical reaction)"', 'Menyebut gelembung / desis sebagai tandanya', 'Menyebut zat baru (gas) terbentuk', 'Menyebut tidak bisa dikembalikan'] },
+  'mat-22': { c: ['Partikel kehilangan energi / bergerak lebih lambat', 'Partikel masuk ke pola tetap', 'Partikel hanya bergetar', 'Menyebut perubahannya: membeku (freezing / solidifying)'] }
+});

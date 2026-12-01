@@ -166,6 +166,7 @@
         <div class="problem-tools">
           <button class="btn ghost" onclick="speakProblem()">🔊 Listen</button>
           <button class="btn ghost" id="btn-id" onclick="toggleId()">🇮🇩 Terjemahan</button>
+          <button class="btn ghost" id="btn-lang" onclick="toggleLang()">🇬🇧 EN → 🇮🇩</button>
         </div>
       </div>
 
@@ -630,18 +631,28 @@
       return `${sideText(data.left)} = ${sideText(data.right)}`;
     }
 
+    // Bahasa soal: 🇬🇧 EN (default, seperti ujian) atau 🇮🇩 ID — sama dengan pilihan di bahasan lain
+    function isId() {
+      return !!(window.TamanProgress && TamanProgress.getLang && TamanProgress.getLang() === 'id');
+    }
+
     function renderProblemText() {
       const data = initialProblemData;
       const textEl = document.getElementById('problem-text');
       const idEl = document.getElementById('problem-id');
-      if (data.story) {
-        textEl.innerHTML = data.story + `<div class="sentence">Write it as a number sentence: <b class="eq">${equationText(data)}</b></div>`;
-        idEl.textContent = data.storyId;
-      } else {
-        textEl.innerHTML = `Find the missing number: <span class="eq">${equationText(data)}</span>`;
-        idEl.textContent = 'Cari angka yang hilang (isi kotak 🎁).';
-      }
+      const eq = `<b class="eq">${equationText(data)}</b>`;
+      const en = data.story
+        ? data.story + `<div class="sentence">Write it as a number sentence: ${eq}</div>`
+        : `Find the missing number: ${eq}`;
+      const id = data.story
+        ? data.storyId + `<div class="sentence">Tulis sebagai kalimat matematika: ${eq}</div>`
+        : `Cari angka yang hilang: ${eq}`;
+      // teks utama sesuai bahasa; tombol terjemahan menampilkan bahasa yang lain
+      textEl.innerHTML = isId() ? id : en;
+      idEl.innerHTML = isId() ? '🇬🇧 ' + (data.story || 'Find the missing number.') : '🇮🇩 ' + (data.storyId || 'Cari angka yang hilang (isi kotak 🎁).');
       idEl.hidden = !showIdText;
+      document.getElementById('btn-id').textContent = isId() ? '🇬🇧 English' : '🇮🇩 Terjemahan';
+      document.getElementById('btn-lang').textContent = isId() ? '🇮🇩 ID → 🇬🇧' : '🇬🇧 EN → 🇮🇩';
     }
 
     let showIdText = false;
@@ -650,17 +661,36 @@
       document.getElementById('problem-id').hidden = !showIdText;
     }
 
-    function speakText(text) {
+    function toggleLang() {
+      if (window.TamanProgress && TamanProgress.setLang) TamanProgress.setLang(isId() ? 'en' : 'id');
+      showIdText = false;
+      renderProblemText();
+      updateStatusGuide();
+    }
+
+    function speakText(text, lang) {
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-GB';
+      u.lang = lang === 'id' ? 'id-ID' : 'en-GB';
       u.rate = 0.85;
       window.speechSynthesis.speak(u);
     }
 
     function speakProblem() {
       const data = initialProblemData;
+      if (isId()) {
+        const eqId = equationText(data)
+          .replace(/🎁/g, ' kotak ')
+          .replace(/×/g, ' kali ')
+          .replace(/÷/g, ' bagi ')
+          .replace(/[−-]/g, ' kurang ')
+          .replace(/\+/g, ' tambah ')
+          .replace(/=/g, ' sama dengan ')
+          .replace(/[()]/g, ' ');
+        speakText(data.story ? data.storyId : 'Cari angka yang hilang. ' + eqId, 'id');
+        return;
+      }
       const eq = equationText(data)
         .replace(/🎁/g, ' the missing number ')
         .replace(/×/g, ' times ')
@@ -977,14 +1007,18 @@
       // TANTANGAN 3: Pencocokan Jawaban
       if (inputVal === currentData.targetAnswer) {
         feedback.className = 'game-fb success';
-        feedback.innerText = `Correct! The missing number is ${inputVal}. Kotak Terbuka! 🌟`;
+        feedback.innerText = isId()
+          ? `Benar! Angka yang hilang adalah ${inputVal}. Kotak Terbuka! 🌟`
+          : `Correct! The missing number is ${inputVal}. Kotak Terbuka! 🌟`;
         recordSolve();
 
         showRewardModal(inputVal);
       } else {
         feedback.className = 'game-fb error';
         const solveLabel = away;
-        feedback.innerText = `Not quite! Kurang tepat, ayo hitung ulang sisi ${solveLabel}. Tip: check by putting your answer back into the number sentence. 💪`;
+        feedback.innerText = isId()
+          ? `Kurang tepat, ayo hitung ulang sisi ${solveLabel}. Tips: cek dengan memasukkan jawabanmu ke kalimat matematikanya. 💪`
+          : `Not quite! Kurang tepat, ayo hitung ulang sisi ${solveLabel}. Tip: check by putting your answer back into the number sentence. 💪`;
       }
     }
 

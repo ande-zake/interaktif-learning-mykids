@@ -334,3 +334,17 @@ body.english { --accent: #4E65FF; --accent-dark: #3346C8; --accent-soft: #E0E7FF
 .transcript-box { margin-top: 8px; }
 .quiz-timer { font-weight: bold; color: var(--ink-soft); font-family: monospace; font-size: 16px; }
 .mcq-opt.chosen { background: var(--accent-soft); border-color: var(--accent); }
+
+/* ---------- pilihan bahasa soal (EN / ID) ---------- */
+.lang-label { margin: 10px 0 6px; font-weight: bold; }
+.lang-switch { display: inline-flex; gap: 6px; background: #F1F5F9; border-radius: 999px; padding: 5px; }
+.lang-opt {
+  font: inherit; font-weight: bold; font-size: 16px;
+  min-height: 46px; padding: 8px 16px; border-radius: 999px;
+  border: none; background: transparent; color: var(--ink-soft); cursor: pointer;
+}
+.lang-opt.on { background: var(--accent); color: #FFFFFF; box-shadow: 0 4px 0 var(--accent-dark); }
+.lang-note { margin: 8px auto 0; max-width: 460px; }
+.icon-btn.lang-mini { font-family: inherit; width: auto; padding: 0 10px; font-size: 14px; font-weight: bold; }
+.lang-tip { margin: 6px 0 0; }
+.lang-badge { background: #FEF3C7; color: #92400E; border-radius: 12px; padding: 8px 12px; font-weight: bold; font-size: 15px; }

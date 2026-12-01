@@ -70,6 +70,14 @@
       writeAll({ modules: {} });
     },
 
+    /* Bahasa soal latihan: 'en' (default, seperti ujian Cambridge) atau 'id' */
+    getLang: function () {
+      try { return localStorage.getItem('tamanBelajar_lang') === 'id' ? 'id' : 'en'; } catch (e) { return 'en'; }
+    },
+    setLang: function (lang) {
+      try { localStorage.setItem('tamanBelajar_lang', lang === 'id' ? 'id' : 'en'); } catch (e) { /* abaikan */ }
+    },
+
     /* Ringkasan bintang untuk satu mapel berdasarkan TAMAN_MENU */
     subjectSummary: function (subject) {
       var res = { stars: 0, max: 0, ready: 0, soon: 0 };

@@ -49,6 +49,7 @@
         body { padding: 20px 0 40px; }
         .pc-top { padding: 0 16px; gap: 16px; }
         .topic-header h1 { font-weight: bold; }
+        .q-id.q-main { font-size: 1.2rem; color: #334155; }
         .pc-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
         .pc-icon-btn {
             min-height: 44px; min-width: 44px; padding: 6px 12px;
@@ -1666,7 +1667,7 @@
                     }
                     questions.push({
                         type: 'FRACTION OF AN AMOUNT',
-                        promptHTML: `<p class="text-lg sm:text-xl font-semibold text-slate-700 leading-relaxed">There are <b>${total}</b> ${it[0]}. Mia takes <b>${n}/${d}</b> of them. How many ${it[0]} does Mia take?</p>`
+                        promptHTML: `<p class="q-en text-lg sm:text-xl font-semibold text-slate-700 leading-relaxed">There are <b>${total}</b> ${it[0]}. Mia takes <b>${n}/${d}</b> of them. How many ${it[0]} does Mia take?</p>`
                             + idLine(`Ada ${total} ${it[1]}. Mia mengambil ${n}/${d} bagiannya. Berapa ${it[1]} yang diambil Mia?`),
                         speakText: `There are ${total} ${it[0]}. Mia takes ${n} ${d === 2 ? 'half' : d === 3 ? 'third' : d === 4 ? 'quarter' : d === 5 ? 'fifth' : 'tenth'}${n > 1 ? 's' : ''} of them. How many ${it[0]} does Mia take?`,
                         correctAnswer: `${ans}`,
@@ -1692,7 +1693,7 @@
                     }
                     questions.push({
                         type: 'EQUIVALENT FRACTIONS',
-                        promptHTML: `<div class="text-lg font-bold text-slate-600">Which fraction is <u>equivalent</u> to</div>
+                        promptHTML: `<div class="q-en text-lg font-bold text-slate-600">Which fraction is <u>equivalent</u> to</div>
                                      <div class="frac text-5xl sm:text-6xl text-sky-700 my-2"><span class="frac-num">${bn}</span><span class="frac-den">${bd}</span></div>`
                             + idLine(`Pecahan mana yang senilai dengan ${bn}/${bd}?`),
                         speakText: `Which fraction is equivalent to ${bn} over ${bd}?`,
@@ -1718,8 +1719,8 @@
                     questions.push({
                         type: isStory ? 'WORD PROBLEM' : 'FRACTION → PERCENTAGE',
                         promptHTML: isStory
-                            ? `<p class="text-lg sm:text-xl font-semibold text-slate-700 leading-relaxed">${story.text(num, den)}</p>` + idLine(story.id(num, den))
-                            : `<div class="text-lg font-bold text-slate-600">Write this fraction as a percentage:</div>
+                            ? `<p class="q-en text-lg sm:text-xl font-semibold text-slate-700 leading-relaxed">${story.text(num, den)}</p>` + idLine(story.id(num, den))
+                            : `<div class="q-en text-lg font-bold text-slate-600">Write this fraction as a percentage:</div>
                                <div class="frac text-5xl sm:text-6xl text-sky-700 my-2"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></div>` + idLine('Ubah pecahan ini menjadi persen.'),
                         speakText: isStory ? story.text(num, den).replace(/<[^>]+>/g, '').replace(`${num}/${den}`, `${num} over ${den}`) : `Write ${num} over ${den} as a percentage.`,
                         correctAnswer: `${pct}%`,
@@ -1748,7 +1749,7 @@
 
                     questions.push({
                         type: 'PERCENTAGE → FRACTION',
-                        promptHTML: `<div class="text-lg font-bold text-slate-600">Write this percentage as a fraction in its simplest form:</div>
+                        promptHTML: `<div class="q-en text-lg font-bold text-slate-600">Write this percentage as a fraction in its simplest form:</div>
                                      <div class="font-display text-5xl sm:text-6xl font-bold text-purple-600 my-2">${fPct}%</div>` + idLine('Tulis persen ini sebagai pecahan paling sederhana.'),
                         speakText: `Write ${fPct} percent as a fraction in its simplest form.`,
                         correctAnswer: correctFrac,
@@ -1764,7 +1765,7 @@
                     questions.push({
                         type: 'SHADE THE HUNDRED SQUARE',
                         isGridQuestion: true,
-                        promptHTML: `<div class="text-lg sm:text-xl font-bold text-slate-700">Shade <span class="text-2xl font-display text-emerald-600 underline">${target}%</span> of the hundred square.</div>` + idLine(`Warnai tepat ${target}% pada kotak seratus.`),
+                        promptHTML: `<div class="q-en text-lg sm:text-xl font-bold text-slate-700">Shade <span class="text-2xl font-display text-emerald-600 underline">${target}%</span> of the hundred square.</div>` + idLine(`Warnai tepat ${target}% pada kotak seratus.`),
                         speakText: `Shade ${target} percent of the hundred square.`,
                         correctAnswer: target,
                         targetPct: target,
@@ -1790,7 +1791,7 @@
                         type: 'COMPARE',
                         speakText: `Write less than, equals, or greater than. ${cNum} over ${cDen}, and ${comparedPct} percent.`,
                         promptHTML: `
-                            <div class="text-base sm:text-lg font-bold text-slate-600 mb-1">Write &lt;, = or &gt; to make this correct.</div>
+                            <div class="q-en text-base sm:text-lg font-bold text-slate-600 mb-1">Write &lt;, = or &gt; to make this correct.</div>
                             ${idLine('Pilih tanda perbandingan yang tepat (<, =, atau >).')}
                             <div class="mb-3"></div>
                             <div class="flex items-center justify-center gap-6 sm:gap-10">
@@ -1840,18 +1841,41 @@
             return `Hitung (${num} ÷ ${den}) × 100 ≈ ${pct}%.`;
         }
 
-        // Baca soal (bahasa Inggris) & terjemahan
+        // Bahasa soal (🇬🇧 EN default seperti ujian, atau 🇮🇩 ID), sama dengan pilihan di bahasan lain
         let quizShowId = false;
+        function quizLang() {
+            return window.TamanProgress && TamanProgress.getLang ? TamanProgress.getLang() : 'en';
+        }
+        function applyQuizLang() {
+            const id = quizLang() === 'id';
+            const box = document.getElementById('quiz-question-content');
+            box.querySelectorAll('.q-en').forEach((el) => { el.hidden = id; });
+            box.querySelectorAll('.q-id').forEach((el) => {
+                el.hidden = !(id || quizShowId);
+                el.classList.toggle('q-main', id);
+            });
+            const lb = document.getElementById('quiz-lang-btn');
+            if (lb) lb.textContent = id ? '🇮🇩 ID → 🇬🇧' : '🇬🇧 EN → 🇮🇩';
+            const tb = document.getElementById('quiz-trans-btn');
+            if (tb) tb.hidden = id;
+        }
         function toggleQuizId() {
             quizShowId = !quizShowId;
-            document.querySelectorAll('#quiz-question-content .q-id').forEach((el) => { el.hidden = !quizShowId; });
+            applyQuizLang();
+        }
+        function toggleQuizLang() {
+            if (window.TamanProgress && TamanProgress.setLang) TamanProgress.setLang(quizLang() === 'id' ? 'en' : 'id');
+            applyQuizLang();
         }
         function speakQuizQuestion() {
             const q = appState.quiz.questions[appState.quiz.currentIdx];
             if (!q || !('speechSynthesis' in window)) return;
             window.speechSynthesis.cancel();
-            const u = new SpeechSynthesisUtterance(q.speakText || '');
-            u.lang = 'en-GB';
+            const id = quizLang() === 'id';
+            const idEl = document.querySelector('#quiz-question-content .q-id');
+            const text = id && idEl ? idEl.textContent.replace('🇮🇩', '').trim() : (q.speakText || '');
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = id ? 'id-ID' : 'en-GB';
             u.rate = 0.85;
             window.speechSynthesis.speak(u);
         }
@@ -1908,9 +1932,10 @@
             document.getElementById('quiz-question-content').innerHTML = q.promptHTML +
                 `<div class="flex justify-center gap-2 pt-1">
                     <button onclick="speakQuizQuestion()" class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold text-xs">🔊 Listen</button>
-                    <button onclick="toggleQuizId()" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-xs">🇮🇩 Terjemahan</button>
+                    <button id="quiz-trans-btn" onclick="toggleQuizId()" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-xs">🇮🇩 Terjemahan</button>
+                    <button id="quiz-lang-btn" onclick="toggleQuizLang()" class="px-3 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-xs">🇬🇧 EN → 🇮🇩</button>
                  </div>`;
-            document.querySelectorAll('#quiz-question-content .q-id').forEach((el) => { el.hidden = !quizShowId; });
+            applyQuizLang();
 
             // Render Area Jawaban
             const ansArea = document.getElementById('quiz-answer-area');

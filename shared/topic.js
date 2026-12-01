@@ -34,6 +34,16 @@
  *        explain: 'pembahasan (ID)',
  *        model: 'contoh jawaban (EN)', modelId: '...', checklist: ['...']   (essay)
  *        level: 1|2|3 }
+ *
+ * 4) DUA BAHASA (tombol 🇬🇧 EN / 🇮🇩 ID di Latihan; default EN, Mock Ujian selalu EN)
+ *    Terjemahan ditaruh di <bahasan>.id.js (dimuat sesudah .data.js):
+ *      TamanTopic.addId('math/numbers', {
+ *        'num-01': { o: [...pilihan, urutan sama dengan options], e: 'pembahasan',
+ *                    a: ['jawaban isian ID'], c: ['checklist ID'] }
+ *      });
+ *    Math & Science: mode ID mengganti soal (qId), pilihan, pembahasan, checklist.
+ *    English: mode ID hanya menampilkan terjemahan perintah; pilihan tetap bahasa Inggris.
+ *    Latihan yang dikerjakan dalam mode ID mendapat maksimal ⭐⭐.
  */
 (function () {
   'use strict';
@@ -83,16 +93,20 @@
     } catch (e) { /* tanpa suara */ }
   }
 
-  function speak(text, rate) {
+  function speak(text, rate, lang) {
     try {
       if (!window.speechSynthesis) return;
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(stripHtml(text));
-      u.lang = 'en-GB';
+      u.lang = lang === 'id' ? 'id-ID' : 'en-GB';
       u.rate = rate || 0.88;
       window.speechSynthesis.speak(u);
     } catch (e) { /* abaikan */ }
   }
+
+  /* bahasa soal (aman bila progress.js versi lama masih tersimpan di cache) */
+  function getLang() { return window.TamanProgress && TamanProgress.getLang ? TamanProgress.getLang() : 'en'; }
+  function setLang(l) { if (window.TamanProgress && TamanProgress.setLang) TamanProgress.setLang(l); }
 
   /* ---------------- widget ---------------- */
   var registry = {};
@@ -290,6 +304,54 @@
   function Quiz(host, cfg) {
     var STAR_RULES = [[0.85, 3], [0.6, 2], [0.3, 1]];
     var state;
+    // English: mode ID hanya menerjemahkan perintah; pilihan & bacaan tetap bahasa Inggris
+    var instrOnly = cfg.langMode === 'instructions' || String(cfg.id || '').indexOf('english/') === 0;
+
+    function lang() { return cfg.exam ? 'en' : getLang(); }
+
+    /* Tampilan satu soal sesuai bahasa yang dipilih */
+    function view(q) {
+      var id = lang() === 'id';
+      var full = id && !instrOnly;
+      var answers = Array.isArray(q.answer) ? q.answer : [q.answer];
+      var v = {
+        id: id,
+        full: full,
+        text: full && q.qId ? q.qId : q.q,
+        alt: full ? q.q : (q.qId || ''),           // teks bahasa lain (tombol terjemahan)
+        altFlag: full ? '🇬🇧' : '🇮🇩',
+        options: full && q.optionsId ? q.optionsId : q.options,
+        explain: full && q.explainId ? q.explainId : q.explain,
+        explainAlt: full ? (q.explainId ? q.explain : '') : (q.explainId || ''),
+        checklist: full && q.checklistId ? q.checklistId : q.checklist,
+        speakLang: full ? 'id' : 'en'
+      };
+      if (q.type === 'mcq') {
+        var ai = -1;
+        q.options.forEach(function (o, i) { if (ai < 0 && norm(o) === norm(q.answer)) ai = i; });
+        v.answerIndex = ai;
+        v.answerText = v.options[ai] != null ? v.options[ai] : q.answer;
+      } else {
+        v.answerText = full && q.answerId ? q.answerId[0] : answers[0];
+      }
+      return v;
+    }
+
+    function langSwitch(onChange) {
+      var wrap = el('div', 'lang-switch');
+      [['en', '🇬🇧 English'], ['id', '🇮🇩 Indonesia']].forEach(function (p) {
+        var b = el('button', 'lang-opt' + (lang() === p[0] ? ' on' : ''), p[1]);
+        b.addEventListener('click', function () {
+          if (lang() === p[0]) return;
+          beep('tap');
+          setLang(p[0]);
+          $all('.lang-opt', wrap).forEach(function (x) { x.classList.toggle('on', x === b); });
+          if (onChange) onChange(p[0]);
+        });
+        wrap.appendChild(b);
+      });
+      return wrap;
+    }
 
     function pickQuestions() {
       if (cfg.fixed) return cfg.questions.slice();
@@ -304,7 +366,7 @@
 
     function start() {
       if (state && state.timer) clearInterval(state.timer);
-      state = { list: pickQuestions(), idx: 0, results: [], t0: 0, timer: null };
+      state = { list: pickQuestions(), idx: 0, results: [], t0: 0, timer: null, cur: null };
       renderIntro();
     }
 
@@ -340,13 +402,24 @@
       card.innerHTML =
         '<div class="intro-emoji">✏️</div>' +
         '<h2>Latihan Soal</h2>' +
-        '<p>' + state.list.length + ' soal dalam <b>Bahasa Inggris</b>, seperti ujian asli.</p>' +
-        '<ul class="rules">' +
-          '<li>🔊 dengarkan soal · 🇮🇩 lihat terjemahan</li>' +
+        '<p>' + state.list.length + ' soal. Ujian Cambridge memakai <b>Bahasa Inggris</b>.</p>' +
+        '<p class="lang-label">Bahasa soal:</p>';
+      var note = el('p', 'muted lang-note');
+      function setNote() {
+        note.innerHTML = lang() === 'id'
+          ? (instrOnly
+            ? '🇮🇩 Perintah soal diterjemahkan. Pilihan jawaban tetap bahasa Inggris karena yang diuji bahasa Inggrisnya. Nilai maks ⭐⭐.'
+            : '🇮🇩 Soal, pilihan, dan pembahasan dalam Bahasa Indonesia. Nilai maks ⭐⭐ — coba English untuk ⭐⭐⭐!')
+          : '🇬🇧 Seperti ujian asli. Bisa dapat ⭐⭐⭐.';
+      }
+      setNote();
+      card.appendChild(langSwitch(setNote));
+      card.appendChild(note);
+      card.appendChild(el('ul', 'rules',
+          '<li>🔊 dengarkan soal · 🇮🇩/🇬🇧 lihat bahasa lainnya</li>' +
           '<li>💡 Petunjuk → nilai maks ⭐⭐ · 🎬 Lihat Caranya → maks ⭐</li>' +
-          '<li>Jawab sendiri tanpa bantuan → ⭐⭐⭐</li>' +
-          (wrongCount ? '<li>🔁 ' + wrongCount + ' soal yang pernah salah muncul lagi</li>' : '') +
-        '</ul>';
+          '<li>Jawab sendiri dalam English tanpa bantuan → ⭐⭐⭐</li>' +
+          (wrongCount ? '<li>🔁 ' + wrongCount + ' soal yang pernah salah muncul lagi</li>' : '')));
       var go = el('button', 'btn primary big', 'Mulai! 🚀');
       go.addEventListener('click', function () { beep('tap'); beginExam(); });
       card.appendChild(go);
@@ -355,7 +428,11 @@
 
     function renderQuestion() {
       var q = state.list[state.idx];
-      var r = { id: q.id, points: 0, correct: false, usedHint: false, usedIllus: false, answered: false };
+      // ganti bahasa sebelum menjawab → soal digambar ulang tanpa kehilangan status bantuan
+      var r = state.cur && state.cur.idx === state.idx && !state.cur.r.answered ? state.cur.r
+        : { id: q.id, points: 0, correct: false, usedHint: false, usedIllus: false, answered: false };
+      state.cur = { idx: state.idx, r: r };
+      var v = view(q);
       host.innerHTML = '';
 
       var bar = el('div', 'quiz-progress');
@@ -371,12 +448,25 @@
       var bSpeak = el('button', 'icon-btn', '🔊');
       bSpeak.title = 'Bacakan soal';
       bSpeak.addEventListener('click', function () {
-        speak(q.q + (q.type === 'mcq' ? '. ' + q.options.join('. ') : ''));
+        speak(v.text + (q.type === 'mcq' && !(v.id && instrOnly) ? '. ' + v.options.join('. ') : ''), null, v.speakLang);
       });
-      var bTrans = el('button', 'icon-btn', '🇮🇩');
-      bTrans.title = 'Terjemahan';
+      var bTrans = el('button', 'icon-btn', v.altFlag);
+      bTrans.title = v.full ? 'Lihat versi English' : 'Terjemahan';
+      var bLang = el('button', 'icon-btn lang-mini', v.id ? '🇮🇩 ID' : '🇬🇧 EN');
+      bLang.title = 'Ganti bahasa soal';
+      bLang.addEventListener('click', function () {
+        beep('tap');
+        setLang(v.id ? 'en' : 'id');
+        if (!r.answered) { renderQuestion(); return; }
+        bLang.innerHTML = (v.id ? '🇬🇧 EN' : '🇮🇩 ID');
+        bLang.classList.add('on');
+        bLang.title = 'Berlaku mulai soal berikutnya';
+        var tip = $('.lang-tip', card) || card.insertBefore(el('div', 'muted lang-tip'), top.nextSibling);
+        tip.textContent = 'Bahasa berganti mulai soal berikutnya. Pakai tombol ' + v.altFlag + ' untuk melihat terjemahan soal ini.';
+      });
       tools.appendChild(bSpeak);
       if (!cfg.exam) tools.appendChild(bTrans);
+      if (!cfg.exam) tools.appendChild(bLang);
       top.appendChild(tools);
       card.appendChild(top);
 
@@ -400,11 +490,18 @@
         card.appendChild(lb);
       }
 
-      card.appendChild(el('div', 'q-text', q.q));
-      var trans = el('div', 'q-trans', '🇮🇩 ' + (q.qId || '(belum ada terjemahan)'));
-      trans.hidden = true;
+      card.appendChild(el('div', 'q-text', v.text));
+      var trans = el('div', 'q-trans', v.altFlag + ' ' + (v.alt || '(belum ada terjemahan)'));
+      // English + mode ID: terjemahan perintah langsung tampil
+      var transOn = v.id && instrOnly;
+      trans.hidden = !transOn;
+      bTrans.classList.toggle('on', transOn);
       card.appendChild(trans);
-      bTrans.addEventListener('click', function () { trans.hidden = !trans.hidden; bTrans.classList.toggle('on', !trans.hidden); });
+      bTrans.addEventListener('click', function () {
+        transOn = !transOn;
+        bTrans.classList.toggle('on', transOn);
+        $all('.q-trans', card).forEach(function (t) { t.hidden = !transOn; });
+      });
       if (q.visual) card.appendChild(el('div', 'q-visual', q.visual));
 
       var answerArea = el('div', 'answer-area');
@@ -466,12 +563,20 @@
 
       function cap() { return r.usedIllus ? 1 : r.usedHint ? 2 : 3; }
 
+      function explainHtml() {
+        if (!v.explain) return '';
+        return '<div class="explain">📝 ' + v.explain + '</div>' +
+          (v.explainAlt ? '<div class="q-trans"' + (transOn ? '' : ' hidden') + '>' + v.altFlag + ' ' + v.explainAlt + '</div>' : '');
+      }
+
       function finish(correct, points, userText) {
         r.answered = true;
         r.correct = correct;
         r.points = points;
         r.user = userText;
-        var ans = Array.isArray(q.answer) ? q.answer[0] : q.answer;
+        r.lang = v.id ? 'id' : 'en';
+        bLang.title = 'Berlaku mulai soal berikutnya';
+        var ans = v.answerText;
         if (cfg.exam) {
           if (q.type !== 'essay') { feedback.className = 'feedback'; feedback.innerHTML = '<span class="muted">✔️ Jawaban tersimpan.</span>'; }
           nextBtn.hidden = false;
@@ -482,7 +587,7 @@
           feedback.innerHTML = (correct
             ? '<b>✅ Benar! +' + '⭐'.repeat(points) + '</b>'
             : '<b>❌ Belum tepat.</b> Jawaban yang benar: <b>' + ans + '</b>') +
-            (q.explain ? '<div class="explain">📝 ' + q.explain + '</div>' : '') +
+            explainHtml() +
             (q.listen ? '<details class="transcript"><summary>📝 Transcript</summary>' + q.listen + '</details>' : '');
           beep(correct ? 'good' : 'bad');
         }
@@ -497,20 +602,26 @@
 
       /* --- jenis soal --- */
       if (q.type === 'mcq') {
-        var opts = q.keepOrder ? q.options.slice() : shuffle(q.options);
+        // urutan acak disimpan per soal agar tetap sama saat bahasa diganti
+        if (!r.order) {
+          var idxs = q.options.map(function (_, i) { return i; });
+          r.order = q.keepOrder ? idxs : shuffle(idxs);
+        }
         var grid = el('div', 'mcq-grid');
-        opts.forEach(function (opt) {
+        r.order.forEach(function (oi) {
+          var opt = v.options[oi] != null ? v.options[oi] : q.options[oi];
           var b = el('button', 'mcq-opt', opt);
+          b.setAttribute('data-i', oi);
           b.addEventListener('click', function () {
             if (r.answered) return;
-            var ok = norm(opt) === norm(q.answer);
+            var ok = oi === v.answerIndex;
             $all('.mcq-opt', grid).forEach(function (x) {
               x.disabled = true;
-              if (!cfg.exam && norm(x.innerHTML) === norm(q.answer)) x.classList.add('right');
+              if (!cfg.exam && +x.getAttribute('data-i') === v.answerIndex) x.classList.add('right');
             });
             if (cfg.exam) b.classList.add('chosen');
             else if (!ok) b.classList.add('wrong');
-            finish(ok, ok ? cap() : 0, opt);
+            finish(ok, ok ? cap() : 0, q.options[oi]);
           });
           grid.appendChild(b);
         });
@@ -519,14 +630,15 @@
         var row = el('div', 'short-row');
         var input = el('input', 'short-input');
         input.type = 'text';
-        input.placeholder = 'Type your answer…';
+        input.placeholder = v.full ? 'Ketik jawabanmu…' : 'Type your answer…';
         input.setAttribute('autocapitalize', 'off');
         input.setAttribute('autocomplete', 'off');
         input.setAttribute('spellcheck', 'false');
         var check = el('button', 'btn primary', 'Cek ✓');
         row.appendChild(input); row.appendChild(check);
         answerArea.appendChild(row);
-        var accepted = (Array.isArray(q.answer) ? q.answer : [q.answer]).map(norm);
+        // jawaban isian diterima dalam dua bahasa
+        var accepted = (Array.isArray(q.answer) ? q.answer : [q.answer]).concat(q.answerId || []).map(norm);
         function submit() {
           if (r.answered) return;
           var v = norm(input.value);
@@ -541,7 +653,7 @@
       } else if (q.type === 'essay') {
         var ta = el('textarea', 'essay-input');
         ta.rows = 4;
-        ta.placeholder = 'Write your answer here (or say it out loud / write on paper)…';
+        ta.placeholder = v.full ? 'Tulis jawabanmu di sini (atau ucapkan / tulis di kertas)…' : 'Write your answer here (or say it out loud / write on paper)…';
         var done = el('button', 'btn primary', 'Sudah, cek dengan contoh jawaban ✓');
         answerArea.appendChild(ta);
         answerArea.appendChild(done);
@@ -550,12 +662,14 @@
           done._clicked = true;
           done.disabled = true; ta.disabled = true;
           var box = el('div', 'model-box');
+          var useId = v.full && q.modelId;
           box.innerHTML = '<p class="model-title">📘 Contoh jawaban:</p>' +
-            '<p class="model-en">' + q.model + '</p>' +
-            (q.modelId ? '<p class="model-id">🇮🇩 ' + q.modelId + '</p>' : '') +
+            '<p class="model-en">' + (useId ? q.modelId : q.model) + '</p>' +
+            (useId ? '<p class="model-id">🇬🇧 ' + q.model + '</p>'
+              : (q.modelId ? '<p class="model-id">🇮🇩 ' + q.modelId + '</p>' : '')) +
             '<p class="model-title">✅ Centang yang ada di jawabanmu:</p>';
           var list = el('div', 'checklist');
-          q.checklist.forEach(function (c) {
+          v.checklist.forEach(function (c) {
             var lab = el('label', 'check-item');
             lab.innerHTML = '<input type="checkbox"> <span>' + c + '</span>';
             list.appendChild(lab);
@@ -573,7 +687,7 @@
             if (cfg.exam) feedback.className = 'feedback';
             feedback.innerHTML = '<b>' + checked + ' dari ' + boxes.length + ' poin ada di jawabanmu → ' +
               (pts ? '⭐'.repeat(pts) : '0 ⭐') + '</b>' +
-              (q.explain ? '<div class="explain">📝 ' + q.explain + '</div>' : '') +
+              explainHtml() +
               '<div class="muted">Minta Ayah/Bunda mengecek juga ya 👨‍👩‍👧</div>';
             beep(ratio >= 0.5 ? 'good' : 'bad');
             finish(ratio >= 0.5, pts, ta.value);
@@ -597,6 +711,9 @@
       for (var i = 0; i < STAR_RULES.length; i++) {
         if (ratio >= STAR_RULES[i][0]) { stars = STAR_RULES[i][1]; break; }
       }
+      // dikerjakan (sebagian) dalam Bahasa Indonesia → maksimal ⭐⭐
+      var usedId = state.results.some(function (r) { return r.lang === 'id'; });
+      if (usedId && stars > 2) stars = 2;
       var correctCount = state.results.filter(function (r) { return r.correct; }).length;
 
       // simpan: bintang terbaik + daftar soal yang salah
@@ -619,14 +736,16 @@
         '<div class="intro-emoji">' + (stars === 3 ? '🏆' : stars >= 1 ? '🎉' : '🌱') + '</div>' +
         '<h2>' + msg + '</h2>' +
         '<div class="result-stars">' + '⭐'.repeat(stars) + '<span class="dim">' + '⭐'.repeat(3 - stars) + '</span></div>' +
-        '<p><b>' + correctCount + ' dari ' + state.results.length + '</b> soal benar · skor ' + Math.round(ratio * 100) + '%</p>';
+        '<p><b>' + correctCount + ' dari ' + state.results.length + '</b> soal benar · skor ' + Math.round(ratio * 100) + '%</p>' +
+        (usedId ? '<p class="lang-badge">🇮🇩 Dikerjakan dalam Bahasa Indonesia → maks ⭐⭐. Coba lagi dalam 🇬🇧 English untuk ⭐⭐⭐!</p>' : '');
 
       var review = el('div', 'review');
       state.results.forEach(function (r, i) {
         var q = state.list[i];
+        var vv = view(q);
         var item = el('div', 'review-item ' + (r.correct ? 'good' : 'bad'));
-        var ans = q.type === 'essay' ? '' : ' → <b>' + (Array.isArray(q.answer) ? q.answer[0] : q.answer) + '</b>';
-        item.innerHTML = (r.correct ? '✅ ' : '❌ ') + stripHtml(q.q) + ans +
+        var ans = q.type === 'essay' ? '' : ' → <b>' + vv.answerText + '</b>';
+        item.innerHTML = (r.correct ? '✅ ' : '❌ ') + stripHtml(vv.text) + ans +
           (r.usedHint || r.usedIllus ? ' <span class="muted">(pakai bantuan)</span>' : '');
         review.appendChild(item);
       });
@@ -659,6 +778,20 @@
     Quiz: Quiz,
     speak: speak,
     beep: beep,
+    /* Gabungkan terjemahan Indonesia ke bank soal (dipanggil dari <bahasan>.id.js) */
+    addId: function (topicId, map) {
+      var bank = (window.TOPIC_QUESTIONS || {})[topicId] || [];
+      bank.forEach(function (q) {
+        var t = map[q.id];
+        if (!t) return;
+        if (t.q) q.qId = t.q;
+        if (t.o) q.optionsId = t.o;
+        if (t.e) q.explainId = t.e;
+        if (t.a) q.answerId = t.a;
+        if (t.c) q.checklistId = t.c;
+        if (t.m) q.modelId = t.m;
+      });
+    },
     init: function (cfg) {
       topicCfg = cfg;
       var panels = { learn: $('#tab-learn'), practice: $('#tab-practice') };

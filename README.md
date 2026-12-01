@@ -17,6 +17,10 @@ Setiap bahasan punya **📖 Penjelasan** (langkah interaktif dalam Bahasa Indone
 dan **✏️ Latihan** (soal bahasa Inggris seperti ujian: pilihan ganda, isian, uraian dengan checklist,
 tombol 🔊 baca soal, 🇮🇩 terjemahan, 💡 petunjuk dan 🎬 ilustrasi interaktif).
 
+**Bahasa soal 🇬🇧 EN / 🇮🇩 ID**: default English seperti ujian Cambridge. Mode ID mengganti soal, pilihan,
+pembahasan, dan checklist (Math & Science; terjemahan di `<bahasan>.id.js`). Untuk English hanya perintah
+yang diterjemahkan. Latihan dalam mode ID maksimal ⭐⭐. Mock Ujian selalu English.
+
 ## Menjalankan di komputer
 
 ```powershell
@@ -35,7 +39,7 @@ Settings → Pages → Source: *Deploy from a branch* → `main` / `(root)`.
 index.html, misi-ujian.html, progres.html
 shared/   menu-data.js (daftar menu), progress.js (bintang), topic.js (mesin bahasan & latihan),
           math-widgets.js, english-widgets.js, *.css
-math/ science/ english/   <bahasan>.html + <bahasan>.data.js (widget & bank soal)
+math/ science/ english/   <bahasan>.html + <bahasan>.data.js (widget & bank soal) + <bahasan>.id.js (terjemahan)
 ```
 
 Lihat `.cursorrules/begin.md` untuk aturan menambah bahasan baru.
