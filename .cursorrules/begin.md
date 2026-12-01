@@ -21,3 +21,10 @@ Target environment: Apple iPad (Safari browser) hosted statically on GitHub Page
 - Large interactive hit areas (minimum 44x44px buttons and large card elements).
 - Colorful, cartoonish, high-contrast, playful UI (comic rounded fonts, bouncy button transitions).
 - Gamification & Validation: Always enforce a challenge/rule verification before displaying success rewards.
+
+## 5. Menu & Progress Convention (since Dec 2026)
+- Menu is 3 levels: `index.html` (dashboard: 3 subjects + exam prep) → `<subject>/index.html` (chapters) → module page.
+- `shared/menu-data.js` is the ONLY place that lists subjects, chapters and modules. To add a module: create the file, add/flip its entry to `status: 'ready'` with `maxStars`.
+- Menu pages use `shared/style.css` + `shared/menu.js`. Module pages stay single-file, but may include `../shared/progress.js`.
+- Stars: every module calls `TamanProgress.setStars('<subject>/<module>', stars, maxStars)` so the dashboard can show totals. Module back button links to its subject menu (`index.html` in the same folder).
+- Subjects target Kurikulum Merdeka Grade 4: Matematika, IPAS (science), English.

@@ -443,7 +443,7 @@
 <body>
 
   <div class="top-nav">
-    <a href="../index.html" class="nav-btn">🏠 Ke Menu Utama</a>
+    <a href="index.html" class="nav-btn">⬅️ Menu Matematika</a>
     <span style="font-weight: bold; color: #FBBF24;">Pernapasan Matematika: Jurus 1! ⚡</span>
   </div>
 
@@ -452,10 +452,10 @@
   </header>
 
   <div class="level-tabs">
-    <button class="level-btn active" onclick="selectLevel(0)">Level 1: Tambah & Kurang</button>
-    <button class="level-btn" onclick="selectLevel(1)">Level 2: Perkalian</button>
-    <button class="level-btn" onclick="selectLevel(2)">Level 3: Pembagian</button>
-    <button class="level-btn" onclick="selectLevel(3)">Level 4: Campuran ( )</button>
+    <button class="level-btn active" onclick="selectLevel(0)">Level 1: Tambah & Kurang <span class="lvl-stars" id="lvl-stars-0"></span></button>
+    <button class="level-btn" onclick="selectLevel(1)">Level 2: Perkalian <span class="lvl-stars" id="lvl-stars-1"></span></button>
+    <button class="level-btn" onclick="selectLevel(2)">Level 3: Pembagian <span class="lvl-stars" id="lvl-stars-2"></span></button>
+    <button class="level-btn" onclick="selectLevel(3)">Level 4: Campuran ( ) <span class="lvl-stars" id="lvl-stars-3"></span></button>
   </div>
 
   <div class="game-board">
@@ -504,6 +504,7 @@
     </div>
   </div>
 
+  <script src="../shared/progress.js"></script>
   <script>
     let currentLevelIdx = 0;
     let initialProblemData = null; // Menyimpan format awal untuk fitur reset
@@ -783,7 +784,42 @@
       }
     }
 
+    // ===== Bintang (disimpan lewat shared/progress.js) =====
+    // Tiap level: 1 soal benar = 1⭐, 3 soal = 2⭐, 5 soal = 3⭐ (maks 12⭐)
+    const PROGRESS_ID = 'math/persamaan';
+    const STAR_STEPS = [1, 3, 5];
+    let solvedThisProblem = false;
+
+    function getSolvedCounts() {
+      const data = window.TamanProgress ? TamanProgress.getData(PROGRESS_ID) : {};
+      return Array.isArray(data.solved) ? data.solved : [0, 0, 0, 0];
+    }
+
+    function starsForCount(n) {
+      return STAR_STEPS.filter((s) => n >= s).length;
+    }
+
+    function updateLevelStars() {
+      const solved = getSolvedCounts();
+      solved.forEach((n, i) => {
+        const el = document.getElementById('lvl-stars-' + i);
+        if (el) el.textContent = '⭐'.repeat(starsForCount(n)) + '☆'.repeat(3 - starsForCount(n));
+      });
+    }
+
+    function recordSolve() {
+      if (solvedThisProblem || !window.TamanProgress) return;
+      solvedThisProblem = true;
+      const solved = getSolvedCounts().slice();
+      solved[currentLevelIdx] = (solved[currentLevelIdx] || 0) + 1;
+      TamanProgress.setData(PROGRESS_ID, { solved });
+      const total = solved.reduce((sum, n) => sum + starsForCount(n), 0);
+      TamanProgress.setStars(PROGRESS_ID, total, 12);
+      updateLevelStars();
+    }
+
     function generateRandomProblem() {
+      solvedThisProblem = false;
       initialProblemData = createRandomLevelData(currentLevelIdx);
       resetCurrentProblem();
     }
@@ -1090,6 +1126,7 @@
       if (inputVal === currentData.targetAnswer) {
         feedback.className = 'feedback success';
         feedback.innerText = `BENAR! Kotak Terbuka! 🌟`;
+        recordSolve();
 
         showRewardModal(inputVal);
       } else {
@@ -1105,6 +1142,7 @@
     }
 
     // Mulai Level 1 Pertama Kali
+    updateLevelStars();
     selectLevel(0);
   </script>
 </body>
