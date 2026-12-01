@@ -56,5 +56,7 @@
 
 @media (max-width: 600px) {
   .sk-svg { max-width: 260px; }
-  .sk-side { min-width: 0; }
+  .sk-side { min-width: 0; flex: 1 1 100%; max-width: 100%; }
+  .sk-prompt, .sk-info { overflow-wrap: anywhere; }
+  .sk-tools .btn { width: 100%; }
 }

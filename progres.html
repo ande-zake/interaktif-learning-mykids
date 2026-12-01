@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progres Bintangku - Taman Belajar Petualang</title>
+  <link rel="stylesheet" href="shared/style.css">
+  <link rel="stylesheet" href="shared/topic.css">
+  <style>
+    .pg-sub { margin-top: 6px; }
+    .pg-row { display: grid; grid-template-columns: 1fr 120px 90px; gap: 10px; align-items: center; background: #FFFFFF; border-radius: 14px; padding: 10px 12px; margin: 6px 0; text-decoration: none; color: var(--ink); }
+    .pg-row .nm { font-weight: bold; }
+    .pg-row .nm small { display: block; font-weight: normal; color: var(--ink-soft); font-size: 12px; }
+    .pg-row .st { text-align: right; font-size: 18px; letter-spacing: 1px; }
+    .pg-row.weak { border: 3px solid #FCA5A5; }
+    .pg-exam { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .pg-exam > div { background: #FFFFFF; border-radius: 16px; padding: 12px; text-align: center; }
+    .pg-exam b { font-size: 28px; display: block; }
+    .pg-hist { font-size: 12px; color: var(--ink-soft); }
+    .weak-list a { display: inline-block; margin: 4px; padding: 6px 12px; border-radius: 999px; background: #FEE2E2; color: #991B1B; font-weight: bold; text-decoration: none; }
+    @media (max-width: 600px) { .pg-row { grid-template-columns: 1fr 90px; } .pg-row .bar { display: none; } .pg-exam { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="math" data-root="">
+  <div class="page">
+    <nav class="top-nav">
+      <a href="index.html" class="nav-btn">🏠 Menu Utama</a>
+    </nav>
+    <header class="topic-header" style="background: var(--special)">
+      <div class="big-emoji">⭐</div>
+      <div>
+        <h1>Progres Bintangku</h1>
+        <p>Lihat bahasan yang sudah jago dan yang perlu diulang sebelum ujian.</p>
+      </div>
+    </header>
+
+    <section class="panel">
+      <h2 class="section-title"><span class="emoji">🎯</span> Mock Ujian</h2>
+      <div class="pg-exam" id="exam"></div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title"><span class="emoji">🔴</span> Perlu Diulang</h2>
+      <div class="weak-list" id="weak"></div>
+    </section>
+
+    <section id="subjects"></section>
+
+    <section class="panel">
+      <h2 class="section-title"><span class="emoji">🔒</span> Pojok Orang Tua</h2>
+      <p>Hapus semua bintang dan riwayat (misalnya untuk mulai dari awal).</p>
+      <button class="btn ghost" id="reset">🗑️ Reset semua progres</button>
+    </section>
+
+    <p class="footer-note">Data tersimpan di perangkat ini saja.</p>
+  </div>
+
+  <script src="shared/menu-data.js"></script>
+  <script src="shared/progress.js"></script>
+  <script>
+    (function () {
+      var MENU = window.TAMAN_MENU, P = window.TamanProgress;
+      // mock ujian
+      var ex = document.getElementById('exam');
+      [['math', '🔢 Matematika'], ['science', '🔬 Science'], ['english', '🌍 English']].forEach(function (e) {
+        var d = P.getData('exam/' + e[0]);
+        var hist = (d.history || []).map(function (h) { return h.pct + '%'; }).join(' → ');
+        var div = document.createElement('div');
+        div.innerHTML = e[1] + '<b>' + (d.best != null ? d.best + '%' : '–') + '</b><div class="pg-hist">' + (hist || 'belum dicoba') + '</div>' +
+          '<a class="btn primary" style="display:inline-block;margin-top:8px;text-decoration:none" href="misi-ujian.html#' + e[0] + '">Mulai</a>';
+        ex.appendChild(div);
+      });
+      // per mapel
+      var weak = [];
+      var host = document.getElementById('subjects');
+      MENU.subjects.forEach(function (sub) {
+        var sec = document.createElement('section');
+        sec.className = 'panel';
+        sec.innerHTML = '<h2 class="section-title"><span class="emoji">' + sub.emoji + '</span> ' + sub.name + '</h2>';
+        sub.chapters.forEach(function (ch) {
+          ch.modules.forEach(function (m) {
+            if (m.status !== 'ready') return;
+            var s = Math.min(P.getStars(m.id), m.maxStars), d = P.getData(m.id);
+            var wrong = (d.wrong || []).length;
+            var pct = m.maxStars ? s / m.maxStars : 0;
+            var isWeak = (d.lastScore != null && d.lastScore < 60) || wrong >= 3;
+            if (isWeak) weak.push(m);
+            var a = document.createElement('a');
+            a.className = 'pg-row' + (isWeak ? ' weak' : '');
+            a.href = m.href;
+            a.innerHTML = '<div class="nm">' + m.icon + ' ' + m.title + '<small>' + ch.title + (d.lastScore != null ? ' · skor terakhir ' + d.lastScore + '%' : '') + (wrong ? ' · ' + wrong + ' soal perlu diulang' : '') + '</small></div>' +
+              '<div class="bar"><div class="progress on-light"><span style="width:' + Math.round(pct * 100) + '%"></span></div></div>' +
+              '<div class="st">' + (m.maxStars === 3 ? '⭐'.repeat(s) + '<span style="opacity:.25">' + '⭐'.repeat(3 - s) + '</span>' : '⭐ ' + s + '/' + m.maxStars) + '</div>';
+            sec.appendChild(a);
+          });
+        });
+        host.appendChild(sec);
+      });
+      var wl = document.getElementById('weak');
+      wl.innerHTML = weak.length ? weak.map(function (m) { return '<a href="' + m.href + '">' + m.icon + ' ' + m.title + '</a>'; }).join('') :
+        '<p>🎉 Belum ada. Kerjakan latihan atau Mock Ujian dulu, nanti bahasan yang lemah muncul di sini.</p>';
+      document.getElementById('reset').addEventListener('click', function () {
+        var a = Math.floor(Math.random() * 6) + 4, b = Math.floor(Math.random() * 6) + 4;
+        var ans = window.prompt('Pojok Orang Tua: berapa ' + a + ' × ' + b + '?');
+        if (ans != null && +ans === a * b && window.confirm('Hapus semua bintang dan riwayat? Ini tidak bisa dibatalkan.')) {
+          P.resetAll();
+          try { localStorage.removeItem('jagoPecahanSD4_v1'); } catch (e) { /* abaikan */ }
+          location.reload();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

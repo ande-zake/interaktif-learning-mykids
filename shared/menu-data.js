@@ -156,7 +156,7 @@ window.TAMAN_MENU = {
 
   // Tombol khusus di dashboard
   specials: [
-    { id: 'misi-ujian', title: 'Mock Ujian', icon: '🎯', desc: 'Simulasi EASE 1: Math, Science & English seperti ujian asli.', href: 'misi-ujian.html', status: 'soon' },
-    { id: 'progres', title: 'Progres Bintangku', icon: '⭐', desc: 'Lihat bab mana yang sudah jago dan mana yang perlu diulang.', href: 'progres.html', status: 'soon' }
+    { id: 'misi-ujian', title: 'Mock Ujian', icon: '🎯', desc: 'Simulasi EASE 1: Math, Science & English seperti ujian asli.', href: 'misi-ujian.html', status: 'ready' },
+    { id: 'progres', title: 'Progres Bintangku', icon: '⭐', desc: 'Lihat bab mana yang sudah jago dan mana yang perlu diulang.', href: 'progres.html', status: 'ready' }
   ]
 };

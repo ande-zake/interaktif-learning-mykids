@@ -36,3 +36,10 @@ Target environment: Apple iPad (Safari browser) hosted statically on GitHub Page
 - Questions are in ENGLISH (like the real exam) with `qId` translation, `hint`, `help: {widget, params}` reusing explanation widgets, `explain`. Types: mcq, short, essay (model answer + self-check checklist).
 - Scoring: 3 pts no help, 2 with hint, 1 with illustration; module stars 0–3 from best quiz; wrong question ids are stored and repeated.
 - Shared widgets: `TamanWidgets.sort(host, {bins, items, doneText}, api)` (tap card → tap bin) lives in shared/topic.js; register topic presets on top of it. Done topics: science/materials, science/living-things.
+
+## 7. Status (Dec 2026)
+- All EASE 1 topics are built: math (numbers, time, add-subtract, multiplication, 2d-shapes, fractions, 3d-shapes, area-perimeter + legacy persamaan/pecahan), science (living-things, energy, materials), english (u1–u5 grammar, vocabulary, reading, listening, writing).
+- Shared widget libraries: `shared/math-widgets.js` (+ math.css), `shared/english-widgets.js` (+ english.css); science widgets live in each `science/<topic>.data.js`.
+- Quiz engine extras: `q.passage` (reading text), `q.listen` (text read aloud by speechSynthesis), `q.visual` (static HTML/SVG). Exam mode: `TamanTopic.Quiz(host, { exam: true, fixed: true, questions, onResult })`.
+- `misi-ujian.html` builds mock exams from all question banks using the kisi-kisi composition; wrong answers are pushed into each topic's `wrong` list so they reappear in practice.
+- Question ids must be unique across all banks (mock exam merges them).

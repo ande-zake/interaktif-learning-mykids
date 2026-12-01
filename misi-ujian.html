@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mock Ujian - Taman Belajar Petualang</title>
+  <link rel="stylesheet" href="shared/style.css">
+  <link rel="stylesheet" href="shared/topic.css">
+  <link rel="stylesheet" href="shared/math.css">
+  <link rel="stylesheet" href="shared/english.css">
+  <link rel="stylesheet" href="science/materials.css">
+  <link rel="stylesheet" href="science/living-things.css">
+  <link rel="stylesheet" href="science/energy.css">
+  <style>
+    .exam-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .exam-card { font: inherit; text-align: left; border: 4px solid rgba(255,255,255,0.7); border-radius: 24px; padding: 20px; color: #FFFFFF; cursor: pointer; box-shadow: 0 10px 22px rgba(0,0,0,0.12); transition: transform 0.2s; }
+    .exam-card:active { transform: scale(0.97); }
+    .exam-card.math { background: var(--math); }
+    .exam-card.science { background: var(--science); }
+    .exam-card.english { background: var(--english); }
+    .exam-card .e { font-size: 46px; }
+    .exam-card .t { font-size: 24px; font-weight: bold; margin: 6px 0 2px; }
+    .exam-card .d { font-size: 14px; opacity: 0.95; }
+    .exam-card .best { margin-top: 10px; font-weight: bold; background: rgba(255,255,255,0.25); border-radius: 12px; padding: 4px 10px; display: inline-block; font-size: 14px; }
+    .res-score { font-size: 54px; font-weight: bold; margin: 4px 0; }
+    .res-table { width: 100%; border-collapse: separate; border-spacing: 0 6px; text-align: left; }
+    .res-table td { background: #FFFFFF; padding: 8px 10px; }
+    .res-table td:first-child { border-radius: 12px 0 0 12px; }
+    .res-table td:last-child { border-radius: 0 12px 12px 0; text-align: right; }
+    .res-bar { height: 10px; background: #F1F5F9; border-radius: 999px; overflow: hidden; min-width: 80px; }
+    .res-bar i { display: block; height: 100%; border-radius: 999px; }
+    .rv-item { background: #FFFFFF; border-radius: 16px; padding: 12px 14px; margin: 8px 0; text-align: left; border-left: 6px solid #22C55E; }
+    .rv-item.bad { border-left-color: #EF4444; }
+    .rv-item .q { font-weight: bold; }
+    .rv-item .a { font-size: 15px; margin-top: 4px; }
+    .rv-item .x { font-size: 14px; color: var(--ink-soft); margin-top: 4px; }
+    .rv-help { margin-top: 8px; }
+    @media (max-width: 760px) { .exam-pick { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="math" data-root="">
+
+  <div class="page">
+    <nav class="top-nav">
+      <a href="index.html" class="nav-btn">🏠 Menu Utama</a>
+    </nav>
+
+    <header class="topic-header" id="exam-header">
+      <div class="big-emoji">🎯</div>
+      <div>
+        <h1>Mock Ujian EASE 1</h1>
+        <p>Simulasi ujian Semester 1 sesuai kisi-kisi sekolah: jumlah soal per topik sama seperti ujian asli.</p>
+      </div>
+    </header>
+
+    <section id="pick">
+      <div class="exam-pick" id="exam-pick"></div>
+      <div class="key-box" style="margin-top:16px">
+        📋 <b>Aturan Mock Ujian:</b> tidak ada petunjuk, tidak ada terjemahan, dan jawaban baru dicek di akhir, seperti ujian asli.
+        Listening hanya bisa didengar 2 kali. Soal uraian dicek sendiri dengan checklist (minta Ayah/Bunda ikut mengecek).
+        Soal yang salah akan otomatis muncul lagi di latihan bahasannya. 💪
+      </div>
+    </section>
+
+    <section id="exam" hidden>
+      <div id="quiz"></div>
+    </section>
+
+    <p class="footer-note">Cambridge Primary Stage 4 · EASE 1 · Mock Ujian</p>
+  </div>
+
+  <script src="shared/progress.js"></script>
+  <script src="shared/topic.js"></script>
+  <script src="shared/math-widgets.js"></script>
+  <script src="shared/english-widgets.js"></script>
+  <!-- bank soal -->
+  <script src="math/numbers.data.js"></script>
+  <script src="math/time.data.js"></script>
+  <script src="math/add-subtract.data.js"></script>
+  <script src="math/multiplication.data.js"></script>
+  <script src="math/2d-shapes.data.js"></script>
+  <script src="math/fractions.data.js"></script>
+  <script src="math/3d-shapes.data.js"></script>
+  <script src="math/area-perimeter.data.js"></script>
+  <script src="science/living-things.data.js"></script>
+  <script src="science/energy.data.js"></script>
+  <script src="science/materials.data.js"></script>
+  <script src="english/listening.data.js"></script>
+  <script src="english/u1-grammar.data.js"></script>
+  <script src="english/u2-grammar.data.js"></script>
+  <script src="english/u3-grammar.data.js"></script>
+  <script src="english/u4-grammar.data.js"></script>
+  <script src="english/u5-grammar.data.js"></script>
+  <script src="english/vocabulary.data.js"></script>
+  <script src="english/reading.data.js"></script>
+  <script src="english/writing.data.js"></script>
+  <script>
+    (function () {
+      var QB = window.TOPIC_QUESTIONS;
+      // Komposisi mengikuti kisi-kisi EASE 1 Grade 4 2026/2027
+      var EXAMS = {
+        math: {
+          name: 'Matematika', emoji: '🔢', theme: 'math', minutes: 65,
+          desc: '25 soal · Unit 1, 2, 3, 5, 6, 7, 11, 12, 13, 14',
+          parts: [
+            ['math/numbers', 3, 'Numbers'], ['math/time', 2, 'Time'], ['math/add-subtract', 4, 'Add & subtract'],
+            ['math/multiplication', 2, 'Multiplication'], ['math/2d-shapes', 2, '2D shapes'], ['math/fractions', 5, 'Fractions & %'],
+            ['math/3d-shapes', 4, '3D shapes & nets'], ['math/area-perimeter', 3, 'Area & perimeter']
+          ]
+        },
+        science: {
+          name: 'Science', emoji: '🔬', theme: 'science', minutes: 60,
+          desc: '25 soal · Living things, Energy, Materials',
+          parts: [['science/living-things', 9, 'Living things'], ['science/energy', 8, 'Energy'], ['science/materials', 8, 'Materials']]
+        },
+        english: {
+          name: 'English', emoji: '🌍', theme: 'english', minutes: 90,
+          desc: '30 soal · Listening, Use of English, Vocabulary, Reading, Writing',
+          parts: [
+            ['english/listening', 5, 'Listening'],
+            ['english/u1-grammar', 2, 'Use of English'], ['english/u2-grammar', 2, 'Use of English'], ['english/u3-grammar', 2, 'Use of English'],
+            ['english/u4-grammar', 2, 'Use of English'], ['english/u5-grammar', 2, 'Use of English'],
+            ['english/vocabulary', 5, 'Vocabulary'], ['english/reading', 5, 'Reading'], ['english/writing', 5, 'Writing', 'essay']
+          ]
+        }
+      };
+      var MENU_TITLES = {};
+      window.TAMAN_MENU = window.TAMAN_MENU || null;
+
+      function shuffle(a) { var b = a.slice(); for (var i = b.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = b[i]; b[i] = b[j]; b[j] = t; } return b; }
+
+      function build(key) {
+        var ex = EXAMS[key], list = [];
+        ex.parts.forEach(function (pt) {
+          var bank = (QB[pt[0]] || []).map(function (q) { var c = Object.assign({}, q); c._topic = pt[0]; c._section = pt[2]; return c; });
+          var pick;
+          if (pt[3] === 'essay') {
+            pick = shuffle(bank.filter(function (q) { return q.type === 'essay'; })).slice(0, pt[1]);
+            if (pick.length < pt[1]) pick = pick.concat(shuffle(bank.filter(function (q) { return q.type !== 'essay'; })).slice(0, pt[1] - pick.length));
+          } else {
+            var objective = shuffle(bank.filter(function (q) { return q.type !== 'essay'; }));
+            var essays = shuffle(bank.filter(function (q) { return q.type === 'essay'; }));
+            // satu soal uraian untuk topik dengan ≥ 4 soal (seperti soal level 3 di kisi-kisi)
+            var nEssay = pt[1] >= 4 && key !== 'english' ? 1 : 0;
+            pick = objective.slice(0, pt[1] - nEssay).concat(essays.slice(0, nEssay));
+            if (pick.length < pt[1]) pick = pick.concat(objective.slice(pick.length, pt[1]));
+          }
+          // soal bacaan: kelompokkan per teks agar tidak bolak-balik
+          if (pt[0] === 'english/reading') pick.sort(function (a, b) { return (a.passageTitle || '').localeCompare(b.passageTitle || ''); });
+          list = list.concat(pick);
+        });
+        return list;
+      }
+
+      function bestOf(key) { return (TamanProgress.getData('exam/' + key).best); }
+
+      function renderPick() {
+        var box = document.getElementById('exam-pick');
+        box.innerHTML = '';
+        Object.keys(EXAMS).forEach(function (k) {
+          var ex = EXAMS[k], best = bestOf(k);
+          var b = document.createElement('button');
+          b.className = 'exam-card ' + ex.theme;
+          b.innerHTML = '<div class="e">' + ex.emoji + '</div><div class="t">' + ex.name + '</div><div class="d">' + ex.desc + '<br>⏱️ saran waktu ± ' + ex.minutes + ' menit</div>' +
+            (best != null ? '<div class="best">🏆 Skor terbaik: ' + best + '%</div>' : '<div class="best">Belum pernah dicoba</div>');
+          b.addEventListener('click', function () { start(k); });
+          box.appendChild(b);
+        });
+      }
+
+      function start(key) {
+        var ex = EXAMS[key];
+        document.body.className = ex.theme;
+        document.getElementById('pick').hidden = true;
+        document.getElementById('exam').hidden = false;
+        var list = build(key);
+        var host = document.getElementById('quiz');
+        TamanTopic.Quiz(host, {
+          id: 'exam/' + key, exam: true, fixed: true, questions: list,
+          examIntro: '<div class="intro-emoji">' + ex.emoji + '</div><h2>Mock Ujian ' + ex.name + '</h2>' +
+            '<p><b>' + list.length + ' soal</b> · saran waktu ± ' + ex.minutes + ' menit</p>' +
+            '<ul class="rules"><li>Tidak ada petunjuk dan terjemahan</li><li>Jawaban dicek di akhir</li><li>Kerjakan dengan tenang dan teliti 😊</li></ul>',
+          onResult: function (r) { showResult(key, r); }
+        });
+        window.scrollTo(0, 0);
+      }
+
+      function showResult(key, r) {
+        var ex = EXAMS[key];
+        var score = 0, bySec = {}, order = [];
+        r.results.forEach(function (res, i) {
+          var q = r.list[i];
+          var val = q.type === 'essay' ? Math.min(1, res.points / 3) : (res.correct ? 1 : 0);
+          score += val;
+          var s = q._section;
+          if (!bySec[s]) { bySec[s] = { got: 0, n: 0, topics: {} }; order.push(s); }
+          bySec[s].got += val; bySec[s].n++; bySec[s].topics[q._topic] = 1;
+          // soal salah → masuk daftar ulang di bahasannya
+          if (!res.correct) {
+            var d = TamanProgress.getData(q._topic);
+            var w = (d.wrong || []).slice();
+            if (w.indexOf(q.id) < 0) w.push(q.id);
+            d.wrong = w;
+            TamanProgress.setData(q._topic, d);
+          }
+        });
+        var pct = Math.round(score / r.list.length * 100);
+        var data = TamanProgress.getData('exam/' + key);
+        var hist = (data.history || []).concat([{ pct: pct, date: new Date().toISOString().slice(0, 10), min: Math.round(r.ms / 60000) }]).slice(-10);
+        TamanProgress.setData('exam/' + key, { best: Math.max(data.best || 0, pct), last: pct, history: hist });
+
+        var host = r.host;
+        var msg = pct >= 85 ? 'Luar biasa! Kamu siap ujian! 🏆' : pct >= 70 ? 'Hebat! Ulangi sedikit topik yang kuning/merah 💪' : pct >= 50 ? 'Bagus! Ayo pelajari lagi topik yang merah 📖' : 'Jangan menyerah! Pelajari penjelasannya lagi ya 🌱';
+        var h = '<div class="quiz-card intro"><div class="intro-emoji">' + (pct >= 85 ? '🏆' : pct >= 50 ? '🎉' : '🌱') + '</div>' +
+          '<h2>' + msg + '</h2><div class="res-score">' + pct + '%</div>' +
+          '<p>' + (Math.round(score * 10) / 10) + ' dari ' + r.list.length + ' soal · waktu ' + Math.round(r.ms / 60000) + ' menit</p>' +
+          '<h3 style="text-align:left">📊 Hasil per topik</h3><table class="res-table">';
+        order.forEach(function (s) {
+          var b = bySec[s], p = Math.round(b.got / b.n * 100);
+          var col = p >= 80 ? '#22C55E' : p >= 50 ? '#F59E0B' : '#EF4444';
+          var link = Object.keys(b.topics).map(function (t) { return '<a href="' + t + '.html">Pelajari</a>'; })[0];
+          h += '<tr><td>' + (p >= 80 ? '🟢' : p >= 50 ? '🟡' : '🔴') + ' <b>' + s + '</b></td><td><div class="res-bar"><i style="width:' + p + '%;background:' + col + '"></i></div></td><td>' + (Math.round(b.got * 10) / 10) + '/' + b.n + ' · ' + link + '</td></tr>';
+        });
+        h += '</table><div class="result-actions" style="margin-top:14px"><button class="btn primary big" id="again">🔁 Mock Ujian Lagi</button><a class="btn ghost big" href="misi-ujian.html" style="text-decoration:none">🏠 Pilih Mapel</a></div></div>' +
+          '<div class="quiz-card"><h3>📝 Pembahasan</h3><div id="review"></div></div>';
+        host.innerHTML = h;
+        document.getElementById('again').addEventListener('click', function () { start(key); });
+        var rv = document.getElementById('review');
+        r.results.forEach(function (res, i) {
+          var q = r.list[i];
+          var it = document.createElement('div');
+          it.className = 'rv-item' + (res.correct ? '' : ' bad');
+          var ans = q.type === 'essay' ? '' : '<div class="a">✅ Jawaban benar: <b>' + [].concat(q.answer)[0] + '</b>' + (!res.correct && res.user ? ' · ❌ jawabanmu: ' + res.user : '') + '</div>';
+          it.innerHTML = '<div class="q">' + (i + 1) + '. ' + (res.correct ? '✅ ' : '❌ ') + '<small>[' + q._section + ']</small> ' + q.q + '</div>' + ans +
+            (q.type === 'essay' ? '<div class="a">📘 ' + q.model + '</div>' : '') +
+            (q.explain ? '<div class="x">📝 ' + q.explain + '</div>' : '');
+          if (!res.correct && q.help) {
+            var b = document.createElement('button');
+            b.className = 'btn help rv-help';
+            b.textContent = '🎬 Lihat Caranya';
+            b.addEventListener('click', function () {
+              b.remove();
+              var w = document.createElement('div');
+              w.className = 'illus-box';
+              it.appendChild(w);
+              TamanWidgets.mount(w, q.help.widget, q.help.params);
+            });
+            it.appendChild(b);
+          }
+          rv.appendChild(it);
+        });
+        window.scrollTo(0, 0);
+      }
+
+      renderPick();
+      var want = (location.hash || '').replace('#', '');
+      if (EXAMS[want]) start(want);
+    })();
+  </script>
+</body>
+</html>
