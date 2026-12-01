@@ -1066,4 +1066,153 @@
       if (p.gate) api.done();
     });
   });
+
+  /* ================================================================
+     PECAHAN: batang pecahan, pecahan dari jumlah, menjumlah pecahan
+     ================================================================ */
+  function frac(n, d) { return '<span class="fr"><sup>' + n + '</sup><sub>' + d + '</sub></span>'; }
+  window.TamanMath.frac = frac;
+  function barSVG(n, d, opt) {
+    opt = opt || {};
+    var W2 = opt.w || 300, H2 = opt.h || 40, h = '<svg viewBox="-2 -2 ' + (W2 + 4) + ' ' + (H2 + 4) + '" class="fb-svg">';
+    for (var i = 0; i < d; i++) {
+      var cls = i < n ? 'on' : '';
+      if (opt.second && i >= n && i < n + opt.second) cls = 'on2';
+      h += '<rect x="' + (i * W2 / d) + '" y="0" width="' + (W2 / d) + '" height="' + H2 + '" class="fb-seg ' + cls + '" data-i="' + i + '"/>';
+    }
+    return h + '</svg>';
+  }
+  window.TamanMath.barSVG = barSVG;
+  function hundredSVG(k) {
+    var s = 14, h = '<svg viewBox="-1 -1 ' + (10 * s + 2) + ' ' + (10 * s + 2) + '" class="hg-svg">';
+    for (var i = 0; i < 100; i++) h += '<rect x="' + (i % 10) * s + '" y="' + Math.floor(i / 10) * s + '" width="' + s + '" height="' + s + '" class="' + (i < k ? 'hg-on' : 'hg-off') + '"/>';
+    return h + '</svg>';
+  }
+  window.TamanMath.hundredSVG = hundredSVG;
+
+  W.register('fraction-bar', function (host, p, api) {
+    var d = p.den || 8, shaded = {}, done = false;
+    if (p.target) host.appendChild(el('div', 'pv-target', '🎯 Warnai ' + frac(p.target[0], p.target[1]) + ' dari batang ini'));
+    var stage = el('div', 'fb-stage');
+    host.appendChild(stage);
+    var info = el('div', 'fb-info');
+    host.appendChild(info);
+    var ctr = el('div', 're-ctr');
+    host.appendChild(ctr);
+    var minus = el('button', 'pv-btn', '−'), plus = el('button', 'pv-btn', '+');
+    ctr.appendChild(el('span', 're-lab', 'parts:'));
+    ctr.appendChild(minus); ctr.appendChild(plus);
+    minus.addEventListener('click', function () { if (d > 2) { d--; shaded = {}; render(); } });
+    plus.addEventListener('click', function () { if (d < 12) { d++; shaded = {}; render(); } });
+    function render() {
+      var n = Object.keys(shaded).length;
+      stage.innerHTML = barSVG(0, d).replace(/data-i="(\d+)"/g, function (m, i) { return m; });
+      Array.prototype.forEach.call(stage.querySelectorAll('.fb-seg'), function (r) {
+        var i = r.getAttribute('data-i');
+        if (shaded[i]) r.classList.add('on');
+        r.addEventListener('click', function () { if (shaded[i]) delete shaded[i]; else shaded[i] = 1; api.beep('tap'); render(); });
+      });
+      info.innerHTML = '<div class="fb-big">' + frac(n, d) + '</div><div><b>' + n + '</b> of <b>' + d + '</b> equal parts are shaded.<br><small>numerator (pembilang) = ' + n + ' · denominator (penyebut) = ' + d + '</small></div>';
+      if (p.target && n === p.target[0] && d === p.target[1] && !done) {
+        done = true; info.innerHTML += '<div class="pv-ok">🎉 Tepat!</div>'; api.beep('good');
+        if (p.gate) api.done();
+      }
+    }
+    render();
+  });
+
+  W.register('fraction-compare', function (host, p) {
+    var list = p.list || [[1, 2], [2, 4], [4, 8]];
+    var h = '<div class="fc2">';
+    list.forEach(function (f) { h += '<div class="fc2-row"><div class="fc2-lab">' + frac(f[0], f[1]) + '</div>' + barSVG(f[0], f[1], { h: 30 }) + '</div>'; });
+    host.innerHTML = h + '</div>' + (p.caption ? '<p class="nl-cap">' + p.caption + '</p>' : '');
+  });
+
+  W.register('fraction-of', function (host, p, api) {
+    var n = p.n || 12, d = p.den || 3, k = p.num || 1, item = p.item || '🍪', seen = {};
+    var stage = el('div', 'fo-stage');
+    host.appendChild(stage);
+    var info = el('div', 'fb-info');
+    host.appendChild(info);
+    var ctr = el('div', 're-ctr');
+    host.appendChild(ctr);
+    var minus = el('button', 'pv-btn', '−'), plus = el('button', 'pv-btn', '+');
+    ctr.appendChild(el('span', 're-lab', 'numerator:'));
+    ctr.appendChild(minus); ctr.appendChild(plus);
+    minus.addEventListener('click', function () { if (k > 1) { k--; render(); api.beep('tap'); } });
+    plus.addEventListener('click', function () { if (k < d) { k++; render(); api.beep('tap'); } });
+    function render() {
+      var per = n / d, h = '';
+      for (var g = 0; g < d; g++) {
+        h += '<div class="fo-group' + (g < k ? ' on' : '') + '">';
+        for (var i = 0; i < per; i++) h += '<span>' + item + '</span>';
+        h += '</div>';
+      }
+      stage.innerHTML = h;
+      info.innerHTML = '<div class="fb-big">' + frac(k, d) + ' of ' + n + '</div><div>' +
+        n + ' ÷ ' + d + ' = <b>' + per + '</b> (satu bagian)' + (k > 1 ? '<br>' + per + ' × ' + k + ' = <b>' + per * k + '</b>' : '') +
+        '<br>So ' + frac(k, d) + ' of ' + n + ' = <b>' + per * k + '</b></div>';
+      seen[k] = 1;
+      if (p.gate && Object.keys(seen).length >= 2) api.done();
+    }
+    render();
+  });
+
+  W.register('fraction-add', function (host, p, api) {
+    var a = p.a || 2, b = p.b || 3, d = p.den || 7, op = p.op || '+', step = 0;
+    var stage = el('div', 'fb-stage');
+    host.appendChild(stage);
+    var info = el('div', 'fb-info');
+    host.appendChild(info);
+    var btn = el('button', 'btn primary', op === '+' ? '➕ Add them' : '➖ Take away');
+    host.appendChild(btn);
+    function render() {
+      var res = op === '+' ? a + b : a - b;
+      if (step === 0) {
+        stage.innerHTML = '<div class="fc2-row"><div class="fc2-lab">' + frac(a, d) + '</div>' + barSVG(a, d, { h: 34 }) + '</div>' +
+          '<div class="fc2-row"><div class="fc2-lab">' + frac(b, d) + '</div>' + barSVG(0, d, { h: 34, second: 0 }).replace(/class="fb-seg "/g, 'class="fb-seg "') + '</div>';
+        var segs = stage.querySelectorAll('.fc2-row')[1].querySelectorAll('.fb-seg');
+        for (var i = 0; i < b; i++) segs[i].classList.add('on2');
+        info.innerHTML = frac(a, d) + ' ' + (op === '+' ? '+' : '−') + ' ' + frac(b, d) + ' = ?';
+      } else {
+        stage.innerHTML = op === '+'
+          ? '<div class="fc2-row"><div class="fc2-lab">' + frac(res, d) + '</div>' + barSVG(a, d, { h: 34, second: b }) + '</div>'
+          : '<div class="fc2-row"><div class="fc2-lab">' + frac(res, d) + '</div>' + barSVG(res, d, { h: 34 }) + '</div>';
+        info.innerHTML = '<div class="fb-big">' + frac(a, d) + ' ' + (op === '+' ? '+' : '−') + ' ' + frac(b, d) + ' = ' + frac(res, d) + '</div>' +
+          '<div>' + a + ' ' + (op === '+' ? '+' : '−') + ' ' + b + ' = ' + res + ' parts. Ukuran bagiannya tetap <b>per ' + d + '</b> → <b>penyebut tidak berubah!</b></div>';
+      }
+    }
+    btn.addEventListener('click', function () {
+      step = step ? 0 : 1;
+      btn.innerHTML = step ? '🔄 Again' : (op === '+' ? '➕ Add them' : '➖ Take away');
+      render();
+      api.beep(step ? 'good' : 'tap');
+      if (step && p.gate) api.done();
+    });
+    render();
+  });
+
+  W.register('percent-grid', function (host, p, api) {
+    var k = p.k != null ? p.k : 50, done = false;
+    if (p.target != null) host.appendChild(el('div', 'pv-target', '🎯 Warnai <b>' + p.target + '%</b>'));
+    var wrap = el('div', 'pg-wrap');
+    host.appendChild(wrap);
+    var stage = el('div', 'pg-stage');
+    var info = el('div', 'fb-info');
+    wrap.appendChild(stage); wrap.appendChild(info);
+    var ctr = el('div', 're-ctr');
+    host.appendChild(ctr);
+    [['−10', -10], ['−1', -1], ['+1', 1], ['+10', 10]].forEach(function (b) {
+      var x = el('button', 'btn ' + (b[1] > 0 ? 'primary' : 'ghost'), b[0]);
+      x.addEventListener('click', function () { k = Math.max(0, Math.min(100, k + b[1])); render(); api.beep('tap'); });
+      ctr.appendChild(x);
+    });
+    var EQ = { 50: frac(1, 2), 25: frac(1, 4), 75: frac(3, 4), 10: frac(1, 10), 100: '1 whole' };
+    function render() {
+      stage.innerHTML = hundredSVG(k);
+      info.innerHTML = '<div class="fb-big">' + k + '%</div><div>' + k + ' out of 100 = ' + frac(k, 100) + (EQ[k] ? ' = <b>' + EQ[k] + '</b>' : '') + '</div>';
+      if (p.target != null && k === p.target && !done) { done = true; info.innerHTML += '<div class="pv-ok">🎉 Tepat!</div>'; api.beep('good'); if (p.gate) api.done(); }
+    }
+    render();
+  });
 })();

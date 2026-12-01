@@ -58,6 +58,7 @@ window.TAMAN_MENU = {
         {
           unit: '7·11', title: 'Fractions and Percentages', emoji: '🍕', examQuestions: 5,
           modules: [
+            { id: 'math/fractions', title: 'Fractions, Amounts, Adding & Percentages', icon: '🧁', desc: '1/4 of 20, mengurutkan pecahan, 2/7 + 3/7, dan persen (sesuai kisi-kisi).', href: 'math/fractions.html', status: 'ready', maxStars: 3 },
             { id: 'math/pecahan', title: 'Jago Pecahan & Persen', icon: '🍕', desc: 'Fractions, equivalent fractions, fractions of amounts & percentages (juga 13.2).', href: 'math/pecahan.html', status: 'ready', maxStars: 15 }
           ]
         },
