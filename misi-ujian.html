@@ -37,6 +37,7 @@
     .rv-help { margin-top: 8px; }
     @media (max-width: 760px) { .exam-pick { grid-template-columns: 1fr; } }
   </style>
+  <script src="shared/gate.js"></script>
 </head>
 <body class="math" data-root="">
 
@@ -82,9 +83,11 @@
   <script src="math/fractions.data.js"></script>
   <script src="math/3d-shapes.data.js"></script>
   <script src="math/area-perimeter.data.js"></script>
+  <script src="math/generators.js"></script>
   <script src="science/living-things.data.js"></script>
   <script src="science/energy.data.js"></script>
   <script src="science/materials.data.js"></script>
+  <script src="science/bank-extra.js"></script>
   <script src="english/listening.data.js"></script>
   <script src="english/u1-grammar.data.js"></script>
   <script src="english/u2-grammar.data.js"></script>
@@ -94,6 +97,7 @@
   <script src="english/vocabulary.data.js"></script>
   <script src="english/reading.data.js"></script>
   <script src="english/writing.data.js"></script>
+  <script src="english/bank-extra.js"></script>
   <script>
     (function () {
       var QB = window.TOPIC_QUESTIONS;
@@ -199,7 +203,8 @@
           if (!res.correct) {
             var d = TamanProgress.getData(q._topic);
             var w = (d.wrong || []).slice();
-            if (w.indexOf(q.id) < 0) w.push(q.id);
+            var key = q.tpl || q.id;   // soal acak (generator) dicatat per jenis soalnya
+            if (w.indexOf(key) < 0) w.push(key);
             d.wrong = w;
             TamanProgress.setData(q._topic, d);
           }

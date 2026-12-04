@@ -309,6 +309,12 @@
 
     function lang() { return cfg.exam ? 'en' : getLang(); }
 
+    function bankLabel() {
+      var gen = cfg.questions.some(function (q) { return q.tpl; });
+      var fixedN = cfg.questions.filter(function (q) { return !q.tpl; }).length;
+      return gen ? fixedN + ' soal + soal acak tanpa batas ♾️' : cfg.questions.length + ' soal';
+    }
+
     /* Tampilan satu soal sesuai bahasa yang dipilih */
     function view(q) {
       var id = lang() === 'id';
@@ -358,10 +364,31 @@
       var data = TamanProgress.getData(cfg.id);
       var wrong = (data.wrong || []);
       var bank = cfg.questions;
-      var n = Math.min(cfg.quizLength || 10, bank.length);
-      var priority = shuffle(bank.filter(function (q) { return wrong.indexOf(q.id) >= 0; }));
-      var rest = shuffle(bank.filter(function (q) { return wrong.indexOf(q.id) < 0; }));
+      var n = Math.min(quizCount(), bank.length);
+      // soal yang pernah salah didahulukan; soal acak (generator) dicatat per jenisnya (q.tpl),
+      // dan cukup satu soal per jenis yang didahulukan
+      var seenTpl = {};
+      var priority = shuffle(bank.filter(function (q) {
+        if (wrong.indexOf(q.id) >= 0) return true;
+        if (q.tpl && wrong.indexOf(q.tpl) >= 0 && !seenTpl[q.tpl]) { seenTpl[q.tpl] = 1; return true; }
+        return false;
+      }));
+      var rest = shuffle(bank.filter(function (q) { return priority.indexOf(q) < 0; }));
+      // hindari dua soal acak sejenis berdekatan terlalu banyak: maksimal 3 per jenis
+      var perTpl = {};
+      rest = rest.filter(function (q) {
+        if (!q.tpl) return true;
+        perTpl[q.tpl] = (perTpl[q.tpl] || 0) + 1;
+        return perTpl[q.tpl] <= 3;
+      });
       return shuffle(priority.concat(rest).slice(0, n));
+    }
+
+    // jumlah soal per latihan (dipilih anak, disimpan di perangkat)
+    function quizCount() {
+      var v = 0;
+      try { v = +localStorage.getItem('tamanBelajar_qcount'); } catch (e) { /* abaikan */ }
+      return [10, 20, 30].indexOf(v) >= 0 ? v : 10;
     }
 
     function start() {
@@ -402,8 +429,23 @@
       card.innerHTML =
         '<div class="intro-emoji">✏️</div>' +
         '<h2>Latihan Soal</h2>' +
-        '<p>' + state.list.length + ' soal. Ujian Cambridge memakai <b>Bahasa Inggris</b>.</p>' +
-        '<p class="lang-label">Bahasa soal:</p>';
+        '<p>Bank soal: <b>' + bankLabel() + '</b>. Ujian Cambridge memakai <b>Bahasa Inggris</b>.</p>' +
+        '<p class="lang-label">Jumlah soal:</p>';
+      // pilihan jumlah soal 10 / 20 / 30
+      var counts = el('div', 'lang-switch');
+      [10, 20, 30].forEach(function (c) {
+        if (c > cfg.questions.length && c !== 10) return;
+        var b = el('button', 'lang-opt' + (quizCount() === c ? ' on' : ''), c + ' soal');
+        b.addEventListener('click', function () {
+          beep('tap');
+          try { localStorage.setItem('tamanBelajar_qcount', String(c)); } catch (e) { /* abaikan */ }
+          $all('.lang-opt', counts).forEach(function (x) { x.classList.toggle('on', x === b); });
+          state.list = pickQuestions();
+        });
+        counts.appendChild(b);
+      });
+      card.appendChild(counts);
+      card.appendChild(el('p', 'lang-label', 'Bahasa soal:'));
       var note = el('p', 'muted lang-note');
       function setNote() {
         note.innerHTML = lang() === 'id'
@@ -719,10 +761,11 @@
       // simpan: bintang terbaik + daftar soal yang salah
       var data = TamanProgress.getData(cfg.id);
       var wrong = (data.wrong || []).slice();
-      state.results.forEach(function (r) {
-        var at = wrong.indexOf(r.id);
+      state.results.forEach(function (r, i) {
+        var key = state.list[i].tpl || r.id;   // soal acak dicatat per jenisnya
+        var at = wrong.indexOf(key);
         if (r.correct && at >= 0) wrong.splice(at, 1);
-        if (!r.correct && at < 0) wrong.push(r.id);
+        if (!r.correct && at < 0) wrong.push(key);
       });
       var best = Math.max(TamanProgress.getStars(cfg.id), stars);
       TamanProgress.setData(cfg.id, { wrong: wrong, lastScore: Math.round(ratio * 100) });

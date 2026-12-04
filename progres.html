@@ -20,6 +20,7 @@
     .weak-list a { display: inline-block; margin: 4px; padding: 6px 12px; border-radius: 999px; background: #FEE2E2; color: #991B1B; font-weight: bold; text-decoration: none; }
     @media (max-width: 600px) { .pg-row { grid-template-columns: 1fr 90px; } .pg-row .bar { display: none; } .pg-exam { grid-template-columns: 1fr; } }
   </style>
+  <script src="shared/gate.js"></script>
 </head>
 <body class="math" data-root="">
   <div class="page">
@@ -50,6 +51,7 @@
       <h2 class="section-title"><span class="emoji">🔒</span> Pojok Orang Tua</h2>
       <p>Hapus semua bintang dan riwayat (misalnya untuk mulai dari awal).</p>
       <button class="btn ghost" id="reset">🗑️ Reset semua progres</button>
+      <button class="btn ghost" onclick="window.TamanGate && TamanGate.lock()">🔐 Keluar (minta kode akses lagi)</button>
     </section>
 
     <p class="footer-note">Data tersimpan di perangkat ini saja.</p>

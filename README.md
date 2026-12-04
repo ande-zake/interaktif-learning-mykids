@@ -21,6 +21,15 @@ tombol 🔊 baca soal, 🇮🇩 terjemahan, 💡 petunjuk dan 🎬 ilustrasi int
 pembahasan, dan checklist (Math & Science; terjemahan di `<bahasan>.id.js`). Untuk English hanya perintah
 yang diterjemahkan. Latihan dalam mode ID maksimal ⭐⭐. Mock Ujian selalu English.
 
+**Bank soal besar**: Latihan bisa dipilih 10 / 20 / 30 soal. Math punya generator soal acak tanpa batas
+(`math/generators.js`, angka baru setiap kali dibuka). Science dan English punya soal tambahan di
+`science/bank-extra.js` dan `english/bank-extra.js`. Soal (atau jenis soal) yang salah diulang duluan.
+
+**Kode akses**: semua halaman meminta kode akses sekali per perangkat (`shared/gate.js`). Ini hanya
+penyaring sederhana, bukan keamanan sungguhan. Untuk mengganti kode: buka situs, buka Console browser,
+jalankan `TamanGate.hash('KODE-BARU')`, lalu salin hasilnya ke `ACCESS_HASH` di `shared/gate.js`.
+Tombol "🔐 Keluar" di halaman Progres meminta kode lagi.
+
 ## Menjalankan di komputer
 
 ```powershell
