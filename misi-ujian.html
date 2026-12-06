@@ -35,6 +35,7 @@
     .rv-item .a { font-size: 15px; margin-top: 4px; }
     .rv-item .x { font-size: 14px; color: var(--ink-soft); margin-top: 4px; }
     .rv-help { margin-top: 8px; }
+    .exam-pick > :nth-child(4) { grid-column: 1 / -1; }
     @media (max-width: 760px) { .exam-pick { grid-template-columns: 1fr; } }
   </style>
   <script src="shared/gate.js"></script>
@@ -88,6 +89,7 @@
   <script src="science/energy.data.js"></script>
   <script src="science/materials.data.js"></script>
   <script src="science/bank-extra.js"></script>
+  <script src="science/ease-2024.js"></script>
   <script src="english/listening.data.js"></script>
   <script src="english/u1-grammar.data.js"></script>
   <script src="english/u2-grammar.data.js"></script>
@@ -126,8 +128,13 @@
             ['english/u4-grammar', 2, 'Use of English'], ['english/u5-grammar', 2, 'Use of English'],
             ['english/vocabulary', 5, 'Vocabulary'], ['english/reading', 5, 'Reading'], ['english/writing', 5, 'Writing', 'essay']
           ]
+        },
+        'ease-sci-2425': {
+          name: 'Science EASE 2024/2025', emoji: '📝', theme: 'science', minutes: 60, paper: 'science-2425',
+          desc: '25 soal asli ujian EASE 1 tahun lalu · urutan sesuai kertas ujian'
         }
       };
+      var SECTION = { 'science/living-things': 'Living things', 'science/energy': 'Energy', 'science/materials': 'Materials' };
       var MENU_TITLES = {};
       window.TAMAN_MENU = window.TAMAN_MENU || null;
 
@@ -135,6 +142,11 @@
 
       function build(key) {
         var ex = EXAMS[key], list = [];
+        if (ex.paper) {
+          return ((window.EASE_PAPERS || {})[ex.paper] || []).map(function (it) {
+            var c = Object.assign({}, it.q); c._topic = it.topic; c._section = SECTION[it.topic] || it.topic; return c;
+          });
+        }
         ex.parts.forEach(function (pt) {
           var bank = (QB[pt[0]] || []).map(function (q) { var c = Object.assign({}, q); c._topic = pt[0]; c._section = pt[2]; return c; });
           var pick;

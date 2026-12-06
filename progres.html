@@ -13,7 +13,7 @@
     .pg-row .nm small { display: block; font-weight: normal; color: var(--ink-soft); font-size: 12px; }
     .pg-row .st { text-align: right; font-size: 18px; letter-spacing: 1px; }
     .pg-row.weak { border: 3px solid #FCA5A5; }
-    .pg-exam { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .pg-exam { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
     .pg-exam > div { background: #FFFFFF; border-radius: 16px; padding: 12px; text-align: center; }
     .pg-exam b { font-size: 28px; display: block; }
     .pg-hist { font-size: 12px; color: var(--ink-soft); }
@@ -64,7 +64,7 @@
       var MENU = window.TAMAN_MENU, P = window.TamanProgress;
       // mock ujian
       var ex = document.getElementById('exam');
-      [['math', '🔢 Math'], ['science', '🔬 Science'], ['english', '🌍 English']].forEach(function (e) {
+      [['math', '🔢 Math'], ['science', '🔬 Science'], ['english', '🌍 English'], ['ease-sci-2425', '📝 EASE Science 24/25']].forEach(function (e) {
         var d = P.getData('exam/' + e[0]);
         var hist = (d.history || []).map(function (h) { return h.pct + '%'; }).join(' → ');
         var div = document.createElement('div');
