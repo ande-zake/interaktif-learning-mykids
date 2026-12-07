@@ -12,7 +12,9 @@
   <link rel="stylesheet" href="science/living-things.css">
   <link rel="stylesheet" href="science/energy.css">
   <style>
-    .exam-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .exam-pick { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+    .exam-pick > * { grid-column: span 2; }
+    .exam-pick > :nth-child(n+4) { grid-column: span 3; }
     .exam-card { font: inherit; text-align: left; border: 4px solid rgba(255,255,255,0.7); border-radius: 24px; padding: 20px; color: #FFFFFF; cursor: pointer; box-shadow: 0 10px 22px rgba(0,0,0,0.12); transition: transform 0.2s; }
     .exam-card:active { transform: scale(0.97); }
     .exam-card.math { background: var(--math); }
@@ -35,8 +37,7 @@
     .rv-item .a { font-size: 15px; margin-top: 4px; }
     .rv-item .x { font-size: 14px; color: var(--ink-soft); margin-top: 4px; }
     .rv-help { margin-top: 8px; }
-    .exam-pick > :nth-child(4) { grid-column: 1 / -1; }
-    @media (max-width: 760px) { .exam-pick { grid-template-columns: 1fr; } }
+    @media (max-width: 760px) { .exam-pick { grid-template-columns: 1fr; } .exam-pick > *, .exam-pick > :nth-child(n+4) { grid-column: auto; } }
   </style>
   <script src="shared/gate.js"></script>
 </head>
@@ -85,11 +86,13 @@
   <script src="math/3d-shapes.data.js"></script>
   <script src="math/area-perimeter.data.js"></script>
   <script src="math/generators.js"></script>
+  <script src="math/ease-2025.js"></script>
   <script src="science/living-things.data.js"></script>
   <script src="science/energy.data.js"></script>
   <script src="science/materials.data.js"></script>
   <script src="science/bank-extra.js"></script>
   <script src="science/ease-2024.js"></script>
+  <script src="science/worksheet-2.js"></script>
   <script src="english/listening.data.js"></script>
   <script src="english/u1-grammar.data.js"></script>
   <script src="english/u2-grammar.data.js"></script>
@@ -129,12 +132,16 @@
             ['english/vocabulary', 5, 'Vocabulary'], ['english/reading', 5, 'Reading'], ['english/writing', 5, 'Writing', 'essay']
           ]
         },
+        'ease-math-2526': {
+          name: 'Math EASE 2025/2026', emoji: '📝', theme: 'math', minutes: 65, paper: 'math-2526',
+          desc: '25 soal asli ujian EASE 1 tahun lalu · urutan sesuai kertas ujian'
+        },
         'ease-sci-2425': {
           name: 'Science EASE 2024/2025', emoji: '📝', theme: 'science', minutes: 60, paper: 'science-2425',
           desc: '25 soal asli ujian EASE 1 tahun lalu · urutan sesuai kertas ujian'
         }
       };
-      var SECTION = { 'science/living-things': 'Living things', 'science/energy': 'Energy', 'science/materials': 'Materials' };
+      var SECTION = { 'math/numbers': 'Numbers', 'math/time': 'Time', 'math/add-subtract': 'Add & subtract', 'math/multiplication': 'Multiplication', 'math/2d-shapes': '2D shapes', 'math/fractions': 'Fractions & %', 'math/3d-shapes': '3D shapes & nets', 'math/area-perimeter': 'Area & perimeter', 'science/living-things': 'Living things', 'science/energy': 'Energy', 'science/materials': 'Materials' };
       var MENU_TITLES = {};
       window.TAMAN_MENU = window.TAMAN_MENU || null;
 

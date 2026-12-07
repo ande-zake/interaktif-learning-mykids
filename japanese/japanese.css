@@ -1,0 +1,11 @@
+/* Kartu kosakata Jepang */
+.jp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 10px 0; }
+.jp-grid.wide { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.jp-card { font: inherit; text-align: center; background: #FFFFFF; border: 3px solid #FFB3CC; border-radius: 18px; padding: 12px 10px; cursor: pointer; transition: transform .15s, box-shadow .15s; color: var(--ink); }
+.jp-card:active { transform: scale(.96); }
+.jp-card.heard { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.jp-face { min-height: 46px; display: flex; align-items: center; justify-content: center; }
+.jp-kana { font-size: 22px; font-weight: bold; color: var(--accent-dark); margin-top: 6px; font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif; }
+.jp-grid.wide .jp-kana { font-size: 18px; }
+.jp-romaji { font-size: 17px; font-weight: bold; margin-top: 2px; }
+.jp-mean { font-size: 13px; color: var(--ink-soft); margin-top: 4px; }

@@ -152,11 +152,54 @@ window.TAMAN_MENU = {
         }
       ]
     }
+,
+    {
+      id: 'japanese',
+      name: 'Japanese',
+      nickname: 'Nihongo Fun',
+      emoji: '🎌',
+      folder: 'japanese',
+      theme: 'japanese',
+      tagline: 'Aisatsu, numbers, family, colours & food!',
+      exam: 'Lesson 1–7',
+      chapters: [
+        {
+          unit: '1·2', title: 'Greetings & Self-Introduction', emoji: '👋',
+          modules: [
+            { id: 'japanese/greetings', title: 'Aisatsu & Jikoshoukai', icon: '👋', desc: 'Salam pagi–malam, kata sopan, dan memperkenalkan diri.', href: 'japanese/greetings.html', status: 'ready', maxStars: 3 }
+          ]
+        },
+        {
+          unit: 3, title: 'Numbers (Bangou)', emoji: '🔢',
+          modules: [
+            { id: 'japanese/numbers', title: 'Numbers 1–12 & Counting (-tsu)', icon: '🔢', desc: 'Ichi, ni, san… dan menghitung benda: hitotsu, futatsu…', href: 'japanese/numbers.html', status: 'ready', maxStars: 3 }
+          ]
+        },
+        {
+          unit: 5, title: 'Age & Family (Kazoku)', emoji: '👨‍👩‍👧',
+          modules: [
+            { id: 'japanese/family', title: 'Age, Family & Counting People', icon: '👨‍👩‍👧', desc: '-sai (umur), anggota keluarga, dan hitori, futari, -nin.', href: 'japanese/family.html', status: 'ready', maxStars: 3 }
+          ]
+        },
+        {
+          unit: 6, title: 'Colours (Iro)', emoji: '🎨',
+          modules: [
+            { id: 'japanese/colors', title: 'Colours & Likes', icon: '🎨', desc: 'Kuro, shiro, aka… dan "suki desu / suki janai desu".', href: 'japanese/colors.html', status: 'ready', maxStars: 3 }
+          ]
+        },
+        {
+          unit: 7, title: 'Food & Drinks (Inshoku)', emoji: '🍙',
+          modules: [
+            { id: 'japanese/food', title: 'Food, Drinks & Self-Introduction', icon: '🍙', desc: 'Tabemono, nomimono, dan jikoshoukai lengkap.', href: 'japanese/food.html', status: 'ready', maxStars: 3 }
+          ]
+        }
+      ]
+    }
   ],
 
   // Tombol khusus di dashboard
   specials: [
-    { id: 'misi-ujian', title: 'Mock Ujian', icon: '🎯', desc: 'Simulasi EASE 1: Math, Science & English seperti ujian asli.', href: 'misi-ujian.html', status: 'ready' },
+    { id: 'misi-ujian', title: 'Mock Ujian', icon: '🎯', desc: 'Simulasi EASE 1 + soal asli EASE tahun lalu (Math & Science).', href: 'misi-ujian.html', status: 'ready' },
     { id: 'progres', title: 'Progres Bintangku', icon: '⭐', desc: 'Lihat bab mana yang sudah jago dan mana yang perlu diulang.', href: 'progres.html', status: 'ready' }
   ]
 };

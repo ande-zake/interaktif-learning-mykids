@@ -98,7 +98,7 @@
       if (!window.speechSynthesis) return;
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(stripHtml(text));
-      u.lang = lang === 'id' ? 'id-ID' : 'en-GB';
+      u.lang = lang === 'id' ? 'id-ID' : lang === 'ja' ? 'ja-JP' : 'en-GB';
       u.rate = rate || 0.88;
       window.speechSynthesis.speak(u);
     } catch (e) { /* abaikan */ }
@@ -375,13 +375,15 @@
       }));
       var rest = shuffle(bank.filter(function (q) { return priority.indexOf(q) < 0; }));
       // hindari dua soal acak sejenis berdekatan terlalu banyak: maksimal 3 per jenis
-      var perTpl = {};
+      // (kelebihannya tetap dipakai bila jumlah soal yang dipilih belum terpenuhi)
+      var perTpl = {}, extra = [];
       rest = rest.filter(function (q) {
         if (!q.tpl) return true;
         perTpl[q.tpl] = (perTpl[q.tpl] || 0) + 1;
-        return perTpl[q.tpl] <= 3;
+        if (perTpl[q.tpl] <= 3) return true;
+        extra.push(q); return false;
       });
-      return shuffle(priority.concat(rest).slice(0, n));
+      return shuffle(priority.concat(rest).concat(extra).slice(0, n));
     }
 
     // jumlah soal per latihan (dipilih anak, disimpan di perangkat)
@@ -429,12 +431,12 @@
       card.innerHTML =
         '<div class="intro-emoji">✏️</div>' +
         '<h2>Latihan Soal</h2>' +
-        '<p>Bank soal: <b>' + bankLabel() + '</b>. Ujian Cambridge memakai <b>Bahasa Inggris</b>.</p>' +
+        '<p>Bank soal: <b>' + bankLabel() + '</b>.' + (String(cfg.id).indexOf('japanese/') === 0 ? ' Soal dan pembahasan bisa dalam English atau Bahasa Indonesia.' : ' Ujian Cambridge memakai <b>Bahasa Inggris</b>.') + '</p>' +
         '<p class="lang-label">Jumlah soal:</p>';
       // pilihan jumlah soal 10 / 20 / 30
       var counts = el('div', 'lang-switch');
       [10, 20, 30].forEach(function (c) {
-        if (c > cfg.questions.length && c !== 10) return;
+        if (c > cfg.questions.length + 5 && c !== 10) return;
         var b = el('button', 'lang-opt' + (quizCount() === c ? ' on' : ''), c + ' soal');
         b.addEventListener('click', function () {
           beep('tap');
@@ -460,7 +462,7 @@
       card.appendChild(el('ul', 'rules',
           '<li>🔊 dengarkan soal · 🇮🇩/🇬🇧 lihat bahasa lainnya</li>' +
           '<li>💡 Petunjuk → nilai maks ⭐⭐ · 🎬 Lihat Caranya → maks ⭐</li>' +
-          '<li>Jawab sendiri dalam English tanpa bantuan → ⭐⭐⭐</li>' +
+          (String(cfg.id).indexOf('japanese/') === 0 ? '<li>Jawab sendiri tanpa bantuan → ⭐⭐⭐</li>' : '<li>Jawab sendiri dalam English tanpa bantuan → ⭐⭐⭐</li>') +
           (wrongCount ? '<li>🔁 ' + wrongCount + ' soal yang pernah salah muncul lagi</li>' : '')));
       var go = el('button', 'btn primary big', 'Mulai! 🚀');
       go.addEventListener('click', function () { beep('tap'); beginExam(); });
@@ -524,7 +526,7 @@
         var plays = 0;
         playB.addEventListener('click', function () {
           plays++;
-          speak(q.listen, 0.82);
+          speak(q.listen, q.listenLang === 'ja' ? 0.75 : 0.82, q.listenLang);
           if (plays >= 2 && cfg.exam) { playB.disabled = true; playB.innerHTML = '🔊 Sudah 2×'; }
         });
         lb.appendChild(playB);

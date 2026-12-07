@@ -20,6 +20,9 @@
   --english: linear-gradient(135deg, #4E65FF 0%, #6FC3F7 100%);
   --english-solid: #4E65FF;
   --english-soft: #E0E7FF;
+  --japanese: linear-gradient(135deg, #FF5C8A 0%, #FFA3C7 100%);
+  --japanese-solid: #E0457B;
+  --japanese-soft: #FFE4EE;
   --special: linear-gradient(135deg, #FFD166 0%, #F78C6B 100%);
 }
 
@@ -104,7 +107,7 @@ a { color: inherit; }
 /* ---------- Kartu mapel (dashboard) ---------- */
 .subject-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 18px;
 }
 
@@ -142,6 +145,7 @@ a { color: inherit; }
 .subject-card.math { background: var(--math); }
 .subject-card.science { background: var(--science); }
 .subject-card.english { background: var(--english); }
+.subject-card.japanese { background: var(--japanese); }
 
 .subject-card .big-emoji {
   font-size: 56px;
@@ -271,6 +275,7 @@ a { color: inherit; }
 .subject-banner.math { background: var(--math); }
 .subject-banner.science { background: var(--science); }
 .subject-banner.english { background: var(--english); }
+.subject-banner.japanese { background: var(--japanese); }
 .subject-banner .big-emoji { font-size: 64px; line-height: 1; }
 .subject-banner h1 {
   margin: 0;
@@ -314,6 +319,7 @@ a { color: inherit; }
 .math .chapter-num, .chapter-num.math { background: var(--math-solid); }
 .science .chapter-num, .chapter-num.science { background: var(--science-solid); }
 .english .chapter-num, .chapter-num.english { background: var(--english-solid); }
+.japanese .chapter-num, .chapter-num.japanese { background: var(--japanese-solid); }
 .chapter-head h2 { margin: 0; font-size: 20px; flex: 1; }
 .chapter-num { min-width: 38px; width: auto; padding: 0 8px; border-radius: 999px; }
 .exam-chip {
@@ -358,6 +364,7 @@ a { color: inherit; }
 .math .module-card.ready { border-color: #FFB4A8; background: var(--math-soft); }
 .science .module-card.ready { border-color: #8EE5CF; background: var(--science-soft); }
 .english .module-card.ready { border-color: #AFC0FF; background: var(--english-soft); }
+.japanese .module-card.ready { border-color: #FFB3CC; background: var(--japanese-soft); }
 
 .module-card .icon {
   flex: none;

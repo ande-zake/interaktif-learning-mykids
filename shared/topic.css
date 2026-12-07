@@ -3,6 +3,7 @@
 body.math { --accent: #F2665E; --accent-dark: #C2413A; --accent-soft: #FFE4E1; --accent-grad: var(--math); }
 body.science { --accent: #0FA88E; --accent-dark: #0B7A67; --accent-soft: #D5F7EE; --accent-grad: var(--science); }
 body.english { --accent: #4E65FF; --accent-dark: #3346C8; --accent-soft: #E0E7FF; --accent-grad: var(--english); }
+body.japanese { --accent: #E0457B; --accent-dark: #B8325F; --accent-soft: #FFE4EE; --accent-grad: var(--japanese); }
 
 .muted { color: var(--ink-faint); font-size: 13px; }
 
