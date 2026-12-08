@@ -129,7 +129,7 @@
   /* ---------------- 25 soal, urutan asli ---------------- */
   q(1, 'math/time', 1, {
     q: 'Which digital time shows "quarter to eight in the morning"?', qId: 'Jam digital mana yang menunjukkan "pukul delapan kurang seperempat pagi"?',
-    options: ['07:45', '08:15', '19:45', '20:15'], keepOrder: true,
+    options: ['07:45', '08:15', '19:45', '20:15'],
     hint: 'Quarter to eight = 15 menit SEBELUM jam 8. Pagi = jam 12 jam pertama.',
     explain: 'Quarter to eight is 15 minutes before 8:00, which is 7:45. In the morning, so 07:45.',
     explainId: 'Delapan kurang seperempat = 15 menit sebelum 8:00, yaitu 7:45. Pagi hari, jadi 07:45.'
@@ -172,7 +172,7 @@
   q(7, 'math/area-perimeter', 3, {
     q: 'Ali eats some of a chocolate bar. The rest of the chocolate bar is shown on a grid of centimetre squares. The best estimate for the area of the rest of the chocolate bar is ____ cm².',
     qId: 'Ali memakan sebagian cokelat. Sisa cokelat digambar di kertas petak sentimeter. Perkiraan terbaik luas sisa cokelat adalah ____ cm².',
-    visual: CHOC, options: ['16', '13', '14', '19'], keepOrder: true,
+    visual: CHOC, options: ['16', '13', '14', '19'],
     hint: 'Hitung petak penuh dulu. Petak yang setengah atau lebih dihitung 1, kurang dari setengah tidak dihitung.',
     help: { widget: 'area-estimate', params: {}, caption: 'Cara memperkirakan luas.' },
     explain: 'There are 15 whole squares, and the part squares make about 1 more square, so about 16 cm².',
@@ -180,7 +180,7 @@
   });
   q(8, 'math/fractions', 2, {
     q: 'What percentage of the diagram is shaded grey?', qId: 'Berapa persen diagram yang diarsir abu-abu?',
-    visual: PCT, options: ['36%', '30%', '39%', '42%'], keepOrder: true,
+    visual: PCT, options: ['36%', '30%', '39%', '42%'],
     hint: 'Ada 100 kotak. Hitung kotak abu-abu: itulah persennya.',
     help: { widget: 'percent-grid', params: { k: 36 }, caption: '36 dari 100 kotak.' },
     explain: '36 of the 100 squares are grey, so 36/100 = 36%.', explainId: '36 dari 100 kotak berwarna abu-abu, jadi 36/100 = 36%.'
@@ -203,7 +203,7 @@
   });
   q(11, 'math/fractions', 1, {
     q: 'Here is a bag containing 36 sweets. Calculate 1/4 of the number of sweets in the bag.', qId: 'Ada kantong berisi 36 permen. Hitung 1/4 dari jumlah permen di kantong.',
-    visual: '<div style="text-align:center;font-size:46px">🛍️🍬</div>', options: ['9', '6', '7', '8'], keepOrder: true,
+    visual: '<div style="text-align:center;font-size:46px">🛍️🍬</div>', options: ['9', '6', '7', '8'],
     hint: '1/4 = dibagi 4.',
     help: { widget: 'fraction-of', params: { n: 36, den: 4, num: 1 }, caption: 'Bagi menjadi 4 kelompok.' },
     explain: '36 ÷ 4 = 9.', explainId: '36 ÷ 4 = 9.'
@@ -217,7 +217,7 @@
   q(13, 'math/area-perimeter', 1, {
     q: 'Here is a rectangle drawn on a grid of centimetre squares (each square side is 1 cm). What is the perimeter of the rectangle?',
     qId: 'Ada persegi panjang di kertas petak sentimeter (setiap sisi kotak 1 cm). Berapa keliling persegi panjang itu?',
-    visual: RECT13, options: ['20 cm', '16 cm', '24 cm', '36 cm'], keepOrder: true,
+    visual: RECT13, options: ['20 cm', '16 cm', '24 cm', '36 cm'],
     hint: 'Hitung panjang dan lebarnya dalam kotak, lalu jumlahkan semua sisi.',
     help: { widget: 'rectangle', params: { l: 8, w: 2 }, caption: 'Jalan mengelilingi tepinya.' },
     explain: 'The rectangle is 8 cm long and 2 cm wide. 8 + 2 + 8 + 2 = 20 cm.', explainId: 'Panjangnya 8 cm dan lebarnya 2 cm. 8 + 2 + 8 + 2 = 20 cm.'
@@ -238,7 +238,7 @@
   });
   q(16, 'math/3d-shapes', 1, {
     q: 'How many faces does a triangular prism have?', qId: 'Berapa banyak sisi (faces) prisma segitiga?',
-    visual: PRISM, options: ['5', '3', '4', '6'], keepOrder: true,
+    visual: PRISM, options: ['5', '3', '4', '6'],
     hint: '2 segitiga + 3 persegi panjang.',
     help: { widget: 'solid-3d', params: { only: ['prism'] }, caption: 'Putar prismanya.' },
     explain: '2 triangles + 3 rectangles = 5 faces.', explainId: '2 segitiga + 3 persegi panjang = 5 sisi.'
@@ -259,7 +259,7 @@
   q(19, 'math/numbers', 2, {
     q: 'The temperature in a freezer is <b>−4 °C</b>. The temperature drops by <b>3 °C</b>. What is the new temperature?',
     qId: 'Suhu di dalam freezer −4 °C. Suhunya turun 3 °C. Berapa suhu sekarang?',
-    options: ['−7 °C', '−1 °C', '1 °C', '7 °C'], keepOrder: true,
+    options: ['−7 °C', '−1 °C', '1 °C', '7 °C'],
     hint: 'Turun = makin dingin = makin jauh di bawah 0.',
     help: { widget: 'thermometer', params: { start: -4, target: -7 }, caption: 'Turunkan 3 derajat.' },
     explain: '−4 − 3 = −7 °C.', explainId: '−4 turun 3 = −7 °C.'
@@ -305,7 +305,7 @@
   q(25, 'math/area-perimeter', 2, {
     q: 'Here is a rectangle, 6 cm by 2 cm. Two of these rectangles are joined to make a new shape. Calculate the area of the new shape.',
     qId: 'Ada persegi panjang 6 cm × 2 cm. Dua persegi panjang ini digabung menjadi bangun baru. Hitung luas bangun baru itu.',
-    visual: JOIN, options: ['24 cm²', '12 cm²', '18 cm²', '36 cm²'], keepOrder: true,
+    visual: JOIN, options: ['24 cm²', '12 cm²', '18 cm²', '36 cm²'],
     hint: 'Luas satu persegi panjang = 6 × 2. Ada dua.',
     help: { widget: 'rectangle', params: { l: 6, w: 2 }, caption: 'Luas satu persegi panjang.' },
     explain: 'One rectangle: 6 × 2 = 12 cm². Two rectangles: 12 + 12 = 24 cm².', explainId: 'Satu persegi panjang: 6 × 2 = 12 cm². Dua: 12 + 12 = 24 cm².'

@@ -432,8 +432,8 @@
         '<div class="intro-emoji">✏️</div>' +
         '<h2>Latihan Soal</h2>' +
         '<p>Bank soal: <b>' + bankLabel() + '</b>.' + (String(cfg.id).indexOf('japanese/') === 0 ? ' Soal dan pembahasan bisa dalam English atau Bahasa Indonesia.' : ' Ujian Cambridge memakai <b>Bahasa Inggris</b>.') + '</p>' +
-        '<p class="lang-label">Jumlah soal:</p>';
-      // pilihan jumlah soal 10 / 20 / 30
+        (cfg.fixed ? '' : '<p class="lang-label">Jumlah soal:</p>');
+      // pilihan jumlah soal 10 / 20 / 30 (tidak dipakai bila soalnya tetap / cfg.fixed)
       var counts = el('div', 'lang-switch');
       [10, 20, 30].forEach(function (c) {
         if (c > cfg.questions.length + 5 && c !== 10) return;
@@ -446,7 +446,7 @@
         });
         counts.appendChild(b);
       });
-      card.appendChild(counts);
+      if (!cfg.fixed) card.appendChild(counts);
       card.appendChild(el('p', 'lang-label', 'Bahasa soal:'));
       var note = el('p', 'muted lang-note');
       function setNote() {
