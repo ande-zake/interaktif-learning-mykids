@@ -33,7 +33,8 @@ window.TAMAN_MENU = {
         {
           unit: 2, title: 'Time and Timetables', emoji: '⏰', examQuestions: 2,
           modules: [
-            { id: 'math/time', title: 'Time & Timetables', icon: '⏰', desc: 'Membaca jam, jadwal, dan menghitung selang waktu.', href: 'math/time.html', status: 'ready', maxStars: 3 }
+            { id: 'math/time', title: 'Time & Timetables', icon: '⏰', desc: 'Membaca jam, jadwal, dan menghitung selang waktu.', href: 'math/time.html', status: 'ready', maxStars: 3 },
+            { id: 'math/am-pm', title: 'a.m. & p.m. (12-hour ↔ 24-hour)', icon: '🌅', desc: 'Apakah 07:15 sama dengan 18:15? Pagi atau malam, jam 12 siang & tengah malam, permainan pasangkan.', href: 'math/am-pm.html', status: 'ready', maxStars: 3 }
           ]
         },
         {

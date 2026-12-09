@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jam a.m. & p.m. - Math Ajaib</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/topic.css">
+  <link rel="stylesheet" href="../shared/math.css">
+  <script src="../shared/gate.js"></script>
+</head>
+<body class="math" data-root="../">
+
+  <div class="page">
+    <nav class="top-nav">
+      <a href="index.html" class="nav-btn">⬅️ Menu Math</a>
+      <div class="star-pill small">⭐ <span id="topic-stars">0 / 3</span></div>
+    </nav>
+
+    <header class="topic-header">
+      <div class="big-emoji">🌅🌙</div>
+      <div>
+        <h1>Unit 2 · a.m. & p.m.</h1>
+        <p>12-hour & 24-hour time · Apakah 07:15 sama dengan 18:15? · tengah hari & tengah malam · <b>soal acak tanpa batas</b></p>
+      </div>
+    </header>
+
+    <div class="topic-tabs">
+      <button class="topic-tab active" data-tab="learn">📖 Penjelasan</button>
+      <button class="topic-tab" data-tab="practice">✏️ Latihan</button>
+    </div>
+
+    <section id="tab-learn">
+      <div class="steps">
+
+        <article class="step" data-title="1 hari = 24 jam">
+          <h2>1. Satu hari ada 24 jam 🌍</h2>
+          <p>Jam dinding hanya punya angka <b>1 sampai 12</b>. Padahal satu hari ada <b>24 jam</b>! Jadi jarum jam berputar <b>2 kali</b> dalam sehari:</p>
+          <div class="key-box">
+            🌅 <b>a.m.</b> = putaran pertama: dari <b>tengah malam</b> (00:00) sampai <b>sebelum</b> jam 12 siang → pagi<br>
+            🌆 <b>p.m.</b> = putaran kedua: dari <b>jam 12 siang</b> (12:00) sampai <b>sebelum</b> tengah malam → siang, sore, malam
+          </div>
+          <p><b>Geser</b> waktunya, atau ketuk kegiatan. Perhatikan matahari ☀️, bulan 🌙, dan jamnya!</p>
+          <div data-widget="ampm-day" data-params='{"time":"07:15"}'></div>
+        </article>
+
+        <article class="step" data-title="Jarum sama, waktu beda">
+          <h2>2. Jarumnya sama, waktunya beda! 🤯</h2>
+          <p>Jam <b>07:15</b> pagi dan jam <b>19:15</b> malam punya posisi jarum yang <b>sama persis</b>. Tapi yang satu waktunya berangkat sekolah, yang satu waktunya makan malam!</p>
+          <p>Coba tombol <b>+12 jam</b>, lalu coba pasangan <b>07:15 vs 18:15</b>.</p>
+          <div data-widget="ampm-compare" data-params='{"a":"07:15","b":"19:15"}'></div>
+          <div class="check" data-gate>
+            <p class="check-q">Apakah <b>07:15</b> sama dengan <b>18:15</b>?</p>
+            <button class="check-opt" data-hint="18 − 12 = 6. Jadi 18:15 itu jam 6:15 sore, bukan jam 7.">Ya, sama</button>
+            <button class="check-opt" data-correct>Tidak sama</button>
+            <p class="check-fb" data-yes="Benar! 07:15 = 7:15 a.m. (pagi), 18:15 = 6:15 p.m. (sore). Kembarannya 07:15 adalah 19:15. 🎉"></p>
+          </div>
+        </article>
+
+        <article class="step" data-title="12 jam → 24 jam">
+          <h2>3. Dari 12 jam ke 24 jam ➕</h2>
+          <div class="key-box">
+            🌅 <b>a.m.</b> → jamnya <b>tetap</b> (tulis 2 angka): 7:15 a.m. → <b>07:15</b><br>
+            🌆 <b>p.m.</b> → jamnya <b>+ 12</b>: 7:15 p.m. → 7 + 12 = <b>19:15</b><br>
+            ⭐ Menitnya <b>tidak pernah berubah</b>!
+          </div>
+          <p><b>Ayo coba:</b> buat <b>7:15 p.m.</b> dengan tombol ▲▼ dan a.m./p.m.</p>
+          <div data-widget="ampm-convert" data-params='{"time":"07:15","target":"19:15","targetText":"7:15 p.m."}' data-gate></div>
+        </article>
+
+        <article class="step" data-title="24 jam → 12 jam">
+          <h2>4. Dari 24 jam ke 12 jam ➖</h2>
+          <div class="key-box">
+            Jam <b>13 sampai 23</b> → <b>− 12</b>, lalu tulis <b>p.m.</b>: 18:15 → 18 − 12 = 6 → <b>6:15 p.m.</b><br>
+            Jam <b>01 sampai 11</b> → tetap, tulis <b>a.m.</b>: 09:40 → <b>9:40 a.m.</b><br>
+            ⚠️ Jangan dikurangi 10! 18:15 bukan 8:15.
+          </div>
+          <div class="check" data-gate>
+            <p class="check-q"><b>18:15</b> is the same time as…</p>
+            <button class="check-opt" data-hint="18 − 10 = 8 ❌. Yang benar dikurangi 12.">8:15 p.m.</button>
+            <button class="check-opt" data-correct>6:15 p.m.</button>
+            <button class="check-opt" data-hint="Jam 18 itu sore, jadi p.m., bukan a.m.">6:15 a.m.</button>
+            <button class="check-opt" data-hint="Coba hitung 18 − 12.">7:15 p.m.</button>
+            <p class="check-fb" data-yes="Tepat! 18 − 12 = 6 → 6:15 p.m. 🌆"></p>
+          </div>
+          <div class="check" data-gate>
+            <p class="check-q"><b>21:30</b> is the same time as…</p>
+            <button class="check-opt" data-correct>9:30 p.m.</button>
+            <button class="check-opt" data-hint="21 − 12 = 9, bukan 11.">11:30 p.m.</button>
+            <button class="check-opt" data-hint="Jam 21 itu malam → p.m.">9:30 a.m.</button>
+            <p class="check-fb" data-yes="Hebat! 21 − 12 = 9 → 9:30 p.m. 🌙"></p>
+          </div>
+        </article>
+
+        <article class="step" data-title="Jam 12 & jam 00">
+          <h2>5. Hati-hati dengan jam 12! ⚠️</h2>
+          <div class="key-box">
+            ☀️ <b>12:00 p.m.</b> = tengah hari (siang) = <b>12:00</b> → jam 12 <b>tidak</b> ditambah 12<br>
+            🌙 <b>12:00 a.m.</b> = tengah malam = <b>00:00</b> → awal hari baru<br>
+            Contoh: 12:30 p.m. = <b>12:30</b> · 12:30 a.m. = <b>00:30</b>
+          </div>
+          <div data-widget="ampm-compare" data-params='{"a":"12:00","b":"00:00","presets":[["12:00","00:00"],["12:30","00:30"],["11:45","12:15"],["23:45","00:15"]]}'></div>
+          <div class="check" data-gate>
+            <p class="check-q">Write <b>12:45 a.m.</b> in 24-hour time.</p>
+            <button class="check-opt" data-hint="12 a.m. itu tengah malam, jadi jamnya menjadi 00.">12:45</button>
+            <button class="check-opt" data-correct>00:45</button>
+            <button class="check-opt" data-hint="Tidak ada jam 24:45. Sesudah 23:59 kembali ke 00:00.">24:45</button>
+            <p class="check-fb" data-yes="Benar! 12 a.m. = tengah malam → 00:45 🌙"></p>
+          </div>
+        </article>
+
+        <article class="step" data-title="a.m. atau p.m.?">
+          <h2>6. Pagi atau malam? 🌅🌆</h2>
+          <p>Kalau soal hanya bilang "jam 7", lihat <b>ceritanya</b>! Sarapan jam 7 → a.m. Makan malam jam 7 → p.m.</p>
+          <div data-widget="ampm-sort" data-gate></div>
+        </article>
+
+        <article class="step" data-title="Pasangkan!">
+          <h2>7. Permainan: Pasangkan! 🧩</h2>
+          <p>Cocokkan setiap waktu 12 jam dengan kembarannya di 24 jam. Hati-hati, angkanya mirip-mirip!</p>
+          <div data-widget="ampm-match" data-params='{"times":["07:15","19:15","18:15","12:15","00:15","06:15"]}' data-gate></div>
+        </article>
+
+        <article class="step" data-title="Kata kunci">
+          <h2>8. Key Words 📚</h2>
+          <div class="vocab-grid" id="vocab"></div>
+          <div class="key-box">✏️ Sudah siap? Tekan <b>Siap Latihan!</b> Soalnya selalu baru setiap kali halaman dibuka. 🔁</div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="tab-practice" hidden>
+      <div id="quiz"></div>
+    </section>
+
+    <p class="footer-note">Cambridge Primary Mathematics Stage 4 · Unit 2 · 12-hour & 24-hour time</p>
+  </div>
+
+  <script src="../shared/progress.js"></script>
+  <script src="../shared/topic.js"></script>
+  <script src="../shared/math-widgets.js"></script>
+  <script src="am-pm.js"></script>
+  <script>
+    TamanTopic.init({
+      id: 'math/am-pm',
+      questions: window.TOPIC_QUESTIONS['math/am-pm'],
+      quizLength: 12,
+      vocab: [
+        ['a.m.', 'sebelum tengah hari (pagi)'], ['p.m.', 'sesudah tengah hari (siang–malam)'], ['midday / noon', 'tengah hari (12:00)'],
+        ['midnight', 'tengah malam (00:00)'], ['12-hour clock', 'jam 12 (pakai a.m./p.m.)'], ['24-hour clock', 'jam 24 (00:00–23:59)'],
+        ['in the morning', 'pagi'], ['in the afternoon', 'siang/sore'], ['in the evening', 'sore/malam'], ['at night', 'malam'],
+        ['earlier', 'lebih awal'], ['later', 'lebih akhir'], ['the same time', 'waktu yang sama']
+      ]
+    });
+  </script>
+</body>
+</html>
