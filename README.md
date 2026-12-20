@@ -10,6 +10,7 @@ Math, Science, dan English. Dibuat untuk iPad (Safari) dan di-host statis di Git
 | 🔢 Math (25 soal) | Numbers · Time & timetables · Addition & subtraction (+13.1) · Multiplication, multiples & factors · 2D shapes · Fractions & percentages (7, 11, 13.2) · 3D shapes & nets · Area & perimeter · *(plus game lama: Kotak Misteri Persamaan, Jago Pecahan)* |
 | 🔬 Science (25 soal) | Unit 1 Living things · Unit 2 Energy · Unit 3 Materials |
 | 🌍 English (30 soal) | Grammar Unit 1–5 · Vocabulary · Reading · Listening · Writing |
+| 🏝️ Game Penjaga Angka | Petualangan untuk semua materi Math: satu pulau per materi, soalnya dari bank soal yang sama · *(plus Penjaga Waktu: game khusus jam)* |
 | 🎯 Mock Ujian | Simulasi per mapel dengan jumlah soal per topik seperti kisi-kisi, hasil per topik + pembahasan |
 | ⭐ Progres | Bintang per bahasan, skor Mock Ujian, daftar bahasan yang perlu diulang |
 
@@ -48,6 +49,7 @@ Settings → Pages → Source: *Deploy from a branch* → `main` / `(root)`.
 index.html, misi-ujian.html, progres.html
 shared/   menu-data.js (daftar menu), progress.js (bintang), topic.js (mesin bahasan & latihan),
           math-widgets.js, english-widgets.js, *.css
+math/penjaga-*     game Penjaga Angka dan Penjaga Waktu (bagian bersama: penjaga.inti.js, penjaga-waktu.figur/fx/dunia/misi.js)
 math/ science/ english/   <bahasan>.html + <bahasan>.data.js (widget & bank soal) + <bahasan>.id.js (terjemahan)
 ```
 

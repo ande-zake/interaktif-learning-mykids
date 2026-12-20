@@ -77,6 +77,7 @@
   /* ---------------- suara ---------------- */
   var audioCtx = null;
   function beep(type) {
+    if (window.TamanTopic && window.TamanTopic.mute) return;   // game mematikan suara lewat tombol 🔇
     try {
       audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
       var notes = type === 'good' ? [523, 659, 784] : type === 'bad' ? [300, 220] : [600];
@@ -112,6 +113,7 @@
   var registry = {};
   var TamanWidgets = {
     register: function (name, fn) { registry[name] = fn; },
+    has: function (name) { return !!registry[name]; },
     mount: function (host, name, params) {
       var fn = registry[name];
       if (!fn) { host.innerHTML = '<p class="muted">(ilustrasi "' + name + '" belum ada)</p>'; return null; }
@@ -228,8 +230,8 @@
   }
 
   /* ---------------- langkah penjelasan ---------------- */
-  function setupSteps(onFinish) {
-    var wrap = $('.steps');
+  function setupSteps(onFinish, root, lastLabel) {
+    var wrap = $('.steps', root);
     if (!wrap) return;
     var steps = $all('.step', wrap);
     var cur = 0;
@@ -264,7 +266,7 @@
       var ok = gatesOk(step);
       prev.disabled = cur === 0;
       var last = cur === steps.length - 1;
-      next.innerHTML = last ? 'Siap Latihan! ✏️' : (ok ? 'Lanjut ➡️' : 'Selesaikan dulu 👆');
+      next.innerHTML = last ? (lastLabel || 'Siap Latihan! ✏️') : (ok ? 'Lanjut ➡️' : 'Selesaikan dulu 👆');
       next.disabled = !ok;
       label.textContent = 'Langkah ' + (cur + 1) + ' dari ' + steps.length;
       $all('.step-dot', dots).forEach(function (d, i) {
@@ -818,11 +820,26 @@
     if (s && topicCfg) s.textContent = TamanProgress.getStars(topicCfg.id) + ' / 3';
   }
 
+  // kartu kosakata (opsional): cfg.vocab = [['word', 'arti'], ...] → dirender ke #vocab
+  function setupVocab(list) {
+    var vg = $('#vocab');
+    if (!vg || !list) return;
+    list.forEach(function (v) {
+      var vb = el('button', 'vocab', '<div class="w">🔊 ' + v[0] + '</div><div class="t">' + v[1] + '</div>');
+      vb.addEventListener('click', function () { speak(v[0]); });
+      vg.appendChild(vb);
+    });
+  }
+
   /* ---------------- init halaman ---------------- */
   window.TamanTopic = {
     Quiz: Quiz,
     speak: speak,
     beep: beep,
+    norm: norm,
+    /* Dipakai game Penjaga Angka: pasang penjelasan (.steps) dan kosakata di luar halaman bahasan */
+    mountSteps: function (root, onFinish, lastLabel) { setupSteps(onFinish, root, lastLabel); },
+    mountVocab: setupVocab,
     /* Gabungkan terjemahan Indonesia ke bank soal (dipanggil dari <bahasan>.id.js) */
     addId: function (topicId, map) {
       var bank = (window.TOPIC_QUESTIONS || {})[topicId] || [];
@@ -855,15 +872,7 @@
         b.addEventListener('click', function () { beep('tap'); showTab(b.getAttribute('data-tab')); });
       });
 
-      // kartu kosakata (opsional): cfg.vocab = [['word', 'arti'], ...] → dirender ke #vocab
-      var vg = $('#vocab');
-      if (vg && cfg.vocab) {
-        cfg.vocab.forEach(function (v) {
-          var vb = el('button', 'vocab', '<div class="w">🔊 ' + v[0] + '</div><div class="t">' + v[1] + '</div>');
-          vb.addEventListener('click', function () { speak(v[0]); });
-          vg.appendChild(vb);
-        });
-      }
+      setupVocab(cfg.vocab);
       setupSteps(function () { showTab('practice'); });
       updateHeaderStars();
       showTab('learn', true);

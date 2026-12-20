@@ -67,10 +67,11 @@
     7: '<div class="deco loco" style="left:160px;top:116px"><i></i><i></i><i></i></div>',
     8: '<div class="deco mist" style="left:170px;top:104px"></div><div class="deco mist m2" style="left:330px;top:112px"></div>'
   };
-  function scene(c) {
+  function scene(c, own) {
     var d = document.createElement('div'); d.className = 'scene';
-    d.innerHTML = '<svg viewBox="0 -10 600 140" width="600" height="140" aria-hidden="true">' + (ART[c] ? ART[c]() : '') + '</svg>' + (MOVE[c] || '');
+    d.innerHTML = '<svg viewBox="0 -10 600 140" width="600" height="140" aria-hidden="true">' + (own ? own.art : ART[c] ? ART[c]() : '') + '</svg>' + (own ? own.move || '' : MOVE[c] || '');
     return d;
   }
-  window.PWDunia = { scene: scene };
+  // own = {art, move}: latar buatan sendiri (dipakai pulau Penjaga Angka)
+  window.PWDunia = { scene: scene, art: function (c) { return ART[c](); }, R: R, tree: tree, pine: pine, flower: flower };
 })();

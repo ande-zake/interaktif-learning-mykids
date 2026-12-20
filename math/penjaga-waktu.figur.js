@@ -4,6 +4,7 @@
  *   PWFigur.hero({sex: 'l'|'p', skin, hair, hairC, cloak, needle, hat, back, weapon})
  *   PWFigur.lite(fig, sisi): buang sisi balok yang tak pernah terlihat (2 = simpan sisi kanan, 3 = kiri) supaya ringan
  *   PWFigur.master(1..7) · PWFigur.monster(bab, bos; bab 8 = Raja Kabut) · PWFigur.cloud() · PWFigur.owl()
+ *   PWFigur.monster({c: [warna, warna muda], s: ['½', ...]}, bos): Kabut untuk pulau mana pun · PWFigur.make = {cub, group, fig, human}: bahan tokoh baru
  * Setiap fungsi mengembalikan elemen .fig (titik tengah = tengah badan).
  */
 (function () {
@@ -187,9 +188,9 @@
       (boss ? '<path d="M10 12l20 6M70 12l-20 6" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/><path d="M24 52h32" stroke="#1E293B" stroke-width="4"/><path d="M30 52l4-6 4 6M42 52l4-6 4 6" fill="#fff"/>'
         : '<path d="M30 50q10-8 20 0" fill="none" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>') + '</svg>';
   }
-  function num(t) { return '<svg viewBox="0 0 30 30"><text x="15" y="22" font-size="19" font-weight="bold" text-anchor="middle" fill="#334155" font-family="sans-serif">' + t + '</text></svg>'; }
+  function num(t) { return '<svg viewBox="0 0 30 30"><text x="15" y="22" font-size="' + (String(t).length > 2 ? 13 : 19) + '" font-weight="bold" text-anchor="middle" fill="#334155" font-family="sans-serif">' + t + '</text></svg>'; }
   function monster(ch, boss) {
-    var c = FOG[ch][0], l = FOG[ch][1], k = [];
+    var X = typeof ch === 'object' ? ch : null, c = (X ? X.c : FOG[ch])[0], l = (X ? X.c : FOG[ch])[1], k = [];
     k.push(group(0, 22, 0, 'fogbody', [
       cub(88, 70, 66, c, { front: fogFace(boss) }),
       cub(54, 22, 48, l, { y: -44, x: -8 }), cub(26, 18, 26, c, { y: -60, x: 10 }),
@@ -197,7 +198,8 @@
       cub(24, 14, 24, l, { x: -24, y: 42 }), cub(30, 16, 24, c, { x: 20, y: 43 })
     ]));
     // angka jam yang dicuri melayang di sekitarnya
-    (ch === 8 ? KING : boss ? [[-66, -34, 12], [62, -44, 7], [-70, 30, 3], [74, 34, 5]] : [[58, -34, [3, 6, 9, 12, 8, 10, 4][ch - 1]]]).forEach(function (n, i) {
+    (ch === 8 ? KING : boss ? [[-66, -34, 12], [62, -44, 7], [-70, 30, 3], [74, 34, 5]] : [[58, -34, X ? X.s[0] : [3, 6, 9, 12, 8, 10, 4][ch - 1]]]).forEach(function (n, i) {
+      if (X && boss) n[2] = X.s[i % X.s.length];
       k.push(group(n[0], n[1], 10, 'float f' + i, [cub(24, 24, 12, '#FEF3C7', { front: num(n[2]) })]));
     });
     if (ch === 8) {   // mahkota tinggi dan jubah raja
@@ -228,5 +230,5 @@
     return f;
   }
 
-  window.PWFigur = { FOG: FOG, lite: lite, hero: hero, master: master, monster: monster, cloud: cloud, owl: owl };
+  window.PWFigur = { FOG: FOG, lite: lite, hero: hero, master: master, monster: monster, cloud: cloud, owl: owl, make: { cub: cub, group: group, fig: fig, human: human } };
 })();

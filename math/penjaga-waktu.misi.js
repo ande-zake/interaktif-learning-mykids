@@ -1,6 +1,8 @@
 /*
- * PENJAGA WAKTU · MISI HARIAN, LENCANA, ALBUM, LAPORAN ORANG TUA
- * Dipakai penjaga-waktu.js: var M = PWMisi({save, store, el, COIN, CH, ALL, ERR, toast, card})
+ * MISI HARIAN, LENCANA, ALBUM, LAPORAN ORANG TUA (Penjaga Waktu dan Penjaga Angka)
+ * Dipakai penjaga-waktu.js: var M = PWMisi({save, store, el, COIN, CH, ALL, KING, toast, card})
+ * Tambahan untuk game lain: game (judul), unit ('bab'), label(c), expert (nama lencana 200 soal), skip (lencana yang tidak dipakai),
+ *   target() = bab sasaran misi, help(tag) = [judul, contoh, saran di rumah], keep = panjang catatan
  * Catatan belajar: save.hist = 120 percobaan pertama terakhir, [bab, benar 1/0, jenis salah, tanggal]
  */
 (function () {
@@ -11,7 +13,9 @@
     S.stat = Object.assign({ ok: 0, retry: 0, best: 0, perfect: 0, full: 0 }, S.stat);
 
     function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
-    var EVERY = A.ALL.concat(A.KING);   // 7 bab + Raja Kabut
+    var EVERY = A.KING ? A.ALL.concat(A.KING) : A.ALL;   // 7 bab + Raja Kabut
+    var GAME = A.game || 'Penjaga Waktu', U = A.unit || 'bab', skip = A.skip || [];
+    function label(c) { return A.label ? A.label(c) : 'Bab ' + c + ' · ' + A.CH[c].t; }
     function stars() { return EVERY.reduce(function (s, c) { return s + (S.ch[c] || 0); }, 0); }
     function recent(c, n) { return S.hist.filter(function (h) { return h[0] === c; }).slice(-n); }
     function right(list) { return list.filter(function (h) { return h[1]; }).length; }
@@ -19,6 +23,7 @@
     /* ---------- misi harian ---------- */
     // bab sasaran: yang paling sering salah akhir-akhir ini; kalau semua lancar, bab berikutnya yang belum selesai
     function target() {
+      if (A.target) return A.target();
       var worst = null;
       A.ALL.forEach(function (c) { var r = recent(c, 16), w = r.length >= 4 ? 1 - right(r) / r.length : 0; if (w >= 0.25 && (!worst || w > worst.w)) worst = { c: c, w: w }; });
       if (worst) return worst.c;
@@ -35,7 +40,7 @@
       A.store();
     }
     function text(m) {
-      return { bab: '🎯 Benar ' + m.goal + ' soal <b>' + (A.CH[m.c] || {}).t + '</b> (Bab ' + m.c + ')', boss: '👾 Kalahkan 1 <b>Kabut Besar</b>', combo: '🔥 Raih <b>' + m.goal + ' beruntun</b> benar', first: '⚡ <b>' + m.goal + ' soal</b> langsung benar' }[m.k];
+      return { bab: '🎯 Benar ' + m.goal + ' soal <b>' + (A.CH[m.c] || {}).t + '</b>' + (A.label ? '' : ' (Bab ' + m.c + ')'), boss: '👾 Kalahkan 1 <b>Kabut Besar</b>', combo: '🔥 Raih <b>' + m.goal + ' beruntun</b> benar', first: '⚡ <b>' + m.goal + ' soal</b> langsung benar' }[m.k];
     }
     function ready() { ensure(); return S.day.m.some(function (m) { return m.n >= m.goal && !m.got; }); }
     function step(m, v) {
@@ -67,7 +72,7 @@
 
     /* ---------- catatan ---------- */
     function record(c, ok, tag) {   // hanya percobaan pertama, supaya laporan jujur
-      S.hist.push([c, ok ? 1 : 0, ok ? '' : tag || '', today()]); if (S.hist.length > 120) S.hist = S.hist.slice(-120);
+      S.hist.push([c, ok ? 1 : 0, ok ? '' : tag || '', today()]); if (S.hist.length > (A.keep || 120)) S.hist = S.hist.slice(-(A.keep || 120));
       if (S.last !== today()) { S.last = today(); S.days++; }
       A.store();
     }
@@ -86,20 +91,20 @@
 
     /* ---------- lencana ---------- */
     var BADGES = [
-      ['menang', '⚔️', 'Kemenangan Pertama', 'Selesaikan 1 bab', function () { return stars() > 0; }],
+      ['menang', '⚔️', 'Kemenangan Pertama', 'Selesaikan 1 ' + U, function () { return stars() > 0; }],
       ['lima', '🔥', 'Lima Beruntun', '5 jawaban beruntun benar', function () { return S.stat.best >= 5; }],
-      ['sempurna', '💯', 'Tanpa Cela', 'Satu bab, 8 dari 8 langsung benar', function () { return S.stat.perfect > 0; }],
+      ['sempurna', '💯', 'Tanpa Cela', (U === 'bab' ? 'Satu bab' : 'Satu Kabut Besar') + ', 8 dari 8 langsung benar', function () { return S.stat.perfect > 0; }],
       ['gigih', '💪', 'Pantang Menyerah', '10 kali bangkit: benar setelah salah', function () { return S.stat.retry >= 10; }],
       ['rajin', '📘', 'Rajin Berlatih', '50 soal benar', function () { return S.stat.ok >= 50; }],
-      ['ahli', '🎓', 'Ahli Jam', '200 soal benar', function () { return S.stat.ok >= 200; }],
+      ['ahli', '🎓', A.expert || 'Ahli Jam', '200 soal benar', function () { return S.stat.ok >= 200; }],
       ['tiga', '🌱', 'Tiga Hari', 'Berlatih di 3 hari berbeda', function () { return S.days >= 3; }],
       ['sepuluh', '🌳', 'Sepuluh Hari', 'Berlatih di 10 hari berbeda', function () { return S.days >= 10; }],
       ['misi', '🎯', 'Penuntas Misi', 'Selesaikan 3 misi dalam sehari', function () { return S.stat.full > 0; }],
       ['gaya', '👒', 'Penuh Gaya', 'Punya 4 barang dari toko', function () { return Object.keys(S.owned).length >= 4; }],
-      ['guru', '🏯', 'Murid Semua Guru', 'Selesaikan semua bab', function () { return A.ALL.every(function (c) { return S.ch[c]; }); }],
-      ['bintang', '🌟', 'Langit Berbintang', '3 bintang di semua bab', function () { return A.ALL.every(function (c) { return S.ch[c] === 3; }); }],
+      ['guru', '🏯', 'Murid Semua Guru', 'Selesaikan semua ' + U, function () { return A.ALL.every(function (c) { return S.ch[c]; }); }],
+      ['bintang', '🌟', 'Langit Berbintang', '3 bintang di semua ' + U, function () { return A.ALL.every(function (c) { return S.ch[c] === 3; }); }],
       ['raja', '👑', 'Penakluk Raja Kabut', 'Kalahkan Raja Kabut', function () { return !!S.ch[A.KING]; }]
-    ];
+    ].filter(function (b) { return skip.indexOf(b[0]) < 0; });
     function badges() {
       var got = false;
       BADGES.forEach(function (b) { if (!S.badge[b[0]] && b[4]()) { S.badge[b[0]] = today(); S.coins += PAY_BADGE; got = true; A.toast(b[1] + ' Lencana baru: <b>' + b[2] + '</b> +' + A.COIN(PAY_BADGE)); } });
@@ -109,12 +114,12 @@
     /* ---------- album ---------- */
     function album() {
       var box = el('section', 'card-w'), n = BADGES.filter(function (b) { return S.badge[b[0]]; }).length;
-      box.appendChild(el('h1', '', '📖 Album Penjaga Waktu'));
+      box.appendChild(el('h1', '', '📖 Album ' + GAME));
       box.appendChild(el('h2', 'alb-h', 'Kartu · ' + EVERY.filter(function (c) { return S.ch[c]; }).length + '/' + EVERY.length));
       var g = el('div', 'cards');
       EVERY.forEach(function (c) {
         var have = S.ch[c], k = el('div', 'tcard' + (have ? '' : ' shut')); k.appendChild(A.card(c));
-        k.appendChild(el('div', '', '<b>' + (have ? A.CH[c].m : '???') + '</b><br>' + (have ? '“' + A.CH[c].say + '”' : c === A.KING ? 'Kalahkan Raja Kabut' : 'Menangkan Bab ' + c)));
+        k.appendChild(el('div', '', '<b>' + (have ? A.CH[c].m : '???') + '</b><br>' + (have ? '“' + A.CH[c].say + '”' : c === A.KING ? 'Kalahkan Raja Kabut' : 'Menangkan ' + (A.label ? A.CH[c].t : 'Bab ' + c))));
         g.appendChild(k);
       });
       box.appendChild(g);
@@ -151,20 +156,21 @@
     function report() {
       var box = el('section', 'card-w report'), rec = S.hist.slice(-40), tags = {}, src;
       box.appendChild(el('h1', '', '👨‍👩‍👧 Laporan orang tua'));
-      box.appendChild(el('p', 'sub', 'Penjaga Waktu' + (S.hero ? ' · pendekar ' + A.esc(S.hero.name) : '') + '. Hanya menghitung percobaan pertama tiap soal, dan hanya tersimpan di perangkat ini.'));
+      box.appendChild(el('p', 'sub', GAME + (S.hero ? ' · pendekar ' + A.esc(S.hero.name) : '') + '. Hanya menghitung percobaan pertama tiap soal, dan hanya tersimpan di perangkat ini.'));
       if (!S.hist.length && !stars()) { box.appendChild(el('p', '', 'Belum ada data. Laporan terisi setelah anak menjawab beberapa soal.')); return box; }
       box.appendChild(el('div', 'facts', [[S.days, 'hari berlatih'], [S.stat.ok, 'soal benar'], [rec.length ? Math.round(right(rec) / rec.length * 100) + '%' : '–', 'langsung benar (' + rec.length + ' soal terakhir)'], [stars() + '/' + EVERY.length * 3, 'bintang']].map(function (f) { return '<div><b>' + f[0] + '</b>' + f[1] + '</div>'; }).join('')));
-      box.appendChild(el('h2', 'alb-h', 'Kemampuan per bab'));
+      box.appendChild(el('h2', 'alb-h', 'Kemampuan per ' + U));
       A.ALL.forEach(function (c) {
         var r = recent(c, 20), p = r.length ? right(r) / r.length : 0, lab = r.length < 5 ? ['Belum cukup data', 'na'] : p >= 0.8 ? ['Lancar', 'ok'] : p >= 0.6 ? ['Hampir lancar', 'mid'] : ['Perlu dilatih', 'low'];
-        box.appendChild(el('div', 'skill', '<div>Bab ' + c + ' · ' + A.CH[c].t + '</div><div class="misi-bar ' + lab[1] + '"><i style="transform:scaleX(' + p + ')"></i></div><div class="lab ' + lab[1] + '">' + lab[0] + (r.length ? ' · ' + right(r) + '/' + r.length : '') + '</div>'));
+        box.appendChild(el('div', 'skill', '<div>' + label(c) + '</div><div class="misi-bar ' + lab[1] + '"><i style="transform:scaleX(' + p + ')"></i></div><div class="lab ' + lab[1] + '">' + lab[0] + (r.length ? ' · ' + right(r) + '/' + r.length : '') + '</div>'));
       });
       S.hist.forEach(function (h) { if (!h[1] && h[2]) tags[h[2]] = (tags[h[2]] || 0) + 1; });
       src = Object.keys(tags).length ? tags : S.errs;
-      var top = Object.keys(src).filter(function (t) { return HELP[t]; }).sort(function (a, b) { return src[b] - src[a]; }).slice(0, 3);
+      var tips = A.help || function (t) { return HELP[t]; };
+      var top = Object.keys(src).filter(function (t) { return tips(t); }).sort(function (a, b) { return src[b] - src[a]; }).slice(0, 3);
       box.appendChild(el('h2', 'alb-h', 'Yang paling sering salah'));
       if (!top.length) box.appendChild(el('p', '', 'Belum ada kesalahan yang berulang. 👍'));
-      top.forEach(function (t) { var h = HELP[t]; box.appendChild(el('div', 'tip', '<b>' + h[0] + '</b> <span>' + src[t] + '×</span><br>' + h[1] + '<br>🏠 <b>Di rumah:</b> ' + h[2])); });
+      top.forEach(function (t) { var h = tips(t); box.appendChild(el('div', 'tip', '<b>' + h[0] + '</b> <span>' + src[t] + '×</span><br>' + h[1] + '<br>🏠 <b>Di rumah:</b> ' + h[2])); });
       return box;
     }
 

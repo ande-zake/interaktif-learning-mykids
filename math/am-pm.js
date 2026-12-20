@@ -303,6 +303,7 @@
     return h * 60 + ri(0, 11) * 5;
   }
   function add(tpl, make, n) {
+    var mk = window.TOPIC_MAKERS = window.TOPIC_MAKERS || {}; (mk[TOPIC] = mk[TOPIC] || {})['ap-' + tpl] = make;
     for (var i = 0; i < (n || PER); i++) {
       var q = make(i); if (!q) continue;
       q.id = 'ap-' + tpl + '-' + i; q.tpl = 'ap-' + tpl; q.level = q.level || 2;

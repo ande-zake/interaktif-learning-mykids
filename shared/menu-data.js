@@ -11,6 +11,10 @@
  * - href     : path dari root repo (tanpa "../").
  * - status   : 'ready' = bisa dimainkan, 'soon' = tampil terkunci "Segera Hadir".
  * - maxStars : jumlah bintang maksimal modul (dipakai untuk progres).
+ * - quiz     : (Math) file bank soal modul ini. Modul 'ready' yang punya quiz OTOMATIS menjadi pulau baru di game
+ *              Penjaga Angka (math/penjaga-angka.html): soal, misi, bintang, dan laporannya ikut. WAJIB diisi untuk materi Math baru.
+ * - island   : (opsional) id modul lain; soalnya digabung ke pulau modul itu, tidak membuat pulau sendiri.
+ * Nama, guru, dan latar khusus pulau (boleh menyusul): math/penjaga-angka.dunia.js.
  */
 window.TAMAN_MENU = {
   subjects: [
@@ -23,18 +27,25 @@ window.TAMAN_MENU = {
       theme: 'math',
       tagline: 'Numbers, fractions, shapes, area & perimeter!',
       exam: 'EASE 1 · 25 soal',
+      quizExtras: ['math/generators.js', 'math/ease-2025.js', 'math/ease-2024.js'],   // soal tambahan untuk semua bank Math, dimuat sesudah semua quiz
       chapters: [
+        {
+          unit: '🗺️', title: 'Petualangan Math', emoji: '🏝️',
+          modules: [
+            { id: 'math/penjaga-angka', title: 'Game: Penjaga Angka', icon: '🏝️', desc: 'Petualangan pendekar balok 3D di Kepulauan Angka. Satu pulau untuk setiap materi Math: kemah guru, duel, peti terkunci, jembatan, lalu Kabut Besar!', href: 'math/penjaga-angka.html', status: 'ready', maxStars: 0 }
+          ]
+        },
         {
           unit: 1, title: 'Numbers and the Number System', emoji: '🧮', examQuestions: 3,
           modules: [
-            { id: 'math/numbers', title: 'Counting, Negative Numbers & Place Value', icon: '🔢', desc: 'Pola bilangan, bilangan negatif, dan nilai tempat.', href: 'math/numbers.html', status: 'ready', maxStars: 3 }
+            { id: 'math/numbers', title: 'Counting, Negative Numbers & Place Value', icon: '🔢', desc: 'Pola bilangan, bilangan negatif, dan nilai tempat.', href: 'math/numbers.html', status: 'ready', maxStars: 3, quiz: ['math/numbers.data.js', 'math/numbers.id.js'] }
           ]
         },
         {
           unit: 2, title: 'Time and Timetables', emoji: '⏰', examQuestions: 2,
           modules: [
-            { id: 'math/time', title: 'Time & Timetables', icon: '⏰', desc: 'Membaca jam, jadwal, dan menghitung selang waktu.', href: 'math/time.html', status: 'ready', maxStars: 3 },
-            { id: 'math/am-pm', title: 'a.m. & p.m. (12-hour ↔ 24-hour)', icon: '🌅', desc: 'Apakah 07:15 sama dengan 18:15? Pagi atau malam, jam 12 siang & tengah malam, permainan pasangkan.', href: 'math/am-pm.html', status: 'ready', maxStars: 3 },
+            { id: 'math/time', title: 'Time & Timetables', icon: '⏰', desc: 'Membaca jam, jadwal, dan menghitung selang waktu.', href: 'math/time.html', status: 'ready', maxStars: 3, quiz: ['math/time.data.js', 'math/time.id.js'] },
+            { id: 'math/am-pm', title: 'a.m. & p.m. (12-hour ↔ 24-hour)', icon: '🌅', desc: 'Apakah 07:15 sama dengan 18:15? Pagi atau malam, jam 12 siang & tengah malam, permainan pasangkan.', href: 'math/am-pm.html', status: 'ready', maxStars: 3, quiz: ['math/am-pm.js'], island: 'math/time' },
             { id: 'math/penjaga-waktu', title: 'Game: Penjaga Waktu', icon: '🗡️', desc: 'Petualangan pendekar balok 3D: belajar jam dari nol. 7 bab: jarum pendek, jarum panjang, dua jarum, quarter & half, a.m./p.m., lama waktu, jadwal. Lalu lawan Raja Kabut!', href: 'math/penjaga-waktu.html', status: 'ready', maxStars: 24 }
           ]
         },
@@ -42,38 +53,38 @@ window.TAMAN_MENU = {
           unit: 3, title: 'Addition and Subtraction of Whole Numbers', emoji: '⚖️', examQuestions: 4,
           modules: [
             { id: 'math/persamaan', title: 'Missing Number Mystery', icon: '🎁', desc: 'Cari angka yang hilang dengan inverse operation (+ − × ÷) dan soal cerita "I think of a number…".', href: 'math/persamaan-simple.html', status: 'ready', maxStars: 15 },
-            { id: 'math/add-subtract', title: 'Odd & Even, Smart Adding', icon: '➕', desc: 'Ganjil-genap dan cara cepat menjumlah & mengurang (termasuk unit 13.1).', href: 'math/add-subtract.html', status: 'ready', maxStars: 3 }
+            { id: 'math/add-subtract', title: 'Odd & Even, Smart Adding', icon: '➕', desc: 'Ganjil-genap dan cara cepat menjumlah & mengurang (termasuk unit 13.1).', href: 'math/add-subtract.html', status: 'ready', maxStars: 3, quiz: ['math/add-subtract.data.js', 'math/add-subtract.id.js'] }
           ]
         },
         {
           unit: 5, title: 'Multiplication, Multiples and Factors', emoji: '✖️', examQuestions: 2,
           modules: [
-            { id: 'math/multiplication', title: 'Tables, Multiples & Factors', icon: '✖️', desc: 'Perkalian, kelipatan, dan faktor.', href: 'math/multiplication.html', status: 'ready', maxStars: 3 }
+            { id: 'math/multiplication', title: 'Tables, Multiples & Factors', icon: '✖️', desc: 'Perkalian, kelipatan, dan faktor.', href: 'math/multiplication.html', status: 'ready', maxStars: 3, quiz: ['math/multiplication.data.js', 'math/multiplication.id.js'] }
           ]
         },
         {
           unit: 6, title: '2D Shapes', emoji: '🔷', examQuestions: 2,
           modules: [
-            { id: 'math/2d-shapes', title: '2D Shapes, Tessellation & Symmetry', icon: '🔷', desc: 'Bangun datar, pola ubin, dan garis simetri.', href: 'math/2d-shapes.html', status: 'ready', maxStars: 3 }
+            { id: 'math/2d-shapes', title: '2D Shapes, Tessellation & Symmetry', icon: '🔷', desc: 'Bangun datar, pola ubin, dan garis simetri.', href: 'math/2d-shapes.html', status: 'ready', maxStars: 3, quiz: ['math/2d-shapes.data.js', 'math/2d-shapes.id.js'] }
           ]
         },
         {
           unit: '7·11', title: 'Fractions and Percentages', emoji: '🍕', examQuestions: 5,
           modules: [
-            { id: 'math/fractions', title: 'Fractions, Amounts, Adding & Percentages', icon: '🧁', desc: '1/4 of 20, mengurutkan pecahan, 2/7 + 3/7, dan persen (sesuai kisi-kisi).', href: 'math/fractions.html', status: 'ready', maxStars: 3 },
+            { id: 'math/fractions', title: 'Fractions, Amounts, Adding & Percentages', icon: '🧁', desc: '1/4 of 20, mengurutkan pecahan, 2/7 + 3/7, dan persen (sesuai kisi-kisi).', href: 'math/fractions.html', status: 'ready', maxStars: 3, quiz: ['math/fractions.data.js', 'math/fractions.id.js'] },
             { id: 'math/pecahan', title: 'Jago Pecahan & Persen', icon: '🍕', desc: 'Fractions, equivalent fractions, fractions of amounts & percentages (juga 13.2).', href: 'math/pecahan.html', status: 'ready', maxStars: 15 }
           ]
         },
         {
           unit: 12, title: '3D Shapes and Nets', emoji: '🧊', examQuestions: 4,
           modules: [
-            { id: 'math/3d-shapes', title: '3D Shapes & Nets', icon: '🧊', desc: 'Faces, edges, vertices, dan jaring-jaring bangun ruang.', href: 'math/3d-shapes.html', status: 'ready', maxStars: 3 }
+            { id: 'math/3d-shapes', title: '3D Shapes & Nets', icon: '🧊', desc: 'Faces, edges, vertices, dan jaring-jaring bangun ruang.', href: 'math/3d-shapes.html', status: 'ready', maxStars: 3, quiz: ['math/3d-shapes.data.js', 'math/3d-shapes.id.js'] }
           ]
         },
         {
           unit: 14, title: 'Area and Perimeter', emoji: '📐', examQuestions: 3,
           modules: [
-            { id: 'math/area-perimeter', title: 'Area & Perimeter', icon: '📐', desc: 'Keliling dan luas persegi panjang.', href: 'math/area-perimeter.html', status: 'ready', maxStars: 3 }
+            { id: 'math/area-perimeter', title: 'Area & Perimeter', icon: '📐', desc: 'Keliling dan luas persegi panjang.', href: 'math/area-perimeter.html', status: 'ready', maxStars: 3, quiz: ['math/area-perimeter.data.js', 'math/area-perimeter.id.js'] }
           ]
         }
       ]
@@ -205,3 +216,18 @@ window.TAMAN_MENU = {
     { id: 'progres', title: 'Progres Bintangku', icon: '⭐', desc: 'Lihat bab mana yang sudah jago dan mana yang perlu diulang.', href: 'progres.html', status: 'ready' }
   ]
 };
+
+/* Pulau Penjaga Angka = modul Math 'ready' yang punya quiz dan tidak menumpang pulau lain. 3 bintang per pulau. */
+(function (M) {
+  var math = M.subjects.filter(function (s) { return s.id === 'math'; })[0], all = [], out = [];
+  math.chapters.forEach(function (ch) { ch.modules.forEach(function (m) { all.push({ m: m, ch: ch }); }); });
+  var on = all.filter(function (x) { return x.m.status === 'ready' && x.m.quiz; });
+  on.forEach(function (x) {
+    if (x.m.island) return;
+    var join = on.filter(function (y) { return y.m.island === x.m.id; });
+    out.push({ id: x.m.id, title: x.ch.title, emoji: x.ch.emoji, unit: x.ch.unit, desc: x.m.desc, icon: x.m.icon, pages: [x.m].concat(join.map(function (y) { return y.m; })),
+      files: [x].concat(join).reduce(function (a, y) { return a.concat(y.m.quiz); }, []) });
+  });
+  M.mathIslands = out;
+  all.forEach(function (x) { if (x.m.id === 'math/penjaga-angka') x.m.maxStars = out.length * 3; });
+})(window.TAMAN_MENU);

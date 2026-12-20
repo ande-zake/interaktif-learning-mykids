@@ -7,6 +7,7 @@
  *   tpl  jenis soalnya, mis. 'g-nu-round' (dipakai untuk mencatat jenis soal yang sering salah)
  * Muat sesudah <bahasan>.data.js / .id.js dan shared/math-widgets.js.
  * Soal hanya ditambahkan ke bank yang sudah ada di window.TOPIC_QUESTIONS.
+ * Pembuatnya juga dicatat di window.TOPIC_MAKERS[bahasan][tpl], supaya game Penjaga Angka bisa meminta soal baru kapan saja.
  */
 (function () {
   'use strict';
@@ -57,6 +58,7 @@
   /* ---------- pembuat soal ---------- */
   function add(topic, tpl, make) {
     if (!QB[topic]) return;
+    var mk = window.TOPIC_MAKERS = window.TOPIC_MAKERS || {}; (mk[topic] = mk[topic] || {})['g-' + tpl] = make;
     for (var i = 0; i < PER_TPL; i++) {
       var q = make(i);
       if (!q) continue;
