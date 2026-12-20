@@ -8,6 +8,10 @@
  *   PASoal.run(save, pulau, lama)     pemilih soal untuk satu permainan:
  *       .next({type, boss, from})     soal baru · .like(q, type) soal serupa · .kind(type) jenis untuk soal sejenis
  *   PASoal.note(q, benar)             mencatat soal yang sering salah (daftar yang sama dengan halaman Latihan dan Mock Ujian)
+ *   PASoal.mix(save, n)              soal Gua: yang pernah salah dulu (paling banyak 6 dari 10), sisanya tersebar di semua pulau
+ *   PASoal.each()                     satu soal dari setiap pulau (Naga Kabut)
+ *   PASoal.papers()                   [{id, name, floors: [[soal, ...], ...]}] dari EASE_PAPERS (Menara EASE)
+ *   PASoal.sample(sumber)             soal contoh baru dari satu sumber (halaman pemeriksa)
  *   PASoal.find(kunci)                contoh soal dari kuncinya, untuk laporan orang tua
  * Setiap soal yang keluar punya: _isl (pulau), _topic (bank), _key (jenis soal acak, atau id soal tetap)
  */
@@ -65,6 +69,7 @@
           s.stock.push(q);
         });
       });
+      src.forEach(function (s) { s.isl = isl.id; });
       isl.src = src; isl.chars = chars; BY[isl.id] = isl;
     });
     MENU.mathIslands = LIST = LIST.filter(function (isl) {   // pulau tanpa soal tidak ditampilkan
@@ -133,6 +138,34 @@
     };
   }
 
+  /* ---------- tempat khusus ---------- */
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = ri(0, i), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function weak(save, isl) { var h = (save.hist || []).filter(function (x) { return x[0] === isl.id; }).slice(-16); return h.length < 4 ? 0.3 : h.filter(function (x) { return !x[1]; }).length / h.length; }
+  function one(isl, taken, min) {   // satu sumber acak dari sebuah pulau, hindari yang sudah dipakai dan yang terlalu mudah
+    var l = isl.src.filter(function (s) { return !taken[s.key]; }), m = l.filter(function (s) { return !s.q || s.q.level >= (min || 1); }); l = m.length ? m : l.length ? l : isl.src;
+    var s = l[ri(0, l.length - 1)]; taken[s.key] = 1; return out(s, isl);
+  }
+  function mix(save, n) {
+    var taken = {}, res = [], old = [];
+    LIST.forEach(function (isl) { isl.pages.forEach(function (m) { var w = wrongOf(m.id); isl.src.forEach(function (s) { if (s.topic === m.id && w.indexOf(s.key) >= 0) old.push(s); }); }); });
+    shuffle(old).sort(function (a, b) { return (save.errs[b.key] || 0) - (save.errs[a.key] || 0); });
+    old.slice(0, Math.round(n * 0.6)).forEach(function (s) { taken[s.key] = 1; var q = out(s, BY[s.isl]); q._old = true; res.push(q); });
+    var order = shuffle(LIST.slice()).sort(function (a, b) { return weak(save, b) - weak(save, a); });   // pulau yang lemah dulu
+    for (var i = 0; res.length < n; i++) res.push(one(order[i % order.length], taken, 2));
+    return shuffle(res);
+  }
+  function each() { var t = {}; return LIST.map(function (isl) { return one(isl, t, 2); }); }
+  function islOf(topic) { return LIST.filter(function (x) { return x.pages.some(function (m) { return m.id === topic; }); })[0]; }
+  function papers() {   // ujian asli dibagi per lantai 5 soal; ujian baru di EASE_PAPERS ikut otomatis
+    var E = window.EASE_PAPERS || {};
+    return Object.keys(E).filter(function (k) { return /^math-/.test(k); }).sort().map(function (k) {
+      var y = k.match(/(\d\d)(\d\d)$/), l = E[k].filter(function (it) { return islOf(it.topic) && !check(it.q); }).map(function (it) { return Object.assign({}, it.q, { _isl: islOf(it.topic).id, _topic: it.topic, _key: it.q.id }); }), f = [];
+      for (var i = 0; i < l.length; i += 5) f.push(l.slice(i, i + 5));
+      if (f.length > 1 && f[f.length - 1].length < 3) f[f.length - 2] = f[f.length - 2].concat(f.pop());
+      return { id: k, name: y ? 'EASE 20' + y[1] + '/20' + y[2] : k, floors: f };
+    }).filter(function (p) { return p.floors.length; });
+  }
+
   function note(q, ok) {
     var d = P.getData(q._topic), w = (d.wrong || []).slice(), at = w.indexOf(q._key);
     if (ok === (at < 0)) return;   // tidak ada yang berubah
@@ -146,5 +179,5 @@
   }
   function wrongCount(isl) { return isl.pages.reduce(function (n, m) { return n + wrongOf(m.id).length; }, 0); }
 
-  window.PASoal = { load: load, check: check, run: run, note: note, find: find, right: right, accepted: accepted, isNum: isNum, wrongCount: wrongCount, bad: bad, get list() { return LIST; }, by: BY };
+  window.PASoal = { load: load, check: check, run: run, note: note, find: find, right: right, accepted: accepted, isNum: isNum, wrongCount: wrongCount, mix: mix, each: each, papers: papers, sample: function (s) { return out(s, BY[s.isl]); }, bad: bad, get list() { return LIST; }, by: BY };
 })();

@@ -52,7 +52,10 @@ Target environment: Apple iPad (Safari browser) hosted statically on GitHub Page
   - Give mcq AND short questions: the locked chest uses `short` with numeric answers (keypad). Essays are skipped.
   - Random questions: register makers in `window.TOPIC_MAKERS[topic][tpl]` (done by `add()` in `math/generators.js`), so the bridge can ask three of a kind and never runs out.
 - Optional later: name, teacher, fog colours and scenery in `TEMA` of `math/penjaga-angka.dunia.js`.
-- Check: open the game and look at the console. Broken questions are skipped and listed there (`PASoal.bad`).
+- Special places need no work for a new topic: Gua Campuran (daily 10, old mistakes first), Menara EASE (every `EASE_PAPERS['math-…']`, 5 questions per floor, new papers appear by themselves), Naga Kabut (one question per island, opens when all islands are free).
+- Check: open `math/periksa-soal.html` (all questions with answers, automatic checks, mass test of the random makers). Broken questions are skipped in the game and listed there and in the console (`PASoal.bad`).
+- Hero Shop: items and prices are in `SHOP` of `math/penjaga.inti.js`; never rename an item id (saves use it). A new skill also needs an entry with the same id in `M` of `math/penjaga.jurus.js` and a sound recipe in `math/penjaga.suara.js`. Figures, hats, weapons and auras: `math/penjaga-waktu.figur.js`. Shop names are in English.
+- Cave, tower and dragon code lives in `math/penjaga-angka.js` (`SP`, `places`, `finishPlace`); selection in `PASoal.mix/each/papers`.
 - Hero, coins, shop and powers are shared by both games (`math/penjaga.inti.js`, saved under `math/penjaga-waktu`).
-- After changing any game or question file, raise `?v=` in `math/penjaga-angka.html` and `math/penjaga-waktu.html` so old cached files are not used.
+- After changing any game or question file, raise `?v=` in `math/penjaga-angka.html`, `math/penjaga-waktu.html` and `math/periksa-soal.html` so old cached files are not used.
 - Rules of both games: no time limit, a wrong answer never loses the game (explain + illustration, then a similar question), powers never skip questions, original blocky characters only.

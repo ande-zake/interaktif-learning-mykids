@@ -217,7 +217,7 @@ window.TAMAN_MENU = {
   ]
 };
 
-/* Pulau Penjaga Angka = modul Math 'ready' yang punya quiz dan tidak menumpang pulau lain. 3 bintang per pulau. */
+/* Pulau Penjaga Angka = modul Math 'ready' yang punya quiz dan tidak menumpang pulau lain. 3 bintang per pulau, ditambah 3 untuk Naga Kabut. */
 (function (M) {
   var math = M.subjects.filter(function (s) { return s.id === 'math'; })[0], all = [], out = [];
   math.chapters.forEach(function (ch) { ch.modules.forEach(function (m) { all.push({ m: m, ch: ch }); }); });
@@ -229,5 +229,5 @@ window.TAMAN_MENU = {
       files: [x].concat(join).reduce(function (a, y) { return a.concat(y.m.quiz); }, []) });
   });
   M.mathIslands = out;
-  all.forEach(function (x) { if (x.m.id === 'math/penjaga-angka') x.m.maxStars = out.length * 3; });
+  all.forEach(function (x) { if (x.m.id === 'math/penjaga-angka') x.m.maxStars = out.length * 3 + 3; });   // + 3 bintang Naga Kabut
 })(window.TAMAN_MENU);

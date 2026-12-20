@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pemeriksa Soal Math (orang tua)</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/topic.css">
+  <link rel="stylesheet" href="../shared/math.css?v=25">
+  <script src="../shared/gate.js"></script>
+  <style>
+    .ps { max-width: 980px; margin: 0 auto; padding: 14px 14px 60px; text-align: left; color: #1E293B; }
+    .ps h1 { font-size: 26px; margin: 12px 0 4px; } .ps p { line-height: 1.5; }
+    .ps a.back { display: inline-block; background: #fff; border-radius: 999px; padding: 10px 18px; text-decoration: none; color: #1E293B; font-weight: bold; min-height: 44px; box-sizing: border-box; }
+    .ps .box { background: #fff; border-radius: 18px; padding: 16px; margin-top: 14px; box-shadow: 0 2px 0 #CBD5E1; }
+    .bar-f { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: 2fr 1.3fr 2fr; gap: 10px; }
+    .bar-f select, .bar-f input, .it textarea { font: inherit; font-size: 16px; padding: 10px 12px; min-height: 46px; border: 2px solid #CBD5E1; border-radius: 12px; background: #fff; color: #1E293B; width: 100%; box-sizing: border-box; }
+    .ps button { font: inherit; } .ps .b { border: 2px solid #CBD5E1; background: #fff; border-radius: 12px; padding: 9px 14px; min-height: 44px; font-size: 15px; font-weight: bold; color: #1E293B; cursor: pointer; }
+    .ps .b.on { background: #FEE2E2; border-color: #DC2626; color: #991B1B; } .ps .b.main { background: #2563EB; border-color: #2563EB; color: #fff; } .ps .b:disabled { opacity: .5; cursor: default; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+    .facts2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 10px 0; } .facts2 div { background: #F1F5F9; border-radius: 12px; padding: 10px 12px; font-size: 15px; } .facts2 b { display: block; font-size: 22px; } .facts2 .bad { background: #FEE2E2; } .facts2 .ok { background: #DCFCE7; }
+    .it .tags { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; color: #475569; margin-bottom: 8px; } .it .tags span { background: #F1F5F9; border-radius: 999px; padding: 3px 10px; }
+    .it .tags .warn { background: #FEF3C7; color: #92400E; font-weight: bold; }
+    .it .tq { font-size: 19px; font-weight: bold; line-height: 1.5; overflow-wrap: anywhere; } .it .tid { color: #475569; } .it .pic { margin: 10px 0; overflow-x: auto; } .it .pic svg { max-width: 100%; height: auto; }
+    .it ol { margin: 10px 0; padding: 0; list-style: none; display: grid; gap: 6px; } .it li { border: 2px solid #E2E8F0; border-radius: 10px; padding: 8px 12px; } .it li.yes { border-color: #16A34A; background: #F0FDF4; font-weight: bold; } .it li.yes::after { content: ' ✔️ jawaban'; color: #166534; font-size: 14px; }
+    .it dl { margin: 10px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; } .it dt { font-weight: bold; color: #475569; } .it dd { margin: 0; overflow-wrap: anywhere; }
+    .it .wid { margin-top: 12px; border: 2px solid #E2E8F0; border-radius: 14px; padding: 12px; overflow-x: auto; } .it textarea { margin-top: 10px; min-height: 60px; }
+    @media (max-width: 640px) { .bar-f { grid-template-columns: 1fr 1fr; } .bar-f input { grid-column: 1 / -1; } .it dl { grid-template-columns: 1fr; gap: 2px; } .it dd { margin-bottom: 6px; } }
+  </style>
+</head>
+<body class="math">
+  <main class="ps">
+    <a class="back" href="penjaga-angka.html#laporan">⬅️ Laporan orang tua</a>
+    <h1>🔍 Pemeriksa Soal Math</h1>
+    <p>Halaman ini untuk orang tua, karena <b>semua jawaban terlihat</b>. Soal di sini sama dengan yang muncul di Penjaga Angka dan Latihan. Kalau ada yang janggal, tekan “Tandai”, lalu salin daftarnya.</p>
+    <section class="box" id="sum"><p>Memuat semua soal…</p></section>
+    <section class="box bar-f" id="bar" hidden>
+      <select id="f-isl" aria-label="Pulau"></select>
+      <select id="f-kind" aria-label="Jenis soal"><option value="">Semua jenis</option><option value="mcq">Pilihan ganda</option><option value="short">Isian</option><option value="acak">Angka acak</option><option value="ease">Soal EASE asli</option><option value="warn">Ada catatan</option><option value="flag">Yang ditandai</option></select>
+      <input id="f-text" type="search" placeholder="Cari kata di soal…" aria-label="Cari">
+    </section>
+    <div id="list"></div>
+  </main>
+  <script src="../shared/progress.js?v=25"></script>
+  <script src="../shared/menu-data.js?v=25"></script>
+  <script src="../shared/topic.js?v=25"></script>
+  <script src="../shared/math-widgets.js?v=25"></script>
+  <script src="penjaga-angka.soal.js?v=25"></script>
+  <script src="periksa-soal.js?v=25"></script>
+</body>
+</html>

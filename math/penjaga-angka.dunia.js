@@ -6,6 +6,7 @@
  *   hi     sambutan guru di kemah           s      simbol yang dicuri Kabut  c     [warna Kabut, warna muda]
  *   needle [warna, nama] senjata hadiah     move   teriakan serangan        sky   [malam atas, malam bawah, fajar atas, fajar bawah]
  *   art()  latar SVG 600 × 130 (tanah di y = 130)     moving  HTML bagian yang bergerak    still  pengganti bagian bergerak di peta    teacher()  figur guru
+ *   Tempat khusus (bukan pulau): 'gua' (Gua Campuran), 'menara' (Menara EASE), 'akhir' (Naga Kabut). PADunia.dragon(ikon, jinak) → figur naga
  *   PADunia.theme(pulau, urutan) → tema lengkap · isle(tema) → gambar pulau untuk peta · chest(n) → peti · bridge() → arena jembatan
  */
 (function () {
@@ -162,6 +163,54 @@
     }
   };
 
+  /* ---------- tempat khusus ---------- */
+  function gem(x, y, h, c) { return '<polygon points="' + (x - h / 3) + ' ' + y + ' ' + (x - h / 3) + ' ' + (y - h * 0.65) + ' ' + x + ' ' + (y - h) + ' ' + (x + h / 3) + ' ' + (y - h * 0.65) + ' ' + (x + h / 3) + ' ' + y + '" fill="' + c + '"/><polygon points="' + (x - h / 3) + ' ' + y + ' ' + (x - h / 3) + ' ' + (y - h * 0.65) + ' ' + x + ' ' + (y - h) + ' ' + x + ' ' + y + '" fill="#fff" opacity=".35"/>'; }
+  TEMA.gua = {
+    name: 'Gua Campuran', icon: '💎', who: 'Tiko', say: 'Soal yang dulu salah, hari ini kita taklukkan!', hi: 'Setiap hari ada 10 soal baru dari semua pulau. Yang dulu pernah salah muncul lebih dulu.', c: ['#7C6BC4', '#C4B5FD'],
+    move: ['Crystal Crash!', 'Cave Breaker!', 'Echo Strike!'], sky: ['#0B0A1F', '#312E81', '#4C1D95', '#A78BFA'], ground: ['#3F3A63', '#5B5490'],
+    art: function () {
+      return R(168, 74, 264, 56, '#3B3A55') + R(190, 46, 220, 30, '#4B4A6B') + R(222, 22, 150, 26, '#5C5B80') + R(256, 4, 84, 20, '#4B4A6B') + R(250, 62, 100, 68, '#0F0B24') + R(264, 50, 72, 14, '#0F0B24') + R(282, 92, 36, 38, '#1E1B4B') + R(290, 100, 20, 30, '#4338CA') +
+        gem(206, 130, 46, '#22D3EE') + gem(230, 130, 28, '#F472B6') + gem(372, 130, 40, '#FACC15') + gem(398, 130, 54, '#A78BFA') + gem(186, 74, 20, '#F472B6') + gem(414, 74, 22, '#34D399') + gem(300, 4, 18, '#22D3EE') + R(240, 78, 5, 18, '#92400E') + R(237, 68, 11, 12, '#FDE047') + R(355, 78, 5, 18, '#92400E') + R(352, 68, 11, 12, '#FDE047');
+    },
+    moving: '<div class="deco star" style="left:228px;top:34px"></div><div class="deco star b2" style="left:366px;top:20px"></div><div class="deco star b3" style="left:300px;top:66px"></div>',
+    teacher: function () { return F.owl(); }
+  };
+  TEMA.menara = {
+    name: 'Menara EASE', icon: '🗼', who: 'Tiko', say: 'Kamu sudah mencoba soal ujian yang asli. Hebat!', hi: 'Setiap lantai berisi soal EASE yang asli. Tanpa bantuan, seperti ujian sungguhan, tetapi tanpa batas waktu.', c: ['#0E7490', '#A5F3FC'],
+    needle: ['#0EA5E9', 'Sky Tower Blade'], move: ['Tower Break!', 'Sky Strike!', 'Exam Crusher!'], sky: ['#0C1A3A', '#1D4E89', '#7DD3FC', '#E0F2FE'], ground: ['#4F8A6B', '#7CC47F'],
+    art: function () {
+      var s = R(226, 104, 148, 26, '#94A3B8') + R(226, 104, 148, 6, '#E2E8F0'), i;
+      [[240, 74, 120], [250, 46, 100], [260, 18, 80], [270, -6, 60]].forEach(function (f, k) { s += R(f[0], f[1], f[2], 31, k % 2 ? '#CBD5E1' : '#E2E8F0') + R(f[0] - 6, f[1], f[2] + 12, 6, '#0E7490'); for (i = 0; i < 3 - (k > 1 ? 1 : 0); i++) s += R(f[0] + f[2] * (i + 0.5) / (3 - (k > 1 ? 1 : 0)) - 5, f[1] + 11, 10, 14, '#FDE047'); });
+      return s + R(287, 106, 26, 24, '#7C2D12') + R(298, -18, 4, 14, '#334155') + R(302, -18, 22, 10, '#DC2626') + D.tree(176, 0.9, '#2F855A', '#48A56E') + D.tree(424, 0.8, '#2F855A', '#48A56E') + R(384, 96, 5, 34, '#7C4A21') + R(364, 74, 46, 24, '#FEF3C7') + T(387, 91, 'EASE', 14);
+    },
+    teacher: function () { return F.owl(); }
+  };
+  TEMA.akhir = {
+    name: 'Naga Kabut', icon: '🐉', who: 'Naga Awan', say: 'Terima kasih sudah mengusir kabutku. Ayo terbang bersama!', hi: 'Kabut terakhir berkumpul menjadi seekor naga. Satu soal dari setiap pulau untuk menjinakkannya.', c: ['#4C3A86', '#8B7BD8'],
+    needle: ['#A855F7', 'Dragon Blade'], move: ['Dragon Breaker!', 'Island Force!', 'Number Master!'], sky: ['#0B0715', '#4A1D5E', '#7DD3FC', '#FBCFE8'], ground: ['#4A3D73', '#6D5BA3'],
+    art: function () {
+      return '<polygon points="130 130 204 34 262 130" fill="#2E2450"/><polygon points="340 130 412 20 474 130" fill="#2E2450"/><polygon points="188 55 204 34 219 59 204 66" fill="#A78BFA"/><polygon points="396 45 412 20 428 47 412 56" fill="#A78BFA"/>' +
+        R(226, 58, 18, 72, '#6D5BA3') + R(356, 58, 18, 72, '#6D5BA3') + R(220, 48, 30, 11, '#8B7BD8') + R(350, 48, 30, 11, '#8B7BD8') + R(214, 34, 172, 14, '#5B4B8A') + R(234, 22, 132, 12, '#8B7BD8') + gem(300, 22, 26, '#F0ABFC') + R(229, 76, 12, 12, '#FDE047') + R(359, 76, 12, 12, '#FDE047');
+    },
+    moving: '<div class="deco mist" style="left:190px;top:96px"></div><div class="deco mist m2" style="left:330px;top:78px"></div>',
+    teacher: function () { return dragon([], true); }
+  };
+  // naga balok dari kabut. Ikon pulau melayang di sekitarnya (.f0, .f1, …) dan direbut satu per satu. jinak = naga awan yang ramah
+  function dragon(icons, tame) {
+    var c = tame ? '#E0F2FE' : '#5B4692', l = tame ? '#FFFFFF' : '#8B7BD8', d = tame ? '#7DD3FC' : '#3B2A6B', h = tame ? '#FDE68A' : '#FEF3C7', e = tame ? '#1E293B' : '#FDE047';
+    var eyes = '<svg viewBox="0 0 76 46">' + (tame ? '<path d="M12 20q7-9 14 0M50 20q7-9 14 0" fill="none" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/><rect x="4" y="26" width="10" height="6" fill="#FBCFE8"/><rect x="62" y="26" width="10" height="6" fill="#FBCFE8"/>' : '<path d="M8 8l22 9v9H8zM68 8l-22 9v9h22z" fill="' + e + '"/><rect x="18" y="16" width="6" height="10" fill="#1E1B4B"/><rect x="52" y="16" width="6" height="10" fill="#1E1B4B"/>') + '</svg>';
+    var nose = '<svg viewBox="0 0 60 26"><rect x="13" y="5" width="7" height="6" fill="' + d + '"/><rect x="40" y="5" width="7" height="6" fill="' + d + '"/>' + (tame ? '<path d="M20 17q10 8 20 0" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>' : '<path d="M6 26l5-9 5 9zM44 26l5-9 5 9z" fill="#fff"/>') + '</svg>';
+    var k = [cub(88, 48, 60, c, { y: 50, z: -8 }), cub(52, 44, 6, l, { y: 50, z: 24 }), cub(52, 30, 46, c, { y: 16, z: -6 }), cub(76, 46, 58, c, { y: -20, front: eyes }), cub(60, 26, 30, l, { y: -2, z: 42, front: nose }), cub(52, 9, 24, d, { y: 15, z: 38 }), cub(26, 14, 20, l, { x: -28, y: 72, z: 14 }), cub(26, 14, 20, l, { x: 28, y: 72, z: 14 }),
+      cub(12, 14, 12, d, { y: -50, z: 8 }), cub(12, 18, 12, d, { y: -50, z: -12 }), cub(12, 16, 12, d, { y: 14, z: -34 }), cub(34, 26, 30, c, { x: 56, y: 58, z: -30 }), cub(26, 20, 24, l, { x: 80, y: 46, z: -38 }), cub(18, 16, 18, d, { x: 96, y: 30, z: -42, rz: 45 })];
+    [-1, 1].forEach(function (s) {
+      k.push(cub(12, 26, 12, h, { x: s * 28, y: -54, z: -8, rz: s * 14 }), cub(9, 20, 9, h, { x: s * 36, y: -74, z: -8, rz: s * 26 }), cub(16, 12, 10, d, { x: s * 46, y: -14, z: -4 }), cub(26, 4, 4, h, { x: s * 42, y: 4, z: 48, rz: s * 14 }));
+      k.push(group(s * 40, 24, -26, 'wing big ' + (s < 0 ? 'l' : 'r'), [cub(84, 10, 9, d, { x: s * 40, y: -28, rz: s * -34 }), cub(60, 44, 4, l, { x: s * 38, y: -6, rz: s * -22 }), cub(36, 36, 4, c, { x: s * 24, y: 16, rz: s * -12 }), cub(9, 46, 8, d, { x: s * 72, y: -30, rz: s * 18 })]));
+    });
+    var g = [group(0, 6, 0, 'fogbody', k)], P = [[-58, -92], [-88, -70], [-106, -40], [-116, -8], [-114, 26], [-104, 60], [106, -34], [114, 0], [-140, -58], [-148, -22], [-148, 14], [-138, 48], [-120, -92]];
+    icons.forEach(function (t, i) { var p = P[i % P.length]; g.push(group(p[0], p[1], 26, 'float f' + i, [cub(28, 28, 12, '#FEF3C7', { front: sign(t, 24) })])); });
+    return K.fig('monster boss king naga' + (tame ? ' tame' : ''), g);
+  }
+
   /* ---------- tampilan bawaan ---------- */
   var FOGS = [['#8B7BD8', '#C4B5FD'], ['#3FA7A0', '#99F6E4'], ['#D08A2E', '#FDE68A'], ['#5865A8', '#C7D2FE'], ['#B45C7A', '#FBCFE8']];
   var LOOK = [['#FFDBAC', 'jabrik', '#1E293B'], ['#A86B3C', 'bob', '#3F2A1D'], ['#F1C27D', 'kuncir', '#7C2D12'], ['#6F4424', 'pendek', '#1E293B'], ['#D9A066', 'panjang', '#B45309']];
@@ -208,5 +257,5 @@
     return b;
   }
 
-  window.PADunia = { theme: theme, isle: isle, chest: chest, bridge: bridge, scene: function (t) { return D.scene(0, { art: t.art, move: t.moving }); } };
+  window.PADunia = { theme: theme, isle: isle, chest: chest, bridge: bridge, dragon: dragon, scene: function (t) { return D.scene(0, { art: t.art, move: t.moving }); } };
 })();
