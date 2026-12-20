@@ -4,6 +4,7 @@
  * Setiap sendi punya jalur angka [waktu ms, nilai]; jalurnya dihaluskan dengan kurva (tanpa berhenti di tiap titik)
  * lalu dijalankan lewat Web Animations API (hanya transform & opacity, supaya ringan di HP).
  *   PWFx.attack(arena, me, foe, {ok, kill, move, color, foeColors}) → {hit, end} dalam ms
+ *   o.move = jurus dari toko → dimainkan oleh penjaga.jurus.js (hasilnya punya ult: true)
  *   PWFx.appear(actor) · PWFx.coins(dari, ke, jumlah)
  */
 (function () {
@@ -94,61 +95,16 @@
     track(q(me, '.cape'), T, { rx: [[160, 4], [320, -52], [470, -40], [600, -8], [850, -34], [1080, -4]] }, { blend: true });
     return { hit: 505, end: T };
   }
-  function cast(me) {   // jurus jarak jauh: angkat jarum ke langit, lalu tunjuk
-    var T = 1300;
-    track(me, T, { x: [[200, -8], [560, 16], [900, 14]] });
-    track(q(me, '.bod'), T, { y: [[200, 5], [470, -38], [640, 0], [880, 0], [1050, -6]], rx: [[200, 6], [470, 7], [640, -17], [880, -15]], ry: [[200, -16], [470, -10], [640, 22], [880, 22]], sy: [[200, 0.91], [420, 1.06], [645, 0.93], [780, 1]] });
-    track(q(me, '.arm.r'), T, { rx: [[200, 60], [430, 172], [530, 172], [645, 78], [880, 72]] });
-    track(q(me, '.needle'), T, { rx: [[200, -60], [430, -144], [530, -144], [645, -122], [880, -118]] });
-    track(q(me, '.arm.l'), T, { rx: [[200, -20], [450, 60], [645, -50], [880, -44]] }, { blend: true });
-    track(q(me, '.leg.l'), T, { rx: [[200, 8], [450, 34], [645, 30], [880, 28]] });
-    track(q(me, '.leg.r'), T, { rx: [[200, -8], [450, -22], [645, -32], [880, -30]] });
-    track(q(me, '.cape'), T, { rx: [[200, -4], [470, -20], [600, -50], [880, -12]] }, { blend: true });
-    return { hit: 660, end: T };
-  }
-
-  /* ---------- jurus ---------- */
-  function clockFace() {
-    var s = '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#FEF3C7" opacity=".9" stroke="#F59E0B" stroke-width="6"/>', i;
-    for (i = 0; i < 12; i++) s += '<rect x="47.5" y="9" width="5" height="' + (i % 3 ? 7 : 12) + '" fill="#B45309" transform="rotate(' + i * 30 + ' 50 50)"/>';
-    return s + '</svg><i style="height:36%;width:6%;background:#E11D48"></i><i style="height:25%;width:8%;background:#2563EB"></i>';
-  }
-  var MOVES = {
-    angin: function (l, x, y, u, H, c) { slash(l, x - 6, y, '#22D3EE', u * 1.5, -20, 440); slash(l, x + 8, y, '#67E8F9', u * 1.7, 70, 540); slash(l, x, y, '#A5F3FC', u * 1.9, 20, 640); burst(l, x, y, ['#A5F3FC', '#fff'], 8, u, 560); },
-    hujan: function (l, x, y, u, H, c) {
-      for (var i = 0; i < 7; i++) {
-        var e = put(l, 'rain', x + (i - 3) * u * 0.2, y, 9, u * 0.75);
-        e.innerHTML = '<svg viewBox="0 0 10 60" preserveAspectRatio="none"><path d="M3 0h4v42h3L5 60 0 42h3z" fill="' + (i % 2 ? '#F43F5E' : '#3B82F6') + '"/></svg>';
-        play(e, [{ transform: 'translate(-40px,' + (-H) + 'px) rotate(-12deg)', opacity: 0 }, { opacity: 1, offset: 0.3 }, { transform: 'translate(0,0) rotate(-12deg)', opacity: 1, offset: 0.75 }, { transform: 'translate(0,4px) rotate(-12deg)', opacity: 0 }], 380, 400 + [3, 0, 5, 1, 6, 2, 4][i] * 45, 'ease-in');
-      }
-      burst(l, x, y + u * 0.3, ['#3B82F6', '#F43F5E', '#fff'], 10, u, 690);
-    },
-    sinar: function (l, x, y, u, H, c) {
-      var e = put(l, 'beam', x, H / 2, u * 1.15, H);
-      play(e, [{ transform: 'scaleX(0)', opacity: 0 }, { transform: 'scaleX(.15)', opacity: 1, offset: 0.25 }, { transform: 'scaleX(1)', opacity: 1, offset: 0.45 }, { transform: 'scaleX(.9)', opacity: 0.9, offset: 0.7 }, { transform: 'scaleX(0)', opacity: 0 }], 760, 420, 'ease-in-out');
-      for (var i = 0; i < 8; i++) play(put(l, 'bit', x + (i - 3.5) * u * 0.14, y + u * 0.5, 9, 9, i % 2 ? '#FDE047' : '#FB923C'), [{ transform: 'translateY(0) scale(.4)', opacity: 0 }, { opacity: 1, offset: 0.2 }, { transform: 'translateY(' + (-u * 1.5) + 'px) rotate(180deg) scale(1)', opacity: 0 }], 620, 560 + i * 35);
-    },
-    pusaran: function (l, x, y, u, H, c) {
-      var e = put(l, 'dial', x, y, u * 1.9, u * 1.9); e.innerHTML = clockFace();
-      play(e, [{ transform: 'scale(0) rotate(-120deg)', opacity: 0 }, { transform: 'scale(1) rotate(0deg)', opacity: 0.95, offset: 0.38 }, { transform: 'scale(1.05) rotate(20deg)', opacity: 0.95, offset: 0.66 }, { transform: 'scale(0) rotate(200deg)', opacity: 0 }], 900, 260, 'ease-in-out');
-      [].forEach.call(e.querySelectorAll('i'), function (h, i) { h.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(' + (i ? 360 : 1440) + 'deg)' }], { duration: 900, delay: 260, easing: 'ease-in-out', fill: 'both' }); });
-      burst(l, x, y, ['#FDE047', '#E11D48', '#2563EB', '#fff'], 14, u * 1.25, 680);
-    }
-  };
-
   function attack(arena, me, foe, o) {
     if (!me.animate || (calm && calm.matches)) return { hit: 80, end: 300, simple: true };
+    if (o.ok && o.move && window.PWJurus && window.PWJurus.has(o.move)) return window.PWJurus.play(arena, me, foe, o);   // jurus sinematik: penjaga.jurus.js
     var mx = me.offsetLeft + me.offsetWidth / 2, fx = foe.offsetLeft + foe.offsetWidth / 2, fy = foe.offsetTop + foe.offsetHeight * 0.5, u = foe.offsetHeight * 0.5;
-    var l = layer(arena), far = o.ok && o.move && o.move !== 'angin', t;
-    if (far) t = cast(me);
-    else {
-      t = dash(me, Math.max(40, fx - mx - u * 1.02), o.ok);
-      var gy = me.offsetTop + me.offsetHeight * 0.92;
-      for (var i = 0; i < 4; i++) play(put(l, 'bit', mx - 8, gy, 9, 9, '#E2E8F0'), [{ transform: 'translate(0,0) scale(.4)', opacity: 0.9 }, { transform: 'translate(' + (-14 - i * 13) + 'px,' + (-5 - (i % 2) * 11) + 'px) scale(1.3)', opacity: 0 }], 420, 170 + i * 35);
-    }
+    var l = layer(arena), t, gy, i;
+    t = dash(me, Math.max(40, fx - mx - u * 1.02), o.ok);
+    gy = me.offsetTop + me.offsetHeight * 0.92;
+    for (i = 0; i < 4; i++) play(put(l, 'bit', mx - 8, gy, 9, 9, '#E2E8F0'), [{ transform: 'translate(0,0) scale(.4)', opacity: 0.9 }, { transform: 'translate(' + (-14 - i * 13) + 'px,' + (-5 - (i % 2) * 11) + 'px) scale(1.3)', opacity: 0 }], 420, 170 + i * 35);
     if (o.ok) {
-      if (o.move && MOVES[o.move]) MOVES[o.move](l, fx, fy, u, arena.offsetHeight, o.color);
-      else { slash(l, fx - 8, fy, o.color, u * 1.6, 0, 450); burst(l, fx - 10, fy, [o.color, '#FDE047', '#fff'], 8, u * 0.85, t.hit - 10); }
+      slash(l, fx - 8, fy, o.color, u * 1.7, 0, 450); slash(l, fx + 4, fy, '#FDE047', u * 1.2, 62, 500); burst(l, fx - 10, fy, [o.color, '#FDE047', '#fff'], 12, u, t.hit - 10);
       shake(arena, t.hit);
       if (o.kill) {
         track(foe, 620, { x: [[70, 16], [180, 20]] }, { delay: t.hit });
@@ -181,5 +137,5 @@
     }
   }
 
-  window.PWFx = { attack: attack, appear: appear, coins: coins };
+  window.PWFx = { attack: attack, appear: appear, coins: coins, track: track, q: q };
 })();

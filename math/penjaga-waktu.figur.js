@@ -1,7 +1,7 @@
 /*
  * PENJAGA WAKTU · FIGUR BALOK 3D
  * Semua tokoh di sini desain asli untuk game ini, disusun dari balok CSS 3D (tanpa gambar / library).
- *   PWFigur.hero({sex: 'l'|'p', skin, hair, hairC, cloak, needle, hat, back, weapon})
+ *   PWFigur.hero({sex: 'l'|'p', skin, hair, hairC, cloak, needle, hat, back, weapon, suit, aura})
  *   PWFigur.lite(fig, sisi): buang sisi balok yang tak pernah terlihat (2 = simpan sisi kanan, 3 = kiri) supaya ringan
  *   PWFigur.master(1..7) · PWFigur.monster(bab, bos; bab 8 = Raja Kabut) · PWFigur.cloud() · PWFigur.owl()
  *   PWFigur.monster({c: [warna, warna muda], s: ['½', ...]}, bos): Kabut untuk pulau mana pun · PWFigur.make = {cub, group, fig, human}: bahan tokoh baru
@@ -22,7 +22,8 @@
   function cub(w, h, d, c, o) {
     o = o || {};
     var e = div('cub');
-    e.style.cssText = 'width:' + w + 'px;height:' + h + 'px;left:' + (-w / 2) + 'px;top:' + (-h / 2) + 'px;transform:translate3d(' +
+    if (o.mat) { e.classList.add('m-' + o.mat); e.style.color = c; }   // bahan khusus: neon, gal (galaksi), ice, gold
+    e.style.cssText += 'width:' + w + 'px;height:' + h + 'px;left:' + (-w / 2) + 'px;top:' + (-h / 2) + 'px;transform:translate3d(' +
       (o.x || 0) + 'px,' + (o.y || 0) + 'px,' + (o.z || 0) + 'px) rotateX(' + (o.rx || 0) + 'deg) rotateY(' + (o.ry || 0) + 'deg) rotateZ(' + (o.rz || 0) + 'deg)';
     [
       [w, h, 'translateZ(' + d / 2 + 'px)', 0],
@@ -95,7 +96,13 @@
     var head = {
       palu: [cub(7, 78, 7, '#92400E', { y: -26 }), cub(34, 34, 46, c, { y: -76, front: DIAL }), cub(38, 8, 50, shade3(c), { y: -94 })],
       tombak: [cub(6, 88, 6, c, { y: -28 }), cub(38, 6, 7, c, { y: -68 }), cub(6, 30, 6, c, { x: -16, y: -84 }), cub(6, 30, 6, c, { x: 16, y: -84 }), cub(6, 42, 6, '#F8FAFC', { y: -90 })],
-      kristal: [cub(12, 74, 9, c, { y: -34 }), cub(5, 80, 11, '#ECFEFF', { y: -36 }), cub(24, 24, 10, c, { y: -80, rz: 45 }), cub(11, 11, 12, '#ECFEFF', { y: -80, rz: 45 }), cub(12, 12, 8, c, { x: -13, y: -10, rz: 45 }), cub(12, 12, 8, c, { x: 13, y: -10, rz: 45 })]
+      kristal: [cub(12, 74, 9, c, { y: -34 }), cub(5, 80, 11, '#ECFEFF', { y: -36 }), cub(24, 24, 10, c, { y: -80, rz: 45 }), cub(11, 11, 12, '#ECFEFF', { y: -80, rz: 45 }), cub(12, 12, 8, c, { x: -13, y: -10, rz: 45 }), cub(12, 12, 8, c, { x: 13, y: -10, rz: 45 })],
+      katana: [cub(5, 44, 10, '#E2E8F0', { y: -22 }), cub(5, 38, 10, '#F1F5F9', { y: -62, z: 2, rx: -5 }), cub(4, 24, 8, '#FFFFFF', { y: -91, z: 6, rx: -12 }), cub(6, 80, 3, c, { y: -42, z: -5, mat: 'neon' }), cub(24, 5, 24, '#F59E0B', { y: 2 })],
+      kapak: [cub(8, 100, 8, '#78350F', { y: -30 }), cub(6, 40, 26, '#94A3B8', { y: -66, z: 18 }), cub(6, 40, 26, '#94A3B8', { y: -66, z: -18 }), cub(5, 54, 8, c, { y: -66, z: 34, mat: 'neon' }), cub(5, 54, 8, c, { y: -66, z: -34, mat: 'neon' }), cub(11, 16, 14, '#F59E0B', { y: -66 }), cub(8, 18, 8, '#E2E8F0', { y: -90 })],
+      titan: [cub(9, 92, 32, '#64748B', { y: -46 }), cub(11, 78, 12, c, { y: -44, mat: 'neon' }), cub(9, 22, 22, '#94A3B8', { y: -96, rx: 45 }), cub(14, 10, 52, '#F59E0B', { y: 2 }), cub(16, 14, 14, '#DC2626', { y: 2, mat: 'neon' })],
+      sabit: [cub(7, 118, 7, '#1E1B4B', { y: -34 }), cub(6, 16, 36, '#334155', { y: -88, z: 18 }), cub(6, 14, 32, c, { y: -82, z: 46, rx: -28, mat: 'neon' }), cub(6, 11, 26, c, { y: -66, z: 66, rx: -56, mat: 'neon' }), cub(12, 12, 12, '#E9D5FF', { y: -90, rz: 45, mat: 'neon' })],
+      saber: [cub(7, 100, 7, '#FFFFFF', { y: -54, mat: 'neon' }), cub(12, 104, 12, c, { y: -54, mat: 'beam' }), cub(12, 22, 12, '#475569', { y: 10 }), cub(15, 6, 15, '#CBD5E1', { y: -2 })],
+      galaksi: [cub(8, 92, 8, '#4C1D95', { y: -26, mat: 'gal' }), cub(26, 26, 26, '#7C3AED', { y: -88, rz: 45, mat: 'gal' }), cub(12, 12, 30, '#FFFFFF', { y: -88, rz: 45, mat: 'neon' }), group(0, -88, 0, 'orbit', [cub(10, 10, 10, '#67E8F9', { x: 30, mat: 'neon' }), cub(10, 10, 10, '#F472B6', { x: -30, mat: 'neon' }), cub(9, 9, 9, '#FDE047', { z: 30, mat: 'neon' })]), cub(20, 8, 20, '#FDE047', { y: -62, mat: 'gold' })]
     }[kind] || [cub(6, 92, 6, c, { y: -30 }), cub(20, 20, 7, c, { y: -82, rz: 45 })];
     return group(0, 38, 6, 'needle', head.concat(grip), 'rotateX(-28deg) rotateZ(14deg)');
   }
@@ -108,9 +115,24 @@
     if (k === 'sihir') return [cub(92, 6, 84, '#4338CA', { y: -37 }), cub(58, 18, 54, '#4F46E5', { y: -48, front: STAR }), cub(40, 15, 38, '#4F46E5', { y: -64 }), cub(24, 13, 24, '#6366F1', { x: 4, y: -77 }), cub(12, 11, 12, '#FDE047', { x: 9, y: -88 }), cub(60, 5, 56, '#FDE047', { y: -42 })];
     if (k === 'robot') return [cub(70, 24, 64, '#94A3B8', { y: -30 }), cub(54, 9, 5, '#22D3EE', { y: -27, z: 33 }), cub(10, 18, 20, '#64748B', { x: -38, y: -20 }), cub(10, 18, 20, '#64748B', { x: 38, y: -20 }), cub(5, 16, 5, '#475569', { y: -50 }), cub(12, 12, 12, '#F43F5E', { y: -62 })];
     if (k === 'mahkota') return [cub(62, 12, 58, '#F59E0B', { y: -41 })].concat([[-26, 25], [0, 25], [26, 25], [-26, -25], [26, -25]].map(function (p, i) { return cub(12, i === 1 ? 24 : 16, 8, '#FBBF24', { x: p[0], y: i === 1 ? -56 : -52, z: p[1] }); }), [cub(10, 10, 5, '#E11D48', { y: -41, z: 30 }), cub(7, 7, 5, '#2563EB', { x: -20, y: -41, z: 30 }), cub(7, 7, 5, '#2563EB', { x: 20, y: -41, z: 30 })]);
+    function two(f) { return f(-1).concat(f(1)); }
+    if (k === 'ninja') return [cub(66, 20, 62, '#1E293B', { y: -24 }), cub(62, 16, 5, '#1E293B', { y: 17, z: 26 }), cub(68, 8, 64, '#334155', { y: -16 }), cub(30, 11, 4, '#CBD5E1', { y: -17, z: 33, front: '<svg viewBox="0 0 30 11"><path d="M9 2l6 7 6-7" fill="none" stroke="#1E293B" stroke-width="2"/></svg>' }), cub(8, 34, 4, '#DC2626', { x: 14, y: -2, z: -36, rz: -16 }), cub(8, 28, 4, '#B91C1C', { x: 25, y: -6, z: -37, rz: -32 })];
+    if (k === 'viking') return [cub(68, 22, 62, '#94A3B8', { y: -33 }), cub(54, 10, 50, '#CBD5E1', { y: -48 }), cub(70, 7, 64, '#F59E0B', { y: -22 }), cub(8, 30, 5, '#F59E0B', { y: -35, z: 32 }), cub(12, 12, 6, '#38BDF8', { y: -36, z: 35, rz: 45, mat: 'neon' })].concat(two(function (s) { return [cub(18, 15, 15, '#FEF3C7', { x: s * 41, y: -34 }), cub(13, 20, 12, '#FEF9C3', { x: s * 52, y: -47, rz: s * 12 }), cub(8, 16, 8, '#FFFFFF', { x: s * 56, y: -63, rz: s * -6 })]; }));
+    if (k === 'oni') return [cub(68, 9, 64, '#7F1D1D', { y: -19 }), cub(14, 14, 5, '#FDE047', { y: -20, z: 33, rz: 45, mat: 'neon' })].concat(two(function (s) { return [cub(15, 16, 15, '#991B1B', { x: s * 19, y: -35, z: 14, rz: s * 10 }), cub(11, 16, 11, '#DC2626', { x: s * 23, y: -49, z: 14, rz: s * 18 }), cub(7, 15, 7, '#FB923C', { x: s * 29, y: -62, z: 14, rz: s * 28, mat: 'neon' })]; }));
+    if (k === 'halo') return [group(0, -58, 0, 'orbit', [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { var a = i * Math.PI / 4; return cub(22, 6, 8, '#FDE047', { x: Math.sin(a) * 27, z: Math.cos(a) * 27, ry: i * 45, mat: 'neon' }); }))];
+    if (k === 'naga') return [cub(70, 22, 62, '#166534', { y: -32 }), cub(48, 15, 26, '#15803D', { y: -28, z: 40 }), cub(10, 6, 5, '#14532D', { x: -11, y: -31, z: 54 }), cub(10, 6, 5, '#14532D', { x: 11, y: -31, z: 54 }), cub(8, 11, 5, '#FFFFFF', { x: -17, y: -17, z: 50 }), cub(8, 11, 5, '#FFFFFF', { x: 17, y: -17, z: 50 }), cub(12, 18, 12, '#FDE047', { y: -50, z: 18, rx: 20 }), cub(12, 18, 12, '#F59E0B', { y: -52, z: -2 }), cub(12, 16, 12, '#FDE047', { y: -48, z: -22, rx: -20 })].concat(two(function (s) { return [cub(14, 11, 6, '#FDE047', { x: s * 19, y: -39, z: 33, mat: 'neon' }), cub(10, 30, 10, '#FEF3C7', { x: s * 30, y: -54, z: -18, rx: -42, rz: s * 14 })]; }));
+    if (k === 'phoenix') return [cub(66, 8, 62, '#B45309', { y: -22 }), cub(16, 16, 5, '#FDE047', { y: -24, z: 33, rz: 45, mat: 'neon' }), group(0, -30, 0, 'flick', [[0, 26, 22, '#EF4444', 44], [0, 12, 16, '#FB923C', 56], [0, -4, 20, '#F97316', 62], [0, -20, 16, '#FB923C', 48], [0, -32, 14, '#EF4444', 34], [-12, 8, 12, '#FDE047', 30], [12, 8, 12, '#FDE047', 30], [-12, -14, 12, '#FBBF24', 32], [12, -14, 12, '#FBBF24', 32]].map(function (p) { return cub(p[2] * 0.8, p[4], p[2], p[3], { x: p[0], y: -p[4] / 2 + 6, z: p[1], rx: -12, mat: 'neon' }); }))];
+    if (k === 'galaksi') return [cub(66, 14, 62, '#4C1D95', { y: -38, mat: 'gal' })].concat([[-26, 26, 18], [-13, 28, 26], [0, 29, 38], [13, 28, 26], [26, 26, 18], [-26, -24, 18], [0, -26, 26], [26, -24, 18]].map(function (p) { return cub(11, p[2], 9, '#7C3AED', { x: p[0], y: -44 - p[2] / 2, z: p[1], mat: 'gal' }); }), [cub(14, 14, 6, '#67E8F9', { y: -40, z: 33, rz: 45, mat: 'neon' }), group(0, -74, 0, 'orbit', [cub(13, 13, 13, '#F472B6', { x: 46, rz: 45, mat: 'neon' }), cub(10, 10, 10, '#67E8F9', { x: -46, rz: 45, mat: 'neon' }), cub(8, 8, 8, '#FDE047', { z: 46, rz: 45, mat: 'neon' })])]);
     return [];
   }
+  function wings(w, y, cls, list) { return [-1, 1].map(function (s) { return group(s * w / 2, y - 12, -20, 'wing ' + (s < 0 ? 'l' : 'r') + (cls ? ' ' + cls : ''), list.map(function (f) { return cub(f[0], f[1], f[6] || 4, f[2], { x: s * f[3], y: f[4], rz: s * f[5], mat: f[7] }); })); }); }
   function back(k, y, w) {
+    if (k === 'katana') return [-1, 1].reduce(function (a, s) { return a.concat([cub(8, 78, 7, s < 0 ? '#1E293B' : '#7F1D1D', { x: s * 4, y: y + 2, z: -24 - (s + 1) * 4, rz: s * 42 }), cub(20, 6, 12, '#F59E0B', { x: s * 33, y: y - 28, z: -24 - (s + 1) * 4, rz: s * 42 }), cub(8, 26, 8, s < 0 ? '#DC2626' : '#1E293B', { x: s * 43, y: y - 40, z: -24 - (s + 1) * 4, rz: s * 42 })]); }, []);
+    if (k === 'gir') return [group(0, y - 10, -30, 'cog', [cub(74, 74, 7, '#B45309', {}), cub(74, 74, 6, '#D97706', { rz: 45 }), cub(52, 52, 10, '#FBBF24', { rz: 22, mat: 'gold' })].concat([0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { var a = i * Math.PI / 4; return cub(17, 17, 9, '#F59E0B', { x: Math.sin(a) * 51, y: -Math.cos(a) * 51, rz: i * 45 }); })))];
+    if (k === 'kristal') return wings(w, y, '', [[66, 15, '#67E8F9', 36, -30, -40, 5, 'ice'], [60, 14, '#A5F3FC', 35, -10, -20, 5, 'ice'], [48, 13, '#7DD3FC', 29, 8, -2, 5, 'ice'], [34, 12, '#BAE6FD', 21, 23, 16, 5, 'ice'], [13, 13, '#FFFFFF', 64, -52, 45, 6, 'neon']]);
+    if (k === 'iblis') return wings(w, y, 'big', [[74, 9, '#1E1B4B', 38, -34, -38, 8], [9, 58, '#312E81', 64, -30, 20], [10, 62, '#3B0764', 48, -14, 14], [10, 54, '#4C1D95', 33, -2, 8], [52, 40, '#581C87', 36, -18, -26, 3], [34, 30, '#6B21A8', 24, 4, -16, 3], [10, 16, '#F0ABFC', 68, -68, -10, 8, 'neon']]);
+    if (k === 'phoenix') return wings(w, y, 'big', [[76, 16, '#DC2626', 40, -34, -42, 5, 'neon'], [70, 15, '#F97316', 39, -14, -24, 5, 'neon'], [58, 14, '#FB923C', 33, 5, -8, 5, 'neon'], [44, 13, '#FBBF24', 26, 21, 10, 5, 'neon'], [30, 12, '#FDE047', 18, 35, 28, 5, 'neon'], [14, 22, '#FDE047', 68, -62, 30, 6, 'neon']]);
+    if (k === 'galaksi') return [group(0, y - 22, -20, 'cape', [cub(w + 34, 76, 5, '#4C1D95', { y: 38, z: -4, mat: 'gal' }), cub(w + 40, 8, 10, '#FDE047', { y: 2, z: -2, mat: 'gold' })]), group(0, y - 8, -34, 'orbit', [cub(12, 12, 12, '#67E8F9', { x: 60, y: -18, rz: 45, mat: 'neon' }), cub(10, 10, 10, '#F472B6', { x: -60, y: 10, rz: 45, mat: 'neon' })])];
     if (k === 'sayap') return [-1, 1].map(function (s) {
       return group(s * w / 2, y - 12, -20, 'wing ' + (s < 0 ? 'l' : 'r'), [cub(58, 15, 4, '#FFFFFF', { x: s * 30, y: -16, rz: s * -28 }), cub(48, 14, 4, '#E0F2FE', { x: s * 27, y: 1, rz: s * -12 }), cub(34, 13, 4, '#BAE6FD', { x: s * 20, y: 16, rz: s * 6 })]);
     });
@@ -140,14 +162,37 @@
     (s.hat || []).forEach(function (h) { head.push(h); });
     k.push(group(0, headY, 0, 'head', head));
     function arm(side, tool) {
-      return group(side * (w / 2 + 8), bodyY - 18, 0, 'arm ' + (side < 0 ? 'l' : 'r'), [cub(14, 32, 17, s.cloak, { y: 15 }), cub(13, 10, 15, s.skin, { y: 36 }), tool]);
+      return group(side * (w / 2 + 8), bodyY - 18, 0, 'arm ' + (side < 0 ? 'l' : 'r'), [cub(14, 32, 17, s.cloak, { y: 15 }), cub(13, 10, 15, s.skin, { y: 36 })].concat(s.pad ? s.pad(side) : [], [tool]));
     }
     k = k.concat(back(s.back, bodyY, w));
+    if (s.extra) k = k.concat(s.extra(bodyY, w));
     k.push(arm(-1), arm(1, s.tool));
     return k;
   }
 
-  function hero(h) { return fig('hero', human({ skin: h.skin, hair: h.hair, hairC: h.hairC, cloak: h.cloak, hat: hat(h.hat, h.hairC), flat: /sihir|robot|mahkota/.test(h.hat || ''), back: h.back, tool: needle(h.needle, h.weapon), face: h.sex === 'p' ? 'girl' : 'normal', skirt: h.sex === 'p' })); }
+  /* ---------------- outfit dari toko: warna + baju zirah ---------------- */
+  var SUIT = {
+    ninja: { cloak: '#1E293B', trim: '#DC2626', pants: '#0F172A', extra: function (y, w) { return [cub(w + 5, 8, 31, '#DC2626', { y: y + 12 }), cub(10, 24, 5, '#B91C1C', { x: -12, y: y + 25, z: 15, rz: 8 }), cub(8, 50, 4, '#475569', { x: -4, y: y, z: 14, rz: -38 })]; }, pad: function () { return [cub(16, 7, 19, '#DC2626', { y: 27 })]; } },
+    samurai: { cloak: '#991B1B', trim: '#F59E0B', pants: '#450A0A', extra: function (y, w) { return [cub(w + 5, 8, 30, '#1E293B', { y: y - 9 }), cub(w + 5, 8, 30, '#1E293B', { y: y + 3 }), cub(16, 16, 5, '#FBBF24', { y: y - 5, z: 16, rz: 45, mat: 'gold' })].concat([-1, 0, 1].map(function (i) { return cub(16, 24, 6, i ? '#991B1B' : '#1E293B', { x: i * 17, y: y + 28, z: 15 }); })); }, pad: function (s) { return [cub(26, 8, 26, '#991B1B', { x: s * 4, y: -2 }), cub(28, 8, 27, '#1E293B', { x: s * 5, y: 7 }), cub(28, 5, 27, '#F59E0B', { x: s * 5, y: 14 })]; } },
+    knight: { cloak: '#2563EB', trim: '#FBBF24', pants: '#64748B', extra: function (y, w) { return [cub(w + 5, 32, 30, '#CBD5E1', { y: y - 4 }), cub(10, 26, 5, '#FBBF24', { y: y - 4, z: 16, mat: 'gold' }), cub(26, 9, 5, '#FBBF24', { y: y - 8, z: 16, mat: 'gold' })]; }, pad: function (s) { return [cub(26, 16, 27, '#E2E8F0', { x: s * 4, y: 0 }), cub(28, 5, 29, '#FBBF24', { x: s * 4, y: 9 }), cub(17, 14, 19, '#CBD5E1', { y: 26 })]; } },
+    mecha: { cloak: '#334155', trim: '#22D3EE', pants: '#1E293B', extra: function (y, w) { return [cub(w + 7, 24, 32, '#E2E8F0', { y: y - 9 }), cub(18, 18, 6, '#22D3EE', { y: y - 8, z: 17, rz: 45, mat: 'neon' }), cub(10, 4, 5, '#F43F5E', { x: -18, y: y - 14, z: 17, mat: 'neon' }), cub(10, 4, 5, '#F43F5E', { x: 18, y: y - 14, z: 17, mat: 'neon' }), cub(w - 6, 10, 30, '#64748B', { y: y + 18 })]; }, pad: function (s) { return [cub(26, 20, 28, '#E2E8F0', { x: s * 5, y: 0 }), cub(7, 10, 22, '#22D3EE', { x: s * 19, y: 0, mat: 'neon' }), cub(18, 16, 20, '#94A3B8', { y: 26 })]; } },
+    inferno: { cloak: '#7F1D1D', trim: '#FDE047', pants: '#1C1917', extra: function (y, w) { return [cub(w + 5, 34, 30, '#292524', { y: y - 4 }), cub(6, 32, 5, '#FB923C', { x: -9, y: y - 3, z: 16, rz: 22, mat: 'neon' }), cub(6, 30, 5, '#FDE047', { x: 8, y: y - 3, z: 16, rz: -26, mat: 'neon' }), cub(w + 2, 4, 31, '#EF4444', { y: y + 20, mat: 'neon' })]; }, pad: function (s) { return [cub(24, 14, 26, '#292524', { x: s * 4, y: 0 }), cub(9, 20, 9, '#EF4444', { x: s * 12, y: -14, rz: s * 24, mat: 'neon' }), cub(6, 13, 6, '#FDE047', { x: s * 17, y: -27, rz: s * 30, mat: 'neon' }), cub(17, 6, 19, '#FB923C', { y: 27, mat: 'neon' })]; } },
+    galaksi: { cloak: '#312E81', trim: '#F0ABFC', pants: '#1E1B4B', extra: function (y, w) { return [cub(w + 5, 43, 30, '#4C1D95', { y: y - 1, mat: 'gal' }), cub(16, 16, 6, '#67E8F9', { y: y - 6, z: 17, rz: 45, mat: 'neon' }), cub(w + 8, 5, 34, '#FDE047', { y: y + 14, mat: 'gold' })]; }, pad: function (s) { return [cub(26, 14, 27, '#7C3AED', { x: s * 4, y: 0, mat: 'gal' }), cub(10, 10, 10, '#67E8F9', { x: s * 13, y: -13, rz: 45, mat: 'neon' }), cub(17, 8, 19, '#F472B6', { y: 26, mat: 'neon' })]; } }
+  };
+  // aura: lapisan datar di belakang dan di depan badan, digerakkan CSS (hanya transform dan opacity)
+  function aura(f, id) {
+    ['b', 'f'].forEach(function (z) {
+      var a = div('aura a-' + id + ' ' + z), n = z === 'b' ? 11 : 5, i, e;
+      for (i = 0; i < n; i++) { e = document.createElement('i'); e.style.cssText = '--i:' + i + ';--x:' + Math.round(Math.sin(i * 2.4 + (z === 'f' ? 1 : 0)) * 62) + 'px;--d:' + (-(i * 0.37) % 2.4).toFixed(2) + 's;--z:' + (0.7 + (i * 7 % 5) * 0.16).toFixed(2); if (id === 'petir') e.innerHTML = '<svg viewBox="0 0 20 60"><path d="M12 0L3 27h7L5 60 18 22h-7L17 0z" fill="#FEF08A" stroke="#F59E0B" stroke-width="1.5"/></svg>'; a.appendChild(e); }
+      if (z === 'b') f.insertBefore(a, f.querySelector('.rot')); else f.appendChild(a);
+    });
+    return f;
+  }
+
+  function hero(h) {
+    var s = SUIT[h.suit] || {}, f = fig('hero', human({ skin: h.skin, hair: h.hair, hairC: h.hairC, cloak: s.cloak || h.cloak, trim: s.trim, pants: s.pants, extra: s.extra, pad: s.pad, hat: hat(h.hat, h.hairC), flat: /sihir|robot|mahkota|viking|naga|galaksi|ninja/.test(h.hat || ''), back: h.back, tool: needle(h.needle, h.weapon), face: h.sex === 'p' ? 'girl' : 'normal', skirt: h.sex === 'p' && !h.suit }));
+    return h.aura ? aura(f, h.aura) : f;
+  }
 
   function master(n) {
     if (n === 1) return fig('master', human({   // Arun, penjaga fajar: topi lebar + lentera
@@ -222,7 +267,7 @@
 
   function lite(f, side) {
     [].forEach.call(f.querySelectorAll('.cub'), function (c) {
-      if (c.closest('.arm,.leg,.cape,.wing,.flame')) return;
+      if (c.closest('.arm,.leg,.cape,.wing,.flame,.orbit,.cog')) return;   // yang berputar perlu semua sisinya
       var i = [].slice.call(c.children), gone = [1, side === 2 ? 3 : 2];
       if (side !== 2) gone.push(5);
       gone.forEach(function (n) { if (i[n]) i[n].remove(); });

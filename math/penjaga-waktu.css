@@ -90,7 +90,8 @@ body.pw { padding: 12px 12px 32px; background: linear-gradient(180deg, #DBEAFE 0
 .parent-l { display: block; margin: 14px auto 0; border: 0; background: none; text-decoration: underline; font-size: 15px !important; padding: 10px; color: #334155 !important; }
 
 /* ---------- arena ---------- */
-.arena { position: relative; height: 230px; border-radius: 22px; overflow: hidden; background: linear-gradient(#1E1B4B, #4338CA 75%); }
+.cam { position: absolute; inset: 0; }   /* semua yang ikut bergerak bersama kamera jurus */
+.arena { --ah: 230px; position: relative; height: var(--ah); border-radius: 22px; overflow: hidden; background: linear-gradient(#1E1B4B, #4338CA 75%); }
 .dawn { position: absolute; inset: 0; background: linear-gradient(#7DD3FC, #FED7AA 75%); opacity: 0; transition: opacity 1s; }
 .orb { position: absolute; top: 0; width: 42px; height: 42px; transition: transform 1s; }
 .moon { left: 39%; background: #E0E7FF; box-shadow: 10px 10px 0 -2px #C7D2FE inset; } .sun { left: 53%; background: #FDE047; box-shadow: 0 0 0 9px rgba(253, 224, 71, .35); }
@@ -142,7 +143,7 @@ body.pw { padding: 12px 12px 32px; background: linear-gradient(180deg, #DBEAFE 0
 .shop { display: grid; grid-template-columns: 1fr 1.3fr; gap: 16px; align-items: start; }
 .shop-view { position: sticky; top: 12px; display: flex; flex-direction: column; gap: 10px; text-align: center; }
 .shop-view > .stage { height: 300px; border-radius: 18px; background: linear-gradient(#BAE6FD 0 70%, #86C56A 70%); overflow: hidden; } .shop-view > .stage .fig { --s: 1.2; top: 54%; }
-.shop-view .arena { height: 210px; } .shop-view .actor { height: 160px; } .shop-view .actor .fig { --s: .7; }
+.shop-view .actor { height: 160px; } .shop-view .actor .fig { --s: .7; }
 .shop-view .pw-icon { font-size: 92px; line-height: 190px; height: 190px; border-radius: 18px; background: #EEF2FF; }
 .shop h2 { font-size: 20px; } .shop h3 { margin: 12px 0 6px; font-size: 16px; } .shop h3:first-child { margin-top: 0; }
 .shop-view p { font-size: 15px; color: #475569; min-height: 42px; }
@@ -191,7 +192,7 @@ body.pw { padding: 12px 12px 32px; background: linear-gradient(180deg, #DBEAFE 0
   .maker { grid-template-columns: 1fr; } .maker .stage { height: 250px; } .maker .stage .fig { --s: 1.15; }
   .stations { grid-template-columns: 1fr; } .station { display: grid; grid-template-columns: 128px 1fr; align-items: center; text-align: left; } .station .stage { height: 128px; } .station .fig { --s: .58; } .station .twins { --s: .5; }
   .flag { left: auto; right: 10px; top: auto; bottom: 12px; } .vt-btns .chip { padding: 8px 6px; white-space: nowrap; }
-  .arena { height: 178px; } .actor { height: 150px; bottom: 16px; } .actor .fig { --s: .66; } .actor.foe .boss { --s: .74; } .actor.foe .king { --s: .62; } .station.w8 { grid-column: auto; } .station .king { --s: .46; } .pips i.n { width: 16px; height: 16px; font-size: 10px; line-height: 16px; } .pips { gap: 3px; } .gurus { grid-template-columns: repeat(4, 1fr); } .gurus .stage { height: 88px; } .gurus .fig { --s: .42; } .gurus .twins { --s: .36; } .actor.foe .twins { --s: .56; } .ground { height: 36px; } .hill { bottom: 32px; } .orb { width: 32px; height: 32px; } .pop { font-size: 24px; }
+  .arena { --ah: 178px; } .actor { height: 150px; bottom: 16px; } .actor .fig { --s: .66; } .actor.foe .boss { --s: .74; } .actor.foe .king { --s: .62; } .station.w8 { grid-column: auto; } .station .king { --s: .46; } .pips i.n { width: 16px; height: 16px; font-size: 10px; line-height: 16px; } .pips { gap: 3px; } .gurus { grid-template-columns: repeat(4, 1fr); } .gurus .stage { height: 88px; } .gurus .fig { --s: .42; } .gurus .twins { --s: .36; } .actor.foe .twins { --s: .56; } .ground { height: 36px; } .hill { bottom: 32px; } .orb { width: 32px; height: 32px; } .pop { font-size: 24px; }
   .hp, .steps-pw { font-size: 12px; padding: 4px 8px; }
   .q-panel, .q-panel.tabled { grid-template-columns: 1fr; } .ttable { font-size: 16px; } .ttable th, .ttable td { padding: 9px 4px; } .ttable th { font-size: 13px; } .ttable tbody th { padding-left: 8px; } .clock { max-width: 245px; } .q-side { order: -1; display: contents; } .q-head { order: 1; } .q-clock { order: 2; } .q-side > * { order: 3; } .q-side > .q-head { order: 1; }
   .q-text { font-size: 19px; } .card-w { padding: 13px; }

@@ -37,11 +37,11 @@
 
     /* ================= BAB ================= */
     var CH = {
-      6: { say: 'Lompat ke jam pas dulu, lalu sisanya.', t: 'Berapa Lama?', m: 'Sagara, penjaga jam pasir', foe: 'Kabut Pasir', boss: 'Kabut Besar Lupa-Waktu', needle: ['#EA580C', 'Jarum Pasir'], move: ['Badai Pasir!', 'Lompatan Waktu!'],
+      6: { say: 'Lompat ke jam pas dulu, lalu sisanya.', t: 'Berapa Lama?', m: 'Sagara, penjaga jam pasir', foe: 'Kabut Pasir', boss: 'Kabut Besar Lupa-Waktu', needle: ['#EA580C', 'Desert Storm Blade'], move: ['Sandstorm!', 'Time Leap!'],
         small: ['dur6', 'set6', 'unit6'], bossQ: ['dur6', 'end6', 'unit6', 'start6', 'set6'] },
-      7: { say: 'Cari barisnya, lalu kolomnya.', t: 'Jadwal', m: 'Tala, kepala stasiun', foe: 'Kabut Telat', boss: 'Kabut Besar Salah-Jadwal', needle: ['#0D9488', 'Jarum Stasiun'], move: ['Peluit Berangkat!', 'Kereta Kilat!'],
+      7: { say: 'Cari barisnya, lalu kolomnya.', t: 'Jadwal', m: 'Tala, kepala stasiun', foe: 'Kabut Telat', boss: 'Kabut Besar Salah-Jadwal', needle: ['#0D9488', 'Express Blade'], move: ['Full Speed!', 'Express Crash!'],
         small: ['read7', 'act7', 'next7'], bossQ: ['read7', 'dur7', 'next7', 'last7', 'act7'] },
-      8: { king: true, say: 'Kabutku hilang. Terima kasih, Penjaga Waktu!', t: 'Raja Kabut', m: 'Raja Kabut', foe: 'Raja Kabut', boss: 'Raja Kabut', needle: ['#FACC15', 'Jarum Agung'], move: ['Kekuatan Tujuh Guru!', 'Waktu Kembali!'],
+      8: { king: true, say: 'Kabutku hilang. Terima kasih, Penjaga Waktu!', t: 'Raja Kabut', m: 'Raja Kabut', foe: 'Raja Kabut', boss: 'Raja Kabut', needle: ['#FACC15', 'Grand Master Blade'], move: ['Seven Masters!', 'Time Returns!'],
         small: [], bossQ: [], nums: [12, 1, 3, 4, 6, 7, 9, 10] }
     };
     var ERR = { dur: 'menghitung lama waktu', bridge60: 'melewati jam pas (1 jam = 60 menit, bukan 100)', startEnd: 'mencari jam mulai: hitung mundur', unit: 'mengubah satuan waktu', cell: 'baris dan kolom di jadwal', late: 'memilih kereta yang tepat waktu', between: 'jam di antara mulai dan selesai' };

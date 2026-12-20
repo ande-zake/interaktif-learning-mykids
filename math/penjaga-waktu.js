@@ -142,15 +142,15 @@
 
   /* ================= BAB ================= */
   var CH = {
-    1: { say: 'Lihat angka yang sudah dilewati.', t: 'Jarum Pendek', m: 'Arun, penjaga fajar', foe: 'Kabut Lupa', boss: 'Kabut Besar Lupa-Jam', needle: ['#F59E0B', 'Jarum Fajar'], move: ['Sinar Fajar!', 'Tebasan Pagi!'],
+    1: { say: 'Lihat angka yang sudah dilewati.', t: 'Jarum Pendek', m: 'Arun, penjaga fajar', foe: 'Kabut Lupa', boss: 'Kabut Besar Lupa-Jam', needle: ['#F59E0B', 'Sunrise Blade'], move: ['Sunrise Strike!', 'Dawn Slash!'],
       small: ['set1', 'read1', 'between1'], bossQ: ['between1', 'near1', 'set1', 'between1', 'near1'] },
-    2: { say: 'Setiap angka = lompat 5 menit.', t: 'Jarum Panjang', m: 'Gentala, penabuh genta', foe: 'Kabut Hitung', boss: 'Kabut Besar Bongkah-Menit', needle: ['#16A34A', 'Jarum Genta'], move: ['Lompatan Lima!', 'Gema Genta!'],
+    2: { say: 'Setiap angka = lompat 5 menit.', t: 'Jarum Panjang', m: 'Gentala, penabuh genta', foe: 'Kabut Hitung', boss: 'Kabut Besar Bongkah-Menit', needle: ['#16A34A', 'Thunder Bell Blade'], move: ['High Five Smash!', 'Bell Breaker!'],
       small: ['set2', 'read2', 'set2'], bossQ: ['read2', 'set2', 'num2', 'read2', 'set2'] },
-    3: { say: 'Biru dulu, lalu merah.', t: 'Dua Jarum', m: 'Si Kembar Jarum', foe: 'Kabut Tukar', boss: 'Kabut Besar Si Ruwet', needle: ['#DB2777', 'Jarum Kembar'], move: ['Putaran Kembar!', 'Serangan Dua Jarum!'],
+    3: { say: 'Biru dulu, lalu merah.', t: 'Dua Jarum', m: 'Si Kembar Jarum', foe: 'Kabut Tukar', boss: 'Kabut Besar Si Ruwet', needle: ['#DB2777', 'Twin Star Blade'], move: ['Twin Spin!', 'Double Strike!'],
       small: ['read3', 'set3', 'pick3'], bossQ: ['read3', 'set3', 'pick3', 'read3', 'set3'] },
-    4: { say: 'To = menuju. Past = sudah lewat.', t: 'Quarter & Half', m: 'Koki Mochi', foe: 'Kabut Adonan', boss: 'Kabut Besar Setengah-Setengah', needle: ['#F472B6', 'Jarum Mochi'], move: ['Potongan Seperempat!', 'Adonan Terbang!'],
+    4: { say: 'To = menuju. Past = sudah lewat.', t: 'Quarter & Half', m: 'Koki Mochi', foe: 'Kabut Adonan', boss: 'Kabut Besar Setengah-Setengah', needle: ['#F472B6', 'Candy Blade'], move: ['Quarter Cut!', 'Mochi Smash!'],
       small: ['read4', 'set4', 'half4'], bossQ: ['half4', 'set4', 'to4', 'read4', 'match4'] },
-    5: { say: 'Sehari, jarum pendek berputar dua kali.', t: 'a.m. & p.m.', m: 'Surya & Candra', foe: 'Kabut Siang-Malam', boss: 'Kabut Besar Gerhana', needle: ['#6366F1', 'Jarum Candra'], move: ['Cahaya Surya!', 'Sabit Candra!'],
+    5: { say: 'Sehari, jarum pendek berputar dua kali.', t: 'a.m. & p.m.', m: 'Surya & Candra', foe: 'Kabut Siang-Malam', boss: 'Kabut Besar Gerhana', needle: ['#6366F1', 'Moonlight Blade'], move: ['Solar Flash!', 'Crescent Cut!'],
       small: ['side5', 'to24', 'to12'], bossQ: ['same5', 'to24', 'set5', 'to12', 'same5'] }
   };
   var ERR = { hourNext: 'jam yang belum sampai (7:45 dibaca 8:45)', near: 'arti "hampir" dan "lewat sedikit"', minuteNumber: 'angka di jam = kelipatan 5 menit', count5: 'menghitung lompat 5', swap: 'jarum pendek dan panjang tertukar', hour: 'posisi jarum pendek', minute: 'posisi jarum panjang', quarter: 'quarter = 15 menit, half = 30 menit', half: '"setengah delapan" = 7:30 = half past 7', toPast: '"to" = menuju, "past" = sudah lewat', ampm: 'beda a.m. dan p.m.', plus12: 'mengubah ke jam 24 (± 12)', noon: 'jam 12 siang dan 12 malam' };
@@ -387,7 +387,7 @@
     top.appendChild(stage(heroFig()));
     var t = el('div', '', '<b style="font-size:20px">Halo, ' + esc(save.hero.name) + '!</b><p style="font-size:15px">' + (next === KING ? 'Tujuh guru sudah siap. Saatnya menghadapi Raja Kabut!' : next ? 'Ayo belajar dari guru di Bab ' + next + '.' : 'Semua bab selesai! Ulangi untuk bintang dan koin.') + '</p><p class="goal">' + goalText() + '</p>'); t.style.flex = '1';
     var ed = el('button', 'chip', '🎨 Ubah'); ed.addEventListener('click', makerScreen);
-    var sh = el('button', 'chip shop-b', '🛒 Toko'), bx = el('div', 'vt-btns'); sh.addEventListener('click', function () { SND.tap(); shopScreen(); });
+    var sh = el('button', 'chip shop-b', '🛒 Hero Shop'), bx = el('div', 'vt-btns'); sh.addEventListener('click', function () { SND.tap(); shopScreen(); });
     var al = el('button', 'chip', '📖 Album'); al.addEventListener('click', function () { SND.tap(); albumScreen(); });
     bx.appendChild(sh); bx.appendChild(al); bx.appendChild(ed); top.appendChild(t); top.appendChild(bx); v.appendChild(top);
     function claimed(b) { FX.coins(b, coinBtn, 5); SND.buy(); coinLabel(); v.querySelector('.misi').replaceWith(M.panel(claimed)); }
@@ -517,16 +517,16 @@
           jurus = first && (combo >= 2 || kill) ? save.gear.move || '' : '';
         } else {
           miss++; errs[r.tag] = (errs[r.tag] || 0) + 1; save.errs[r.tag] = (save.errs[r.tag] || 0) + 1; store();
-          if (first && combo > 1 && shields) { shields--; note = '<br>🛡️ Perisaimu menjaga ' + combo + ' beruntun!'; } else combo = 0;
+          if (first && combo > 1 && shields) { shields--; note = '<br>🛡️ Combo Shield menjaga ' + combo + ' beruntun!'; } else combo = 0;
         }
-        f = FX.attack(arena, me, foe, { ok: r.ok, kill: kill, move: jurus, color: save.hero.needle, foeColors: F.FOG[c] });
-        if (r.ok) pop(jurus ? moveName(jurus) + '!' : pick(C.move));
-        later(SND.swing, Math.max(0, f.hit - 130));
+        f = FX.attack(arena, me, foe, { ok: r.ok, kill: kill, move: jurus, name: moveName(jurus), tier: I.moveTier(jurus), color: save.hero.needle, foeColors: F.FOG[c] });
+        if (r.ok && !f.ult) pop(jurus ? moveName(jurus) + '!' : pick(C.move));   // jurus sinematik punya nama dan suara sendiri
+        if (!f.ult) later(SND.swing, Math.max(0, f.hit - 130));
         if (r.ok) {
           var got = (first ? 10 : 5) + (first ? Math.min(combo - 1, 5) * 2 : 0);   // jawaban langsung benar 10, setelah belajar dari salah 5, beruntun +2
           slot++; first = true; miss = 0;
           later(function () {
-            var v = earn(got), g = el('div', 'gain', '+' + COIN(v)); SND.hit();
+            var v = earn(got), g = el('div', 'gain', '+' + COIN(v)); if (!f.ult) SND.hit();
             arena.appendChild(g); setTimeout(function () { g.remove(); }, 1250);
             FX.coins(foe, coinBtn, 4); later(function () { SND.coin(); coinLabel(); }, 620);
             if (!kill || king) hud();
@@ -547,7 +547,7 @@
       }
       var hb = null, showAid = function () {};
       if (boss() && !aid && hints > 0) {
-        hb = el('button', 'gong', '🦉 Bisikan Tiko (' + hints + ')');
+        hb = el('button', 'gong', '🦉 Owl Vision (' + hints + ')');
         hb.addEventListener('click', function () { if (lock) return; hints--; showAid(); help(); var t = tiko('💡 ' + HINT[kind]); hb.replaceWith(t); hb = t; SND.tap(); });
       }
       if (q.set) {
@@ -597,7 +597,7 @@
       if (M.ready()) r.appendChild(el('p', 'goal', '🎁 Ada hadiah misi yang bisa diambil di <b>peta</b>!'));
       var todo = ALL.filter(function (x) { return !save.ch[x]; }), go = king ? 0 : c < ALL.length ? c + 1 : todo.length ? todo[0] : KING;
       if (go) btn(go === KING ? '👑 Raja Kabut ➡️' : 'Bab ' + go + ' ➡️', function () { startChapter(go); });
-      btn('🛒 Toko', function () { shopScreen(); }, true); btn('🔁 Ulangi', function () { startChapter(c); }, true); btn('🗺️ Peta', function () { mapScreen(); }, true);
+      btn('🛒 Hero Shop', function () { shopScreen(); }, true); btn('🔁 Ulangi', function () { startChapter(c); }, true); btn('🗺️ Peta', function () { mapScreen(); }, true);
       r.appendChild(bs); game.appendChild(r); M.badges();
     }
     if (king) intro(); else train(0);

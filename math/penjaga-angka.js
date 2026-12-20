@@ -69,7 +69,7 @@
     top.appendChild(stage(I.heroFig()));
     var t = el('div', '', '<b style="font-size:20px">Halo, ' + esc(save.hero.name) + '!</b><p style="font-size:15px">' + (won === LIST.length ? 'Semua pulau sudah bebas dari kabut! Ulangi untuk bintang dan koin.' : 'Bebaskan ' + LIST.length + ' pulau dari kabut. Pilih pulau mana saja.') + '</p><p class="goal">' + I.goalText() + '</p>'); t.style.flex = '1';
     var bx = el('div', 'vt-btns');
-    [['🛒 Toko', function () { I.shopScreen(); }, ' shop-b'], ['📖 Album', function () { screen(); nav(true); game.appendChild(M.album()); }], ['🎨 Ubah', I.makerScreen]].forEach(function (b) {
+    [['🛒 Hero Shop', function () { I.shopScreen(); }, ' shop-b'], ['📖 Album', function () { screen(); nav(true); game.appendChild(M.album()); }], ['🎨 Ubah', I.makerScreen]].forEach(function (b) {
       var c = el('button', 'chip' + (b[2] || ''), b[0]); c.addEventListener('click', function () { SND.tap(); b[1](); }); bx.appendChild(c);
     });
     top.appendChild(t); top.appendChild(bx); v.appendChild(top);
@@ -152,7 +152,7 @@
     return { box: A.box, from: A.foe, light: A.light,
       start: function (slot) { if (!boss || !slot) show(F.monster(T.fog, boss)); },
       hit: function (ok, last, jurus) {
-        var kill = ok && (last || !boss), f = FX.attack(A.box, A.me, A.foe, { ok: ok, kill: kill, move: jurus, color: save.hero.needle, foeColors: T.fog.c });
+        var kill = ok && (last || !boss), f = FX.attack(A.box, A.me, A.foe, { ok: ok, kill: kill, move: jurus, name: I.moveName(jurus), tier: I.moveTier(jurus), color: save.hero.needle, foeColors: T.fog.c });
         if (kill) later(function () { A.foe.classList.remove('enter'); A.foe.innerHTML = ''; A.foe.appendChild(F.lite(F.cloud(false), 2)); FX.appear(A.foe); }, f.gone || f.hit + 60);
         return f;
       } };
@@ -161,7 +161,7 @@
     var T = TH[x.id], A = I.makeArena('pa', W2.scene(T)), c = W2.chest(n); sky(A.box, T); heroIn(A.me); A.foe.appendChild(c);
     return { box: A.box, from: A.foe, light: A.light, start: function () {},
       hit: function (ok, last, jurus, slot) {
-        var f = FX.attack(A.box, A.me, A.foe, { ok: ok, move: jurus, color: save.hero.needle, foeColors: ['#E2E8F0', '#94A3B8'] });
+        var f = FX.attack(A.box, A.me, A.foe, { ok: ok, move: jurus, name: I.moveName(jurus), tier: I.moveTier(jurus), color: save.hero.needle, foeColors: ['#E2E8F0', '#94A3B8'] });
         if (ok) later(function () { var k = c.querySelector('.k' + slot); if (k) k.classList.add('off'); }, f.hit + 40);
         if (last) { later(function () { c.classList.add('open'); SND.buy(); }, f.hit + 520); f.end += 500; }
         return f;
@@ -234,7 +234,7 @@
         if (q.help) tool('🎬 Lihat caranya', function (b) { b.remove(); picture(); });
       } else {
         if (idText) tool('🇮🇩 Terjemahan', function (b) { b.remove(); panel.classList.add('tr'); });
-        if (hints > 0 && q.hint) tool('🦉 Bisikan Tiko (' + hints + ')', function (b) { hints--; b.remove(); zone.insertBefore(tiko('💡 ' + q.hint), zone.firstChild); });
+        if (hints > 0 && q.hint) tool('🦉 Owl Vision (' + hints + ')', function (b) { hints--; b.remove(); zone.insertBefore(tiko('💡 ' + q.hint), zone.firstChild); });
       }
       side.appendChild(tools); side.appendChild(zone); body.appendChild(answers);
 
@@ -247,15 +247,15 @@
           jurus = first && (combo >= 2 || last) ? save.gear.move || '' : '';
         } else {
           miss++; errs[q._key] = (errs[q._key] || 0) + 1; save.errs[q._key] = (save.errs[q._key] || 0) + 1; store();
-          if (first && combo > 1 && shields) { shields--; note = '<br>🛡️ Perisaimu menjaga ' + combo + ' beruntun!'; } else combo = 0;
+          if (first && combo > 1 && shields) { shields--; note = '<br>🛡️ Combo Shield menjaga ' + combo + ' beruntun!'; } else combo = 0;
         }
         var f = S.hit(ok, last, jurus, done), why = q.explainId || q.explain || '';
-        if (ok) pop(jurus && node !== 'bridge' ? I.moveName(jurus) + '!' : node === 'bridge' ? 'Papan terpasang!' : pick(T.move));
-        later(SND.swing, Math.max(0, f.hit - 130));
+        if (ok && !f.ult) pop(jurus && node !== 'bridge' ? I.moveName(jurus) + '!' : node === 'bridge' ? 'Papan terpasang!' : pick(T.move));
+        if (!f.ult) later(SND.swing, Math.max(0, f.hit - 130));
         if (ok) {
           var got = (first ? 10 : 5) + (first ? Math.min(combo - 1, 5) * 2 : 0); slot++; first = true; miss = 0;   // sama dengan Penjaga Waktu
           later(function () {
-            var v = earn(got), g = el('div', 'gain', '+' + COIN(v)); SND.hit(); S.box.appendChild(g); setTimeout(function () { g.remove(); }, 1250);
+            var v = earn(got), g = el('div', 'gain', '+' + COIN(v)); if (!f.ult) SND.hit(); S.box.appendChild(g); setTimeout(function () { g.remove(); }, 1250);
             FX.coins(S.from, coinBtn, 4); later(function () { SND.coin(); I.coinLabel(); }, 620);
             hud(); M.tick({ c: q._isl, first: was, combo: combo, boss: boss && last });
             zone.insertBefore(tiko('<b>Tepat!</b> ' + why, true), zone.firstChild);

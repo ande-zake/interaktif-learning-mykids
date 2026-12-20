@@ -4,7 +4,7 @@
  *   PWInti.load()  → dompet bersama (disimpan di 'math/penjaga-waktu'): hero, coins, owned, gear, pow, sound
  *   PWInti(o)      → alat. o = {save, store, title, story, needles(), more(), begin(), map(), leave()}
  *                    begin = setelah pendekar dipilih, map = buka peta, leave = batalkan yang sedang berjalan
- * Butuh: shared/progress.js, penjaga-waktu.figur.js, penjaga-waktu.fx.js, penjaga-waktu.dunia.js
+ * Butuh: shared/progress.js, penjaga-waktu.figur.js, penjaga-waktu.fx.js, penjaga.suara.js, penjaga.jurus.js, penjaga-waktu.dunia.js
  */
 (function () {
   'use strict';
@@ -66,18 +66,27 @@
   }
 
   /* ================= TOKO ================= */
+  // id lama tidak boleh diganti: dipakai untuk mengingat barang yang sudah dibeli. Kelas barang (RARE dst.) dihitung dari harga.
   var SHOP = {
-    skin: { t: '👒 Skin', groups: [
-      { slot: 'hat', t: 'Topi', items: [['ikat', '🎗️', 'Ikat Kepala Jam', 60], ['kucing', '🐱', 'Telinga Kucing', 90], ['sihir', '🌟', 'Topi Bintang', 130], ['robot', '🤖', 'Helm Robot', 180], ['mahkota', '👑', 'Mahkota Waktu', 300]] },
-      { slot: 'back', t: 'Punggung', items: [['balon', '🎈', 'Balon Jam', 100], ['sayap', '🕊️', 'Sayap Kertas', 180], ['roket', '🚀', 'Ransel Roket', 280]] },
-      { slot: 'weapon', t: 'Bentuk senjata', items: [['palu', '🔨', 'Palu Jam', 120], ['tombak', '🔱', 'Tombak Kembar', 180], ['kristal', '💎', 'Jarum Kristal', 260]] }] },
-    jurus: { t: '⚔️ Jurus', groups: [
-      { slot: 'move', t: 'Keluar saat 2 jawaban beruntun benar, dan saat mengalahkan Kabut', items: [['angin', '🌪️', 'Tebasan Angin', 120], ['hujan', '🌧️', 'Hujan Jarum', 180], ['sinar', '🌅', 'Sinar Fajar', 260], ['pusaran', '🌀', 'Pusaran Waktu', 360]] }] },
-    kuat: { t: '✨ Kekuatan', groups: [
-      { slot: 'pow', t: 'Naik sampai level 3', items: [['hint', '🦉', 'Bisikan Tiko'], ['shield', '🛡️', 'Perisai Beruntun'], ['purse', '💰', 'Kantong Ajaib']] }] }
+    jurus: { t: '💥 Ultimate', groups: [
+      { slot: 'move', t: 'Keluar saat 2 jawaban beruntun langsung benar, dan saat mengalahkan Kabut. Ketuk layar cepat-cepat untuk menambah POWER!', items: [['angin', '🌪️', 'Cyclone Slash', 400], ['hujan', '⚔️', 'Thousand Blades', 700], ['ombak', '🌊', 'Tsunami Break', 1000], ['es', '❄️', 'Frozen Domain', 1300], ['sakura', '🌸', 'Sakura Storm', 1600], ['petir', '⚡', 'Thunder Judgement', 2000], ['sinar', '🌅', 'Sunrise Cannon', 2400], ['pusaran', '⏳', 'Time Breaker', 2800], ['bayangan', '🥷', 'Phantom Strike', 3400], ['api', '🐉', 'Inferno Dragon', 4200], ['meteor', '☄️', 'Meteor Crash', 5000], ['supernova', '🌌', 'Supernova', 7000]] }] },
+    suit: { t: '🥋 Outfit', groups: [
+      { slot: 'suit', t: 'Baju tempur lengkap', items: [['ninja', '🥷', 'Night Ninja', 800], ['samurai', '🎎', 'Crimson Samurai', 1400], ['knight', '🛡️', 'Royal Knight', 1800], ['mecha', '🤖', 'Mecha X-9', 2600], ['inferno', '🌋', 'Inferno Armor', 3600], ['galaksi', '🌌', 'Galaxy Warrior', 5200]] }] },
+    skin: { t: '👑 Head', groups: [
+      { slot: 'hat', t: 'Topi, helm, dan mahkota', items: [['ikat', '🎗️', 'Time Headband', 250], ['kucing', '🐱', 'Shadow Cat', 350], ['sihir', '🌟', 'Star Wizard', 500], ['robot', '🤖', 'Cyber Helm', 700], ['ninja', '🥷', 'Silent Ninja', 900], ['viking', '🪓', 'Storm Viking', 1200], ['mahkota', '👑', 'Crown of Time', 1500], ['oni', '🔥', 'Blaze Horns', 1800], ['halo', '😇', 'Celestial Halo', 2200], ['naga', '🐲', 'Emerald Dragon', 3000], ['phoenix', '🦅', 'Phoenix Flame', 3800], ['galaksi', '🌌', 'Galaxy King', 5000]] }] },
+    back: { t: '🕊️ Back', groups: [
+      { slot: 'back', t: 'Sayap, jubah, dan ransel', items: [['balon', '🎈', 'Sky Balloon', 300], ['sayap', '🕊️', 'Angel Wings', 600], ['roket', '🚀', 'Rocket Booster', 900], ['katana', '⚔️', 'Twin Katana', 1100], ['gir', '⚙️', 'Clockwork Gear', 1500], ['kristal', '💎', 'Crystal Wings', 2400], ['iblis', '🦇', 'Shadow Wings', 3000], ['phoenix', '🔥', 'Phoenix Wings', 4000], ['galaksi', '🌌', 'Galaxy Cape', 4800]] }] },
+    weapon: { t: '⚔️ Weapon', groups: [
+      { slot: 'weapon', t: 'Bentuk senjata. Warnanya mengikuti blade pilihanmu.', items: [['palu', '🔨', 'Thunder Hammer', 400], ['tombak', '🔱', 'Twin Spear', 700], ['kristal', '💎', 'Crystal Blade', 1000], ['katana', '🌙', 'Moonlight Katana', 1300], ['kapak', '🪓', 'Titan Axe', 1700], ['titan', '🗡️', 'Titan Buster', 2200], ['sabit', '🌘', 'Night Scythe', 2800], ['saber', '🔦', 'Plasma Saber', 3600], ['galaksi', '🌌', 'Galaxy Scepter', 4800]] }] },
+    aura: { t: '✨ Aura', groups: [
+      { slot: 'aura', t: 'Energi yang mengelilingi pendekarmu', items: [['sakura', '🌸', 'Sakura Breeze', 1200], ['es', '❄️', 'Frost Aura', 1700], ['petir', '⚡', 'Thunder Aura', 2200], ['api', '🔥', 'Blaze Aura', 2700], ['bayangan', '🌑', 'Shadow Aura', 3200], ['emas', '🌟', 'Golden Power', 4400], ['galaksi', '🌌', 'Galaxy Aura', 6000]] }] },
+    kuat: { t: '🛡️ Power', groups: [
+      { slot: 'pow', t: 'Naik sampai level 3', items: [['hint', '🦉', 'Owl Vision'], ['shield', '🛡️', 'Combo Shield'], ['purse', '💰', 'Golden Purse']] }] }
   };
+  function tier(p) { return p < 1000 ? 'rare' : p < 2200 ? 'epic' : p < 4500 ? 'legend' : 'myth'; }
+  var TIER = { rare: 'RARE', epic: 'EPIC', legend: 'LEGENDARY', myth: 'MYTHIC' };
   var POW = {
-    price: [80, 160, 280],
+    price: [300, 900, 2200],
     hint: function (n) { return n + '× per bab, Tiko memberi petunjuk saat melawan Kabut Besar.'; },
     shield: function (n) { return n + '× per bab, jawaban salah tidak memutus beruntunmu.'; },
     purse: function (n) { return 'Koin yang kamu dapat bertambah ' + n * 10 + '%.'; }
@@ -92,25 +101,30 @@
     return best;
   }
   function goalText() {
-    var b = cheapest(); if (!b) return 'Semua barang di toko sudah kamu miliki! 👑';
+    var b = cheapest(); if (!b) return 'Semua barang di Hero Shop sudah kamu miliki! 👑';
     return save.coins >= b.p ? '🛒 Koinmu cukup untuk <b>' + b.n + '</b>!' : 'Kurang ' + COIN(b.p - save.coins) + ' lagi untuk <b>' + b.n + '</b>.';
   }
 
   function shopScreen(tab, sel) {
     o.leave(); screen(); nav(true); coinLabel();
-    tab = tab || 'skin';
+    tab = tab || 'jurus';
     var S = SHOP[tab], box = el('section', 'card-w'), grid = el('div', 'shop'), view = el('div', 'shop-view'), list = el('div'), cur = null;
     S.groups.forEach(function (g) { g.items.forEach(function (it) { if (!cur || (sel && sel === it[0])) cur = { slot: g.slot, it: it }; }); });
-    box.appendChild(el('h1', '', '🛒 Toko Pendekar'));
+    box.appendChild(el('h1', '', '🛒 Hero Shop'));
     var tabs = el('div', 'tabs');
     Object.keys(SHOP).forEach(function (k) { var b = el('button', 'chip' + (k === tab ? ' on' : ''), SHOP[k].t); b.setAttribute('aria-pressed', k === tab); b.addEventListener('click', function () { SND.tap(); shopScreen(k); }); tabs.appendChild(b); });
     box.appendChild(tabs); grid.appendChild(view); grid.appendChild(list); box.appendChild(grid); game.appendChild(box);
 
     function demo(id) {   // jurus diperagakan langsung
       var A = makeArena('w2', window.PWDunia.scene(2)), busy = false; A.light(0.1); A.me.appendChild(F.lite(heroFig(), 3)); A.foe.appendChild(F.lite(F.monster(1, false), 2)); view.appendChild(A.box);
-      function go() { if (busy || !A.box.isConnected) return; busy = true; SND.swing(); var f = FX.attack(A.box, A.me, A.foe, { ok: true, move: id, color: save.hero.needle, foeColors: F.FOG[1] }); setTimeout(function () { SND.hit(); }, f.hit); setTimeout(function () { busy = false; }, f.end); }
+      function go() {
+        if (busy || !A.box.isConnected) return; busy = true;
+        var f = FX.attack(A.box, A.me, A.foe, { ok: true, move: id, name: moveName(id), tier: moveTier(id), color: save.hero.needle, foeColors: F.FOG[1] });
+        if (!f.ult) { SND.swing(); setTimeout(SND.hit, f.hit); }
+        setTimeout(function () { busy = false; }, f.end + 80);
+      }
       setTimeout(go, 350);
-      var b = el('button', 'chip', '▶️ Lihat lagi'); b.addEventListener('click', go); view.appendChild(b);
+      var b = el('button', 'chip', '▶️ Play again'); b.addEventListener('click', go); view.appendChild(b);
     }
     function show() {
       view.innerHTML = '';
@@ -118,14 +132,15 @@
       if (slot === 'move') demo(id);
       else if (slot === 'pow') view.appendChild(el('div', 'pw-icon', cur.it[1]));
       else { ex[slot] = id; view.appendChild(stage(heroFig(ex))); }
-      view.appendChild(el('h2', '', cur.it[2] + (slot === 'pow' ? ' · level ' + lv(id) : '')));
+      var tr = slot === 'pow' ? '' : tier(cur.it[3]); view.className = 'shop-view s-' + slot + (tr ? ' t-' + tr : ''); if (tr) view.appendChild(el('span', 'tier', TIER[tr]));
+      view.appendChild(el('h2', '', cur.it[2] + (slot === 'pow' ? ' · Lv ' + lv(id) : '')));
       if (slot === 'pow') desc = (lv(id) ? 'Sekarang: ' + POW[id](lv(id)) : '') + (p ? (lv(id) ? '<br>' : '') + 'Level ' + (lv(id) + 1) + ': ' + POW[id](lv(id) + 1) : '');
       if (desc) view.appendChild(el('p', '', desc));
       var b = el('button', 'big-btn' + (have ? ' alt' : ''));
-      if (have) b.innerHTML = on ? 'Lepas' : 'Pakai';
-      else if (!p) { b.innerHTML = 'Level tertinggi 👑'; b.disabled = true; }
-      else if (save.coins < p) { b.innerHTML = 'Kurang ' + COIN(p - save.coins); b.disabled = true; }
-      else b.innerHTML = (slot === 'pow' ? 'Naikkan level · ' : 'Beli · ') + COIN(p);
+      if (have) b.innerHTML = on ? 'Unequip' : 'Equip';
+      else if (!p) { b.innerHTML = 'MAX LEVEL 👑'; b.disabled = true; }
+      else if (save.coins < p) { b.innerHTML = 'Need ' + COIN(p - save.coins) + ' more'; b.disabled = true; }
+      else b.innerHTML = (slot === 'pow' ? 'Upgrade · ' : 'Buy · ') + COIN(p);
       b.addEventListener('click', function () {
         if (have) { save.gear[slot] = on ? '' : id; SND.tap(); }
         else {
@@ -137,6 +152,10 @@
         store(); coinLabel(); show(); goods();
       });
       view.appendChild(b);
+      if (!have && p && save.coins < p) {   // seberapa dekat dengan barang ini
+        var need = Math.ceil((p - save.coins) / 10), bar = el('div', 'misi-bar', '<i></i>'); bar.firstChild.style.transform = 'scaleX(' + (save.coins / p).toFixed(3) + ')'; view.appendChild(bar);
+        view.appendChild(el('p', 'sub', need <= 10 ? 'Sedikit lagi! Sekitar ' + need + ' jawaban benar.' : 'Jawab langsung benar dan beruntun supaya koin cepat terkumpul.'));
+      }
     }
     function goods() {
       list.innerHTML = '';
@@ -144,8 +163,8 @@
         list.appendChild(el('h3', '', g.t));
         var o = el('div', 'goods');
         g.items.forEach(function (it) {
-          var p = price(g.slot, it), tag = g.slot === 'pow' ? 'Lv ' + lv(it[0]) + (p ? ' · ' + COIN(p) : ' 👑') : save.gear[g.slot] === it[0] ? '✔ Dipakai' : owns(g.slot, it[0]) ? 'Milikmu' : COIN(p);
-          var b = el('button', 'good-i' + (cur.it === it ? ' on' : ''), '<span class="ic">' + it[1] + '</span><b>' + it[2] + '</b><span class="tag' + (tag[0] === '✔' ? ' eq' : '') + '">' + tag + '</span>');
+          var p = price(g.slot, it), tag = g.slot === 'pow' ? 'Lv ' + lv(it[0]) + (p ? ' · ' + COIN(p) : ' 👑') : save.gear[g.slot] === it[0] ? '✔ Equipped' : owns(g.slot, it[0]) ? 'Owned' : COIN(p);
+          var rk = g.slot === 'pow' ? '' : tier(it[3]), b = el('button', 'good-i' + (rk ? ' t-' + rk : '') + (cur.it === it ? ' on' : ''), (rk ? '<small class="rk">' + TIER[rk] + '</small>' : '') + '<span class="ic">' + it[1] + '</span><b>' + it[2] + '</b><span class="tag' + (tag[0] === '✔' ? ' eq' : '') + '">' + tag + '</span>');
           b.setAttribute('aria-pressed', cur.it === it);
           b.addEventListener('click', function () { cur = { slot: g.slot, it: it }; SND.tap(); show(); goods(); if (view.getBoundingClientRect().top < 0) view.scrollIntoView({ behavior: 'smooth' }); });
           o.appendChild(b);
@@ -156,13 +175,14 @@
     show(); goods();
   }
   function moveName(id) { var n = ''; SHOP.jurus.groups[0].items.forEach(function (x) { if (x[0] === id) n = x[2]; }); return n; }
+  function moveTier(id) { var n = ''; SHOP.jurus.groups[0].items.forEach(function (x) { if (x[0] === id) n = tier(x[3]); }); return n; }
 
   /* ================= LAYAR: buat pendekar ================= */
   var SKIN = ['#FFDBAC', '#F1C27D', '#D9A066', '#A86B3C', '#6F4424'];
   var HAIRC = ['#3F2A1D', '#1E293B', '#B45309', '#0D9488', '#7C3AED', '#EAB308', '#DB6B97'];
   var CLOAK = ['#0EA5E9', '#DC2626', '#EA580C', '#15803D', '#7C3AED', '#334155', '#DB2777'];
   function needles() {   // warna yang didapat di game ini + warna dari game lain (save.needles)
-    var seen = {}; return [['#94A3B8', 'Jarum Besi']].concat(o.needles(), save.needles || []).filter(function (n) { return seen[n[0]] ? false : (seen[n[0]] = 1); });
+    var seen = {}; return [['#94A3B8', 'Iron Blade']].concat(o.needles(), save.needles || []).filter(function (n) { return seen[n[0]] ? false : (seen[n[0]] = 1); });
   }
 
   function nav(map) { coinBtn.disabled = false; document.getElementById('nav-map').hidden = !map; document.getElementById('nav-menu').hidden = !!map; }
@@ -229,10 +249,10 @@
 
   /* ================= ARENA ================= */
   function makeArena(cls, scene) {
-    var b = el('section', 'arena ' + cls, '<div class="dawn"></div><div class="orb moon"></div><div class="orb sun"></div><div class="cl"></div><div class="cl c2"></div><div class="hill b" style="left:0;width:17%;height:58px"></div><div class="hill" style="left:12%;width:22%;height:32px"></div><div class="hill b" style="right:22%;width:16%;height:26px"></div><div class="hill" style="right:0;width:24%;height:50px"></div><div class="ground"></div>');
-    b.insertBefore(scene, b.lastChild);
+    var b = el('section', 'arena ' + cls, '<div class="cam"><div class="dawn"></div><div class="orb moon"></div><div class="orb sun"></div><div class="cl"></div><div class="cl c2"></div><div class="hill b" style="left:0;width:17%;height:58px"></div><div class="hill" style="left:12%;width:22%;height:32px"></div><div class="hill b" style="right:22%;width:16%;height:26px"></div><div class="hill" style="right:0;width:24%;height:50px"></div><div class="ground"></div></div>'), cam = b.firstChild;   // .cam = semua yang ikut bergerak bersama kamera jurus
+    cam.insertBefore(scene, cam.lastChild);
     var me = el('div', 'actor me stage'), foe = el('div', 'actor foe stage');
-    b.appendChild(me); b.appendChild(foe);
+    cam.appendChild(me); cam.appendChild(foe);
     return { box: b, me: me, foe: foe, light: function (x) {
       b.querySelector('.dawn').style.opacity = x;
       b.querySelector('.moon').style.transform = 'translateY(' + (14 + x * 190) + 'px)';
@@ -244,16 +264,16 @@
   document.getElementById('nav-map').addEventListener('click', function () { o.leave(); try { speechSynthesis.cancel(); } catch (e) { /* abaikan */ } o.map(); });
   coinBtn.addEventListener('click', function () { if (save.hero) { SND.tap(); shopScreen(); } });
   var sb = document.getElementById('nav-sound');
-  function sLabel() { sb.innerHTML = save.sound ? '🔊<span class="lbl"> Suara</span>' : '🔇<span class="lbl"> Senyap</span>'; }
+  function sLabel() { if (window.PWSuara) window.PWSuara.on = save.sound; sb.innerHTML = save.sound ? '🔊<span class="lbl"> Suara</span>' : '🔇<span class="lbl"> Senyap</span>'; }
   sb.addEventListener('click', function () { save.sound = !save.sound; store(); sLabel(); SND.tap(); });
   sLabel();
 
   // game dibuka lagi dari tombol Back, atau dimainkan di tab lain: pakai koin dan pendekar terbaru
   window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
-  window.addEventListener('storage', function () { var n = load(); SHARED.forEach(function (k) { if (n[k] !== undefined) save[k] = n[k]; }); coinLabel(); });
+  window.addEventListener('storage', function () { var n = load(); SHARED.forEach(function (k) { if (n[k] !== undefined) save[k] = n[k]; }); coinLabel(); sLabel(); });
 
   return { el: el, esc: esc, ri: ri, pick: pick, shuffle: shuffle, stage: stage, heroFig: heroFig, coinBtn: coinBtn, coinLabel: coinLabel, COIN: COIN, toast: toast, dropToasts: dropToasts, SND: SND, speak: speak,
-    lv: lv, goalText: goalText, shopScreen: shopScreen, moveName: moveName, nav: nav, screen: screen, startScreen: startScreen, makerScreen: makerScreen, makeArena: makeArena };
+    lv: lv, goalText: goalText, shopScreen: shopScreen, moveName: moveName, moveTier: moveTier, nav: nav, screen: screen, startScreen: startScreen, makerScreen: makerScreen, makeArena: makeArena };
   }
 
   PWInti.load = load; PWInti.WID = WID; PWInti.SHARED = SHARED;

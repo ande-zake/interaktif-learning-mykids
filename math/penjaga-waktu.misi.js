@@ -100,7 +100,7 @@
       ['tiga', '🌱', 'Tiga Hari', 'Berlatih di 3 hari berbeda', function () { return S.days >= 3; }],
       ['sepuluh', '🌳', 'Sepuluh Hari', 'Berlatih di 10 hari berbeda', function () { return S.days >= 10; }],
       ['misi', '🎯', 'Penuntas Misi', 'Selesaikan 3 misi dalam sehari', function () { return S.stat.full > 0; }],
-      ['gaya', '👒', 'Penuh Gaya', 'Punya 4 barang dari toko', function () { return Object.keys(S.owned).length >= 4; }],
+      ['gaya', '👒', 'Penuh Gaya', 'Punya 4 barang dari Hero Shop', function () { return Object.keys(S.owned).length >= 4; }],
       ['guru', '🏯', 'Murid Semua Guru', 'Selesaikan semua ' + U, function () { return A.ALL.every(function (c) { return S.ch[c]; }); }],
       ['bintang', '🌟', 'Langit Berbintang', '3 bintang di semua ' + U, function () { return A.ALL.every(function (c) { return S.ch[c] === 3; }); }],
       ['raja', '👑', 'Penakluk Raja Kabut', 'Kalahkan Raja Kabut', function () { return !!S.ch[A.KING]; }]

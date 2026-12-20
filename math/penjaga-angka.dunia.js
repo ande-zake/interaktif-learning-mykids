@@ -19,7 +19,7 @@
   var TEMA = {
     'math/numbers': {
       name: 'Gunung Bilangan', who: 'Bima, pendaki angka', say: 'Lihat dulu posisinya, baru nilainya.', hi: 'Di gunung ini, setiap langkah ada angkanya. Di bawah permukaan laut, angkanya negatif!',
-      s: ['−5', '100', '0', '×10'], c: ['#5B7A99', '#CBD5E1'], needle: ['#0891B2', 'Jarum Puncak'], move: ['Lompatan Puncak!', 'Longsoran Angka!'], sky: ['#0F1E3D', '#3B5B8C', '#7DD3FC', '#E0F2FE'],
+      s: ['−5', '100', '0', '×10'], c: ['#5B7A99', '#CBD5E1'], needle: ['#0891B2', 'Summit Blade'], move: ['Summit Jump!', 'Avalanche!'], sky: ['#0F1E3D', '#3B5B8C', '#7DD3FC', '#E0F2FE'],
       art: function () {
         var s = '', i, col = ['#57534E', '#64605B', '#78716C', '#8C857F', '#A8A29E', '#F1F5F9', '#FFFFFF'];
         for (i = 0; i < 7; i++) s += R(196 + i * 15, 130 - (i + 1) * 17, 208 - i * 30, 17, col[i]) + R(196 + i * 15, 130 - (i + 1) * 17, 12, 17, 'rgba(15,23,42,.14)');
@@ -35,14 +35,14 @@
     },
     'math/time': {
       name: 'Pulau Waktu', who: 'Si Kembar Jarum', say: 'Biru dulu, lalu merah.', hi: 'Di pulau ini semua kapal berangkat tepat waktu. Yuk, baca jam dan jadwalnya!',
-      s: ['12', '3', '6', '9'], c: ['#D06A9C', '#FBCFE8'], needle: ['#DB2777', 'Jarum Kembar'], move: ['Putaran Kembar!', 'Serangan Dua Jarum!'], sky: ['#2A1745', '#8B3B7A', '#7DD3FC', '#FBCFE8'],
+      s: ['12', '3', '6', '9'], c: ['#D06A9C', '#FBCFE8'], needle: ['#DB2777', 'Twin Star Blade'], move: ['Twin Spin!', 'Double Strike!'], sky: ['#2A1745', '#8B3B7A', '#7DD3FC', '#FBCFE8'],
       art: function () { return D.art(3); }, moving: '<div class="deco cart" style="left:282px;top:80px"></div>',
       teacher: function () { return F.master(3); },
       door: ['penjaga-waktu.html', '🕰️ Pintu ke Penjaga Waktu', 'Game khusus jam: 7 bab dan Raja Kabut. Pendekar dan koinmu sama.']
     },
     'math/fractions': {
       name: 'Pulau Kue', who: 'Lapis, pembagi kue', say: 'Bagi rata dulu, baru hitung potongannya.', hi: 'Semua di sini terbuat dari kue! Syaratnya satu: setiap potongan harus sama besar.',
-      s: ['½', '¼', '%', '⅔'], c: ['#C2703D', '#FED7AA'], needle: ['#BE185D', 'Jarum Stroberi'], move: ['Potongan Rata!', 'Lemparan Kue!'], sky: ['#3B1D2E', '#B4536A', '#FBCFE8', '#FEF9C3'], ground: ['#E9A8C4', '#FBCFE8'],
+      s: ['½', '¼', '%', '⅔'], c: ['#C2703D', '#FED7AA'], needle: ['#BE185D', 'Strawberry Blade'], move: ['Perfect Slice!', 'Cake Cannon!'], sky: ['#3B1D2E', '#B4536A', '#FBCFE8', '#FEF9C3'], ground: ['#E9A8C4', '#FBCFE8'],
       art: function () {
         var s = '', i;
         function drip(x, y, w, c) { var d = ''; for (var j = 0; j * 14 < w; j++) d += R(x + j * 14, y, 10, 8 + (j % 3) * 4, c); return R(x, y - 6, w, 8, c) + d; }
@@ -63,7 +63,7 @@
     },
     'math/add-subtract': {
       name: 'Pelabuhan Hitung', icon: '⚓', who: 'Kapten Dela, penghitung muatan', say: 'Cek lagi dengan kebalikannya.', hi: 'Kapal datang membawa peti, kapal pergi membawa peti. Tugas kita: hitung semuanya dengan tepat!',
-      s: ['+', '−', '=', '?'], c: ['#3B6EA5', '#BAE6FD'], needle: ['#1D4ED8', 'Jarum Jangkar'], move: ['Ombak Tambah!', 'Tarikan Jangkar!'], sky: ['#0B2447', '#2F6690', '#7DD3FC', '#FDE68A'], ground: ['#B58352', '#D6A871'],
+      s: ['+', '−', '=', '?'], c: ['#3B6EA5', '#BAE6FD'], needle: ['#1D4ED8', 'Anchor Blade'], move: ['Wave Crash!', 'Anchor Drop!'], sky: ['#0B2447', '#2F6690', '#7DD3FC', '#FDE68A'], ground: ['#B58352', '#D6A871'],
       art: function () {   // mercusuar, derek, kapal peti + dan −
         function box(x, y, t, c) { return R(x, y, 28, 20, c) + R(x, y, 28, 4, 'rgba(255,255,255,.35)') + T(x + 14, y + 16.5, t, 15, '#fff'); }
         return R(340, 118, 130, 12, '#0EA5E9') + R(340, 118, 130, 3, '#BAE6FD') +
@@ -82,7 +82,7 @@
     },
     'math/multiplication': {
       name: 'Hutan Kelipatan', icon: '🌳', who: 'Rimba, penjaga pohon kali', say: 'Kelipatan itu lompatan yang sama besar.', hi: 'Di hutan ini, setiap dahan punya jumlah buah yang sama. Jadi tidak perlu dihitung satu-satu!',
-      s: ['×', '7', '÷', '8'], c: ['#3F8F5B', '#BBF7D0'], needle: ['#15803D', 'Jarum Rimba'], move: ['Akar Berganda!', 'Badai Daun!'], sky: ['#052E2B', '#1F6F54', '#A7F3D0', '#FEF9C3'], ground: ['#3F8F4F', '#6BBF6F'],
+      s: ['×', '7', '÷', '8'], c: ['#3F8F5B', '#BBF7D0'], needle: ['#15803D', 'Jungle Blade'], move: ['Root Rumble!', 'Leaf Storm!'], sky: ['#052E2B', '#1F6F54', '#A7F3D0', '#FEF9C3'], ground: ['#3F8F4F', '#6BBF6F'],
       art: function () {   // rumah pohon 3 × 4 buah, batu lompat 3 6 9 12
         var s = '', r, c;
         s += R(286, 60, 28, 70, '#7C4A21') + R(286, 60, 8, 70, '#653A18') + R(272, 118, 56, 12, '#653A18');
@@ -101,7 +101,7 @@
     },
     'math/2d-shapes': {
       name: 'Kota Bentuk', icon: '🔷', who: 'Lintang, arsitek cermin', say: 'Hitung sisinya, cari cerminnya.', hi: 'Semua gedung di kota ini dibangun dari bangun datar. Coba cari garis simetrinya!',
-      s: ['▲', '■', '⬟', '⬢'], c: ['#6D5BD0', '#DDD6FE'], needle: ['#7C3AED', 'Jarum Cermin'], move: ['Sudut Tajam!', 'Pantulan Simetri!'], sky: ['#1E1B4B', '#6D5BD0', '#A5B4FC', '#FCE7F3'], ground: ['#8B83B8', '#C4B5FD'],
+      s: ['▲', '■', '⬟', '⬢'], c: ['#6D5BD0', '#DDD6FE'], needle: ['#7C3AED', 'Mirror Blade'], move: ['Sharp Angle!', 'Mirror Strike!'], sky: ['#1E1B4B', '#6D5BD0', '#A5B4FC', '#FCE7F3'], ground: ['#8B83B8', '#C4B5FD'],
       art: function () {   // istana simetris, gedung bangun datar, garis cermin
         function P(pts, c) { return '<polygon points="' + pts + '" fill="' + c + '"/>'; }
         function half(m) { function X(x) { return m ? 600 - x : x; } function B(x, y, w, h, c) { return R(m ? 600 - x - w : x, y, w, h, c); }
@@ -122,7 +122,7 @@
     },
     'math/3d-shapes': {
       name: 'Tambang Kristal', icon: '💎', who: 'Garnet, penambang kubus', say: 'Sisi, rusuk, titik sudut: hitung satu per satu.', hi: 'Kristal di sini berbentuk kubus, prisma, dan limas. Putar di kepalamu, lalu hitung sisinya!',
-      s: ['6', '12', '8', '5'], c: ['#4B7F8C', '#A5F3FC'], needle: ['#0D9488', 'Jarum Kristal Biru'], move: ['Ledakan Kristal!', 'Kubus Jatuh!'], sky: ['#0B1120', '#155E75', '#67E8F9', '#E0E7FF'], ground: ['#64748B', '#94A3B8'],
+      s: ['6', '12', '8', '5'], c: ['#4B7F8C', '#A5F3FC'], needle: ['#0D9488', 'Sapphire Blade'], move: ['Crystal Blast!', 'Cube Drop!'], sky: ['#0B1120', '#155E75', '#67E8F9', '#E0E7FF'], ground: ['#64748B', '#94A3B8'],
       art: function () {   // mulut tambang, kristal kubus, limas, prisma
         function P(pts, c) { return '<polygon points="' + pts + '" fill="' + c + '"/>'; }
         function cube(x, y, a, c) { var d = a * 0.4; return P([x, y, x + a, y, x + a, y + a, x, y + a].join(' '), c[0]) + P([x, y, x + d, y - d, x + a + d, y - d, x + a, y].join(' '), c[1]) + P([x + a, y, x + a + d, y - d, x + a + d, y + a - d, x + a, y + a].join(' '), c[2]); }
@@ -141,7 +141,7 @@
     },
     'math/area-perimeter': {
       name: 'Ladang Petak', icon: '🌾', who: 'Pak Galuh, petani petak', say: 'Luas isinya, keliling tepinya.', hi: 'Ladang ini dibagi menjadi petak persegi. Isinya dihitung dengan luas, pagarnya dengan keliling.',
-      s: ['cm²', 'cm', 'm²', 'm'], c: ['#A3812B', '#FDE68A'], needle: ['#CA8A04', 'Jarum Panen'], move: ['Bajak Petak!', 'Pagar Keliling!'], sky: ['#3B2307', '#A16207', '#7DD3FC', '#FEF3C7'], ground: ['#8A6A2F', '#C9A24A'],
+      s: ['cm²', 'cm', 'm²', 'm'], c: ['#A3812B', '#FDE68A'], needle: ['#CA8A04', 'Harvest Blade'], move: ['Field Breaker!', 'Harvest Slash!'], sky: ['#3B2307', '#A16207', '#7DD3FC', '#FEF3C7'], ground: ['#8A6A2F', '#C9A24A'],
       art: function () {   // papan ladang 5 × 3 petak berpagar, lumbung, kincir
         var s = '', i, j, col = ['#FACC15', '#84CC16', '#EAB308'];
         s += R(230, 34, 118, 74, '#78350F');
@@ -178,7 +178,7 @@
   function theme(isl, n) {
     var t = TEMA[isl.id] || {}, icon = t.icon || isl.icon || isl.emoji || '🏝️', c = t.c || FOGS[n % FOGS.length], name = t.name || 'Pulau ' + isl.title, color = (t.needle || [c[0]])[0];
     return { name: name, t: name, icon: icon, who: t.who || 'Penjaga ' + name, m: t.who || 'Penjaga ' + name, say: t.say || 'Baca soalnya pelan-pelan, lalu bayangkan gambarnya.', hi: t.hi || 'Selamat datang di ' + name + '! Di sini kamu belajar: ' + isl.desc,
-      fog: { c: c, s: t.s || ['?', '1', '2', '3'] }, needle: t.needle || [c[0], 'Jarum ' + isl.title], move: t.move || ['Serangan Tepat!', 'Tebasan Angka!'],
+      fog: { c: c, s: t.s || ['?', '1', '2', '3'] }, needle: t.needle || [c[0], isl.title + ' Blade'], move: t.move || ['Perfect Hit!', 'Number Slash!'],
       sky: t.sky || ['#172554', c[0], '#7DD3FC', c[1]], ground: t.ground, door: t.door, custom: !!t.teacher,
       art: t.art ? t.art() : hut(icon, color), still: t.still || '', moving: t.moving || '<div class="deco bird" style="left:214px;top:14px"></div><div class="deco bird b2" style="left:332px;top:28px"></div>',
       teacher: t.teacher || function () { return guide(icon, color, n); } };

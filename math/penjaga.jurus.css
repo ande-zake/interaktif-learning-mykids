@@ -1,0 +1,70 @@
+/* JURUS SINEMATIK, SKIN KHUSUS, AURA, DAN KELAS BARANG · dipakai Penjaga Waktu dan Penjaga Angka (setelah penjaga-waktu.css) */
+
+/* ---------- jurus sinematik (penjaga.jurus.js) ---------- */
+.ult-cv { position: absolute; left: 0; top: 0; pointer-events: none; }
+.arena.cine { height: calc(var(--ah) + var(--grow, 0px)); margin-bottom: calc(var(--grow, 0px) * -1); z-index: 45; touch-action: manipulation; }
+.arena.cine > .hp, .arena.cine > .steps-pw { opacity: 0; }
+.ult-dim { position: fixed; inset: 0; background: #05010F; opacity: .82; z-index: 44; animation: ultdim 2.9s both; }
+@keyframes ultdim { 0%, 100% { opacity: 0; } 9%, 88% { opacity: .82; } }
+.ult-bars, .ult-flash { position: absolute; inset: 0; pointer-events: none; z-index: 6; overflow: hidden; }
+.ult-bars i { position: absolute; left: 0; right: 0; height: 9%; background: #000; animation: ultbar 2.9s both; } .ult-bars i:first-child { top: 0; --y: -100%; } .ult-bars i:last-child { bottom: 0; --y: 100%; }
+@keyframes ultbar { 0%, 100% { transform: translateY(var(--y)); } 8%, 88% { transform: none; } }
+.ult-flash { background: #fff; opacity: 0; z-index: 5; }
+.ult-cut { position: absolute; left: 0; right: 0; top: 50%; height: 104px; margin-top: -52px; z-index: 7; pointer-events: none; color: #fff; overflow: hidden; clip-path: polygon(0 12%, 100% 0, 100% 88%, 0 100%); background: linear-gradient(100deg, rgba(5, 1, 15, .92) 0 46%, var(--c) 130%); animation: ultcut 1.15s both; }
+@keyframes ultcut { 0%, 12% { opacity: 0; transform: translateX(-100%); } 26% { opacity: 1; transform: translateX(0); } 84% { opacity: 1; transform: translateX(2%); } 100% { opacity: 0; transform: translateX(70%); } }
+.ult-face { position: absolute; left: 0; top: 0; width: 150px; height: 100%; } .ult-face .fig { --s: 1.5; --ry: 24deg; left: 50%; top: 96%; } .ult-face .shadow { display: none; }
+.ult-name { position: absolute; left: 156px; right: 12px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+.ult-name small { white-space: nowrap; font-size: 13px; letter-spacing: 4px; font-weight: bold; color: #FDE68A; }
+.ult-name b { font-size: 34px; line-height: 1.05; font-style: italic; text-transform: uppercase; text-shadow: 0 3px 0 rgba(0, 0, 0, .55); animation: ultname .5s .3s both cubic-bezier(.1, 1.4, .4, 1); } @keyframes ultname { from { transform: translateX(60px) scale(1.7); opacity: 0; } }
+.ult-cut.t-legend .ult-name b { color: #FDE047; } .ult-cut.t-myth .ult-name b { color: #F5D0FE; }
+.ult-tap { position: absolute; left: 50%; bottom: 12%; transform: translateX(-50%); z-index: 8; pointer-events: none; font-size: 21px; font-weight: bold; color: #FDE047; text-shadow: 0 2px 0 #000, 0 0 10px #000; white-space: nowrap; }
+.ult-crit { position: absolute; left: 50%; top: 24%; z-index: 8; pointer-events: none; font-size: 38px; font-weight: bold; font-style: italic; color: #FDE047; text-shadow: 0 3px 0 #B91C1C, 0 0 14px #000; white-space: nowrap; animation: crit 1s both; }
+@keyframes crit { 0% { opacity: 0; transform: translateX(-50%) scale(2.4); } 18% { opacity: 1; transform: translateX(-50%) scale(1) rotate(-4deg); } 75% { opacity: 1; transform: translateX(-50%) rotate(-4deg); } 100% { opacity: 0; transform: translate(-50%, -24px) rotate(-4deg); } }
+.actor.ghost { filter: brightness(.22) sepia(1) hue-rotate(215deg) saturate(5); }
+
+/* ---------- bahan dan gerak skin khusus ---------- */
+.cub.m-neon > i { box-shadow: 0 0 9px currentColor, inset 0 0 0 1px rgba(255, 255, 255, .55); background-image: linear-gradient(rgba(255, 255, 255, .45), rgba(255, 255, 255, 0) 60%) !important; }
+.cub.m-beam > i { opacity: .42; box-shadow: 0 0 16px 3px currentColor; }
+.cub.m-ice > i { opacity: .86; background-image: linear-gradient(135deg, rgba(255, 255, 255, .9) 0 22%, rgba(255, 255, 255, 0) 23% 46%, rgba(255, 255, 255, .5) 47% 58%, rgba(255, 255, 255, 0) 59%) !important; }
+.cub.m-gold > i { background-image: linear-gradient(120deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .85) 48%, rgba(255, 255, 255, 0) 64%) !important; }
+.cub.m-gal > i { background-image: radial-gradient(circle at 22% 28%, #fff 0 1.2px, transparent 2px), radial-gradient(circle at 72% 18%, #A5F3FC 0 1.5px, transparent 2.4px), radial-gradient(circle at 46% 70%, #fff 0 1px, transparent 2px), radial-gradient(circle at 86% 78%, #FBCFE8 0 1.5px, transparent 2.4px), linear-gradient(135deg, #1E1B4B 0%, #6D28D9 45%, #DB2777 78%, #22D3EE 110%) !important; }
+.orbit { animation: orbit 4.5s linear infinite; } @keyframes orbit { to { transform: rotateY(360deg); } }
+.cog { animation: cog 9s linear infinite; } @keyframes cog { to { transform: rotateZ(360deg); } }
+.flick { animation: flick .4s ease-in-out infinite alternate; } @keyframes flick { to { transform: scaleY(1.14) rotateX(-4deg); } }
+.wing.big { animation-duration: 2.2s; }
+
+/* ---------- aura: .b di belakang badan, .f di depan ---------- */
+.aura { position: absolute; left: 0; top: 78px; width: 0; height: 0; pointer-events: none; } .aura.b { transform: translateZ(-110px); } .aura.f { transform: translateZ(90px); }
+.aura i { position: absolute; left: var(--x); bottom: 0; width: 22px; height: 22px; margin-left: -11px; animation: rise 2.4s linear var(--d) infinite; }
+.aura i svg { display: block; width: 100%; height: 100%; }
+@keyframes rise { 0% { transform: translateY(0) scale(0) rotate(45deg); opacity: 0; } 18% { opacity: .95; } 100% { transform: translateY(-190px) scale(var(--z)) rotate(200deg); opacity: 0; } }
+.aura.b::before { content: ''; position: absolute; left: -105px; top: -220px; width: 210px; height: 250px; border-radius: 50%; background: radial-gradient(closest-side, var(--ac), transparent); opacity: .6; animation: glow 1.6s ease-in-out infinite alternate; } @keyframes glow { to { opacity: .95; transform: scale(1.09); } }
+.aura.b::after { content: ''; position: absolute; left: -80px; top: -16px; width: 160px; height: 34px; border-radius: 50%; border: 4px solid var(--ac); opacity: .8; animation: ringout 1.6s ease-out infinite; } @keyframes ringout { from { transform: scale(.4); opacity: .95; } to { transform: scale(1.35); opacity: 0; } }
+.a-api { --ac: #FB923C; } .a-api i { width: 50px; height: 66px; margin-left: -25px; border-radius: 50% 50% 45% 45%; background: radial-gradient(circle at 50% 72%, #FEF08A 0 24%, #FB923C 46%, #EF4444 78%); animation: fireup 1.1s linear var(--d) infinite; }
+@keyframes fireup { 0% { transform: scale(.5); opacity: 0; } 20% { opacity: .9; } 100% { transform: translateY(-150px) scale(.15); opacity: 0; } }
+.a-petir { --ac: #FDE047; } .a-petir i { width: 24px; height: 70px; bottom: calc(20px + var(--i) * 11px); animation: zap 1.5s steps(1) var(--d) infinite; }
+@keyframes zap { 0%, 100% { opacity: 0; } 6% { opacity: 1; transform: scale(var(--z)) rotate(14deg); } 12% { opacity: 0; } 17% { opacity: 1; transform: scale(var(--z)) scaleX(-1) rotate(-20deg); } 23% { opacity: 0; } }
+.a-es { --ac: #7DD3FC; } .a-es i { background: linear-gradient(135deg, #fff, #7DD3FC); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+.a-sakura { --ac: #FBCFE8; } .a-sakura i { width: 17px; height: 12px; background: linear-gradient(#FDF2F8, #F472B6); border-radius: 70% 10% 70% 10%; animation-name: petal; animation-duration: 3.2s; }
+@keyframes petal { 0% { transform: translate(-40px, -195px); opacity: 0; } 15% { opacity: 1; } 60% { transform: translate(26px, -80px) rotate(200deg); } 100% { transform: translate(-14px, 4px) rotate(400deg); opacity: 0; } }
+.a-bayangan { --ac: #6D28D9; } .a-bayangan i { width: 46px; height: 46px; margin-left: -23px; border-radius: 50%; background: radial-gradient(closest-side, rgba(46, 16, 101, .95), rgba(124, 58, 237, .5) 60%, transparent); }
+.a-emas { --ac: #FDE047; } .a-emas i { width: 9px; height: 62px; margin-left: -4px; border-radius: 5px; background: linear-gradient(rgba(254, 240, 138, 0), #FDE047 50%, #fff); animation: gold 1s linear var(--d) infinite; }
+@keyframes gold { 0% { transform: translateY(20px) scaleY(.3); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(-150px) scaleY(1.2); opacity: 0; } }
+.a-galaksi { --ac: #C084FC; } .a-galaksi i { width: 15px; height: 15px; bottom: calc(10px + var(--i) * 15px); border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #67E8F9 35%, #A855F7 75%); animation: swirl 2.4s linear var(--d) infinite; } .a-galaksi i:nth-child(3n) { background: radial-gradient(circle at 35% 35%, #fff, #F9A8D4 40%, #DB2777 80%); }
+@keyframes swirl { 0%, 100% { transform: translateX(-34px) scale(.6); opacity: .5; } 50% { transform: translateX(34px) scale(1.25); opacity: 1; } }
+
+/* ---------- toko: kelas barang dan panggung pamer ---------- */
+.t-rare { --tc: #2563EB; --tb: #DBEAFE; } .t-epic { --tc: #7E22CE; --tb: #F3E8FF; } .t-legend { --tc: #B45309; --tb: #FEF3C7; } .t-myth { --tc: #BE123C; --tb: #FFE4E6; }
+.tier { align-self: center; background: var(--tc); color: #fff; border-radius: 999px; padding: 3px 14px; font-size: 13px; font-weight: bold; letter-spacing: 2px; }
+.good-i[class*="t-"] { border-color: var(--tc); background: linear-gradient(var(--tb), #fff 70%); } .good-i .rk { font-size: 10px; font-weight: bold; letter-spacing: 1px; color: var(--tc); } .good-i.on { outline: 4px solid #1E293B; outline-offset: 1px; }
+.shop-view[class*="t-"] > .stage { background: radial-gradient(circle at 50% 48%, #fff 0, var(--tc) 62%, #0F172A 118%); } .shop-view.t-legend > .stage { background: radial-gradient(circle at 50% 48%, #FEF3C7 0, #B45309 58%, #1C1917 112%); } .shop-view.t-myth > .stage { background: radial-gradient(circle at 50% 48%, #FDF4FF 0, #C026D3 55%, #0F172A 112%); }
+.shop-view > .stage { height: 330px; } .shop-view > .stage .fig { --s: 1.16; top: 58%; } .shop-view > .stage .rot { animation: turn 8s ease-in-out infinite; } .shop-view.s-back > .stage .rot { animation: spin 8s linear infinite; }
+@keyframes turn { 0%, 100% { transform: rotateX(-10deg) rotateY(-38deg); } 50% { transform: rotateX(-10deg) rotateY(48deg); } } @keyframes spin { from { transform: rotateX(-10deg) rotateY(130deg); } to { transform: rotateX(-10deg) rotateY(490deg); } }
+.shop-view .arena { --ah: 270px; } .shop-view .sub { min-height: 0; }
+
+@media (max-width: 720px) {
+  .ult-cut { height: 78px; margin-top: -39px; } .ult-face { width: 92px; } .ult-face .fig { --s: 1.05; } .ult-name { left: 98px; } .ult-name b { font-size: 23px; } .ult-name small { font-size: 10px; letter-spacing: 3px; } .ult-crit { font-size: 27px; }
+  .shop-view .arena { --ah: 230px; } .shop-view > .stage { height: 240px; } .shop-view > .stage .fig { --s: .84; top: 60%; }
+}
+@media (prefers-reduced-motion: reduce) { .orbit, .cog, .flick, .aura i, .aura.b::before, .aura.b::after, .shop-view > .stage .rot { animation: none !important; } }
+@media (max-width: 720px) { .tabs { gap: 6px; } .tabs .chip { padding: 7px 8px; font-size: 13px !important; } }
