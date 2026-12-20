@@ -4,15 +4,19 @@
  * Alur tiap bab: latihan guru → 3 Kabut kecil (dengan bantuan) → 1 Kabut besar (5 soal, tanpa bantuan).
  * Jawaban = serangan. Salah tidak membuat kalah: Tiko menjelaskan, lalu muncul soal serupa.
  * Jarum PENDEK selalu biru, jarum PANJANG selalu merah.
- * Butuh: shared/progress.js, penjaga-waktu.figur.js
+ * Jawaban benar memberi koin. Koin dipakai di toko: skin, jurus, dan kekuatan. Kekuatan membantu belajar, tidak melewatkan soal.
+ * Butuh: shared/progress.js, penjaga-waktu.figur.js, penjaga-waktu.fx.js
  */
 (function () {
   'use strict';
-  var ID = 'math/penjaga-waktu', F = window.PWFigur, P = window.TamanProgress;
+  var ID = 'math/penjaga-waktu', F = window.PWFigur, FX = window.PWFx, P = window.TamanProgress;
   var game = document.getElementById('game');
 
   /* ================= data tersimpan ================= */
-  var save = Object.assign({ hero: null, ch: {}, errs: {}, sound: true }, P.getData(ID));
+  var save = Object.assign({ hero: null, ch: {}, errs: {}, sound: true, coins: null, owned: {}, gear: {}, pow: {} }, P.getData(ID));
+  if (save.coins == null) {   // simpanan sebelum ada koin: hadiah sesuai bintang yang sudah diraih
+    save.coins = 0; [1, 2, 3].forEach(function (c) { if (save.ch[c]) save.coins += 50 + save.ch[c] * 20; });
+  }
   function store() {
     P.setData(ID, save);
     var s = 0; [1, 2, 3].forEach(function (c) { s += save.ch[c] || 0; });
@@ -28,7 +32,11 @@
   function h12(h) { h = ((h % 12) + 12) % 12; return h === 0 ? 12 : h; }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function tm(h, m) { return h12(h) + ':' + pad(m); }
-  function stage(figEl) { var s = el('div', 'stage'); s.appendChild(figEl); return s; }
+  function stage(figEl) { var s = el('div', 'stage'); s.appendChild(F.lite(figEl, 3)); return s; }
+  function heroFig(extra) { return F.hero(Object.assign({}, save.hero, save.gear, extra || {})); }
+  var coinBtn = document.getElementById('nav-coin'), coinN = document.getElementById('coin-n');
+  function coinLabel() { coinN.textContent = save.coins; coinBtn.hidden = !save.hero; }
+  function COIN(n) { return n + ' <span class="coin"></span>'; }
 
   var ctx;
   function tone(notes, type, gap) {
@@ -43,7 +51,7 @@
       });
     } catch (e) { /* tanpa suara */ }
   }
-  var SND = { tap: function () { tone([620]); }, hit: function () { tone([392, 523, 784]); }, block: function () { tone([240, 200], 'sine', 0.14); }, gong: function () { tone([330, 660], 'sine', 0.02); }, win: function () { tone([523, 659, 784, 1047, 1319], 'triangle', 0.13); } };
+  var SND = { swing: function () { tone([180, 320, 520], 'sine', 0.045); }, coin: function () { tone([988, 1319], 'square', 0.07); }, buy: function () { tone([659, 784, 988, 1319], 'triangle', 0.08); }, tap: function () { tone([620]); }, hit: function () { tone([392, 523, 784]); }, block: function () { tone([240, 200], 'sine', 0.14); }, gong: function () { tone([330, 660], 'sine', 0.02); }, win: function () { tone([523, 659, 784, 1047, 1319], 'triangle', 0.13); } };
   function speak(html) {
     try {
       var d = el('div', '', html.replace(/<br>/g, '. ')), u = new SpeechSynthesisUtterance(d.textContent.replace(/(\d+):(\d\d)/g, '$1 lewat $2 menit'));
@@ -140,7 +148,7 @@
       if (o.mode === 'h') set(Math.round((v + d * 0.25) * 4) / 4, true); else if (o.mode === 'm') set(v + d * 5, true); else set(v + d * (e.shiftKey ? 60 : 5), true);
     });
     draw();
-    me = { get: function () { return v; }, set: set, lock: function (ghost) { live = false; drag = null; opt.ghost = ghost; svg.setAttribute('class', 'clock still'); draw(); } };
+    me = { aid: function () { if (o.mode === 'h') o.sector = true; else opt.mins = true; draw(); }, get: function () { return v; }, set: set, lock: function (ghost) { live = false; drag = null; opt.ghost = ghost; svg.setAttribute('class', 'clock still'); draw(); } };
     return me;
   }
 
@@ -264,24 +272,115 @@
     ]
   };
 
+  /* ================= TOKO ================= */
+  var SHOP = {
+    skin: { t: '👒 Skin', groups: [
+      { slot: 'hat', t: 'Topi', items: [['ikat', '🎗️', 'Ikat Kepala Jam', 60], ['kucing', '🐱', 'Telinga Kucing', 90], ['sihir', '🌟', 'Topi Bintang', 130], ['robot', '🤖', 'Helm Robot', 180], ['mahkota', '👑', 'Mahkota Waktu', 300]] },
+      { slot: 'back', t: 'Punggung', items: [['balon', '🎈', 'Balon Jam', 100], ['sayap', '🕊️', 'Sayap Kertas', 180], ['roket', '🚀', 'Ransel Roket', 280]] },
+      { slot: 'weapon', t: 'Bentuk senjata', items: [['palu', '🔨', 'Palu Jam', 120], ['tombak', '🔱', 'Tombak Kembar', 180], ['kristal', '💎', 'Jarum Kristal', 260]] }] },
+    jurus: { t: '⚔️ Jurus', groups: [
+      { slot: 'move', t: 'Keluar saat 2 jawaban beruntun benar, dan saat mengalahkan Kabut', items: [['angin', '🌪️', 'Tebasan Angin', 120], ['hujan', '🌧️', 'Hujan Jarum', 180], ['sinar', '🌅', 'Sinar Fajar', 260], ['pusaran', '🌀', 'Pusaran Waktu', 360]] }] },
+    kuat: { t: '✨ Kekuatan', groups: [
+      { slot: 'pow', t: 'Naik sampai level 3', items: [['hint', '🦉', 'Bisikan Tiko'], ['shield', '🛡️', 'Perisai Beruntun'], ['purse', '💰', 'Kantong Ajaib']] }] }
+  };
+  var POW = {
+    price: [80, 160, 280],
+    hint: function (n) { return n + '× per bab, Tiko memberi petunjuk saat melawan Kabut Besar.'; },
+    shield: function (n) { return n + '× per bab, jawaban salah tidak memutus beruntunmu.'; },
+    purse: function (n) { return 'Koin yang kamu dapat bertambah ' + n * 10 + '%.'; }
+  };
+  function owns(slot, id) { return !!save.owned[slot + ':' + id]; }
+  function lv(id) { return save.pow[id] || 0; }
+  function price(slot, it) { return slot === 'pow' ? POW.price[lv(it[0])] : it[3]; }   // undefined = sudah level 3
+  function each(fn) { Object.keys(SHOP).forEach(function (t) { SHOP[t].groups.forEach(function (g) { g.items.forEach(function (it) { fn(t, g.slot, it); }); }); }); }
+  function cheapest() {   // barang termurah yang belum dimiliki
+    var best = null;
+    each(function (t, slot, it) { var p = price(slot, it); if (p && (slot === 'pow' || !owns(slot, it[0])) && (!best || p < best.p)) best = { t: t, p: p, n: it[2] }; });
+    return best;
+  }
+  function goalText() {
+    var b = cheapest(); if (!b) return 'Semua barang di toko sudah kamu miliki! 👑';
+    return save.coins >= b.p ? '🛒 Koinmu cukup untuk <b>' + b.n + '</b>!' : 'Kurang ' + COIN(b.p - save.coins) + ' lagi untuk <b>' + b.n + '</b>.';
+  }
+
+  function shopScreen(tab, sel) {
+    run++; screen(); nav(true); coinLabel();
+    tab = tab || 'skin';
+    var S = SHOP[tab], box = el('section', 'card-w'), grid = el('div', 'shop'), view = el('div', 'shop-view'), list = el('div'), cur = null;
+    S.groups.forEach(function (g) { g.items.forEach(function (it) { if (!cur || (sel && sel === it[0])) cur = { slot: g.slot, it: it }; }); });
+    box.appendChild(el('h1', '', '🛒 Toko Desa Jam'));
+    var tabs = el('div', 'tabs');
+    Object.keys(SHOP).forEach(function (k) { var b = el('button', 'chip' + (k === tab ? ' on' : ''), SHOP[k].t); b.setAttribute('aria-pressed', k === tab); b.addEventListener('click', function () { SND.tap(); shopScreen(k); }); tabs.appendChild(b); });
+    box.appendChild(tabs); grid.appendChild(view); grid.appendChild(list); box.appendChild(grid); game.appendChild(box);
+
+    function demo(id) {   // jurus diperagakan langsung
+      var A = makeArena(), busy = false; A.light(0.1); A.me.appendChild(F.lite(heroFig(), 3)); A.foe.appendChild(F.lite(F.monster(1, false), 2)); view.appendChild(A.box);
+      function go() { if (busy || !A.box.isConnected) return; busy = true; SND.swing(); var f = FX.attack(A.box, A.me, A.foe, { ok: true, move: id, color: save.hero.needle, foeColors: F.FOG[1] }); setTimeout(function () { SND.hit(); }, f.hit); setTimeout(function () { busy = false; }, f.end); }
+      setTimeout(go, 350);
+      var b = el('button', 'chip', '▶️ Lihat lagi'); b.addEventListener('click', go); view.appendChild(b);
+    }
+    function show() {
+      view.innerHTML = '';
+      var slot = cur.slot, id = cur.it[0], p = price(slot, cur.it), have = slot !== 'pow' && owns(slot, id), on = save.gear[slot] === id, ex = {}, desc = '';
+      if (slot === 'move') demo(id);
+      else if (slot === 'pow') view.appendChild(el('div', 'pw-icon', cur.it[1]));
+      else { ex[slot] = id; view.appendChild(stage(heroFig(ex))); }
+      view.appendChild(el('h2', '', cur.it[2] + (slot === 'pow' ? ' · level ' + lv(id) : '')));
+      if (slot === 'pow') desc = (lv(id) ? 'Sekarang: ' + POW[id](lv(id)) : '') + (p ? (lv(id) ? '<br>' : '') + 'Level ' + (lv(id) + 1) + ': ' + POW[id](lv(id) + 1) : '');
+      if (desc) view.appendChild(el('p', '', desc));
+      var b = el('button', 'big-btn' + (have ? ' alt' : ''));
+      if (have) b.innerHTML = on ? 'Lepas' : 'Pakai';
+      else if (!p) { b.innerHTML = 'Level tertinggi 👑'; b.disabled = true; }
+      else if (save.coins < p) { b.innerHTML = 'Kurang ' + COIN(p - save.coins); b.disabled = true; }
+      else b.innerHTML = (slot === 'pow' ? 'Naikkan level · ' : 'Beli · ') + COIN(p);
+      b.addEventListener('click', function () {
+        if (have) { save.gear[slot] = on ? '' : id; SND.tap(); }
+        else {
+          if (save.coins < p) return;
+          save.coins -= p;
+          if (slot === 'pow') save.pow[id] = lv(id) + 1; else { save.owned[slot + ':' + id] = 1; save.gear[slot] = id; }
+          SND.buy();
+        }
+        store(); coinLabel(); show(); goods();
+      });
+      view.appendChild(b);
+    }
+    function goods() {
+      list.innerHTML = '';
+      S.groups.forEach(function (g) {
+        list.appendChild(el('h3', '', g.t));
+        var o = el('div', 'goods');
+        g.items.forEach(function (it) {
+          var p = price(g.slot, it), tag = g.slot === 'pow' ? 'Lv ' + lv(it[0]) + (p ? ' · ' + COIN(p) : ' 👑') : save.gear[g.slot] === it[0] ? '✔ Dipakai' : owns(g.slot, it[0]) ? 'Milikmu' : COIN(p);
+          var b = el('button', 'good-i' + (cur.it === it ? ' on' : ''), '<span class="ic">' + it[1] + '</span><b>' + it[2] + '</b><span class="tag' + (tag[0] === '✔' ? ' eq' : '') + '">' + tag + '</span>');
+          b.setAttribute('aria-pressed', cur.it === it);
+          b.addEventListener('click', function () { cur = { slot: g.slot, it: it }; SND.tap(); show(); goods(); if (view.getBoundingClientRect().top < 0) view.scrollIntoView({ behavior: 'smooth' }); });
+          o.appendChild(b);
+        });
+        list.appendChild(o);
+      });
+    }
+    show(); goods();
+  }
+
   /* ================= LAYAR: buat pendekar ================= */
   var SKIN = ['#FFDBAC', '#F1C27D', '#D9A066', '#A86B3C', '#6F4424'];
   var HAIRC = ['#3F2A1D', '#1E293B', '#B45309', '#0D9488', '#7C3AED', '#EAB308', '#DB6B97'];
   var CLOAK = ['#0EA5E9', '#DC2626', '#EA580C', '#15803D', '#7C3AED', '#334155', '#DB2777'];
   function needles() { var n = [['#94A3B8', 'Jarum Besi']]; [1, 2, 3].forEach(function (c) { if (save.ch[c]) n.push(CH[c].needle); }); return n; }
 
-  function nav(map) { document.getElementById('nav-map').hidden = !map; document.getElementById('nav-menu').hidden = !!map; }
+  function nav(map) { coinBtn.disabled = false; document.getElementById('nav-map').hidden = !map; document.getElementById('nav-menu').hidden = !!map; }
   function screen() { game.innerHTML = ''; window.scrollTo(0, 0); }
 
   function makerScreen() {
-    screen(); nav(!!save.hero);
+    screen(); nav(!!save.hero); coinLabel();
     var h = Object.assign({ name: '', sex: 'l', skin: SKIN[1], hair: 'pendek', hairC: HAIRC[0], cloak: CLOAK[0], needle: '#94A3B8' }, save.hero || {});
     var box = el('section', 'card-w'), grid = el('div', 'maker'), view = el('div', 'stage'), side = el('div');
     box.appendChild(el('h1', '', '🕰️ Penjaga Waktu'));
     box.appendChild(el('p', '', 'Kabut mengacaukan semua jam di Desa Jam! Buat pendekarmu, lalu selamatkan waktunya.')).style.margin = '6px 0 12px';
     grid.appendChild(view); grid.appendChild(side); box.appendChild(grid); game.appendChild(box);
     var ry = 22, down = null;
-    function draw() { view.innerHTML = ''; var f = F.hero(h); f.style.setProperty('--ry', ry + 'deg'); view.appendChild(f); }
+    function draw() { view.innerHTML = ''; var f = F.hero(Object.assign({}, h, save.gear)); f.style.setProperty('--ry', ry + 'deg'); view.appendChild(f); }
     view.addEventListener('pointerdown', function (e) { down = [e.clientX, ry]; });
     window.addEventListener('pointermove', function (e) { if (down && view.isConnected) { ry = down[1] + (e.clientX - down[0]) * 0.8; view.firstChild.style.setProperty('--ry', ry + 'deg'); } });
     window.addEventListener('pointerup', function () { down = null; });
@@ -306,7 +405,7 @@
     });
     row('Rambut', 'hair', [['pendek', 'Pendek'], ['jabrik', 'Jabrik'], ['bob', 'Bob'], ['panjang', 'Panjang'], ['kuncir', 'Kuncir'], ['dua', 'Kuncir dua'], ['kepang', 'Kepang']], false, function () { hairPicked = true; });
     row('Warna rambut', 'hairC', HAIRC, true); row('Warna kulit', 'skin', SKIN, true); row('Warna jubah', 'cloak', CLOAK, true);
-    row('Senjata jarum jam' + (needles().length < 4 ? ' (menangkan bab untuk warna baru)' : ''), 'needle', needles(), true);
+    row('Warna senjata' + (needles().length < 4 ? ' (menangkan bab untuk warna baru)' : ''), 'needle', needles(), true);
     var go = el('button', 'big-btn', save.hero ? '✔️ Simpan' : '🗡️ Mulai petualangan'); go.style.marginTop = '16px';
     go.addEventListener('click', function () { h.name = inp.value.trim() || 'Pendekar'; save.hero = h; store(); SND.hit(); mapScreen(); });
     side.appendChild(go);
@@ -315,12 +414,13 @@
 
   /* ================= LAYAR: peta ================= */
   function mapScreen() {
-    screen(); nav(false);
+    screen(); nav(false); coinLabel();
     var v = el('section', 'village'), top = el('div', 'village-top'), next = [1, 2, 3].filter(function (c) { return !save.ch[c]; })[0];
-    top.appendChild(stage(F.hero(save.hero)));
-    var t = el('div', '', '<b style="font-size:20px">Halo, ' + esc(save.hero.name) + '!</b><p style="font-size:15px">' + (next ? 'Ayo belajar dari guru di Bab ' + next + '.' : 'Tiga bab selesai! Ulangi untuk mengumpulkan semua bintang.') + '</p>'); t.style.flex = '1';
+    top.appendChild(stage(heroFig()));
+    var t = el('div', '', '<b style="font-size:20px">Halo, ' + esc(save.hero.name) + '!</b><p style="font-size:15px">' + (next ? 'Ayo belajar dari guru di Bab ' + next + '.' : 'Tiga bab selesai! Ulangi untuk bintang dan koin.') + '</p><p class="goal">' + goalText() + '</p>'); t.style.flex = '1';
     var ed = el('button', 'chip', '🎨 Ubah'); ed.addEventListener('click', makerScreen);
-    top.appendChild(t); top.appendChild(ed); v.appendChild(top);
+    var sh = el('button', 'chip shop-b', '🛒 Toko'), bx = el('div', 'vt-btns'); sh.addEventListener('click', function () { SND.tap(); shopScreen(); });
+    bx.appendChild(sh); bx.appendChild(ed); top.appendChild(t); top.appendChild(bx); v.appendChild(top);
     var g = el('div', 'stations');
     [1, 2, 3].forEach(function (c) {
       var s = save.ch[c] || 0, b = el('button', 'station' + (c === next ? ' next' : ''));
@@ -337,21 +437,35 @@
 
   /* ================= LAYAR: pertarungan ================= */
   var run = 0;   // pengaman: batalkan timer bila pemain keluar dari bab
+  function makeArena() {
+    var b = el('section', 'arena', '<div class="dawn"></div><div class="orb moon"></div><div class="orb sun"></div><div class="hill b" style="left:0;width:17%;height:58px"></div><div class="hill" style="left:12%;width:22%;height:32px"></div><div class="hill b" style="right:22%;width:16%;height:26px"></div><div class="hill" style="right:0;width:24%;height:50px"></div><div class="ground"></div>');
+    var me = el('div', 'actor me stage'), foe = el('div', 'actor foe stage');
+    b.appendChild(me); b.appendChild(foe);
+    return { box: b, me: me, foe: foe, light: function (x) {
+      b.querySelector('.dawn').style.opacity = x;
+      b.querySelector('.moon').style.transform = 'translateY(' + (14 + x * 190) + 'px)';
+      b.querySelector('.sun').style.transform = 'translateY(' + (205 - x * 190) + 'px)';
+    } };
+  }
+  var HINT = {
+    set1: 'Jarum pendek tepat di angka jamnya.', read1: 'Ikuti jarum biru sampai ke ujungnya.', between1: 'Cari angka terakhir yang <b>sudah dilewati</b> jarum biru.',
+    near1: '<b>Hampir</b> = belum sampai. <b>Lewat sedikit</b> = baru saja melewati.', set2: 'Angka di jam <b>× 5</b> = menit.', read2: 'Angka di jam <b>× 5</b> = menit.', num2: 'Angka di jam <b>× 5</b> = menit. Hitung lompat 5.',
+    read3: '<b>Biru dulu</b>: angka yang sudah dilewati. Lalu <b>merah</b>: angka × 5.', set3: 'Putar <b>merah</b> ke menitnya dulu, lalu <b>biru</b> ke jamnya.', pick3: 'Cek jarum <b>merah</b> dulu, lalu lihat biru sudah melewati angka berapa.'
+  };
   function startChapter(c) {
     var my = ++run, C = CH[c], slots = C.small.concat(C.bossQ), slot = 0, first = true, miss = 0, clean = 0, errs = {}, used = {};
-    screen(); nav(true);
-    var arena = el('section', 'arena', '<div class="dawn"></div><div class="orb moon"></div><div class="orb sun"></div><div class="hill b" style="left:0;width:17%;height:58px"></div><div class="hill" style="left:12%;width:22%;height:32px"></div><div class="hill b" style="right:22%;width:16%;height:26px"></div><div class="hill" style="right:0;width:24%;height:50px"></div><div class="ground"></div>');
-    var me = el('div', 'actor me stage'), foe = el('div', 'actor foe stage'), hp = el('div', 'hp'), step = el('div', 'steps-pw');
-    me.appendChild(F.hero(save.hero)); arena.appendChild(me); arena.appendChild(foe); arena.appendChild(hp); arena.appendChild(step);
+    var combo = 0, best = 0, earned = 0, hints = lv('hint'), shields = lv('shield');
+    screen(); nav(true); coinLabel(); coinBtn.disabled = true;
+    var A = makeArena(), arena = A.box, me = A.me, foe = A.foe, light = A.light, hp = el('div', 'hp'), step = el('div', 'steps-pw'), owl = stage(F.owl());
+    me.appendChild(F.lite(heroFig(), 3)); arena.appendChild(hp); arena.appendChild(step);
     var panel = el('section', 'card-w'); panel.style.marginTop = '14px';
     game.appendChild(arena); game.appendChild(panel);
 
     function later(fn, ms) { setTimeout(function () { if (my === run) fn(); }, ms); }
-    function light(x) { arena.querySelector('.dawn').style.opacity = x; arena.querySelector('.moon').style.top = 14 + x * 190 + 'px'; arena.querySelector('.sun').style.top = 205 - x * 190 + 'px'; }
     function pop(t) { var p = el('div', 'pop', t); arena.appendChild(p); setTimeout(function () { p.remove(); }, 1150); }
-    function anim(n, k) { n.classList.remove('strike', 'hit', 'guard', 'enter', 'poof'); void n.offsetWidth; if (k) n.classList.add(k); }
-    function foeShow(f) { foe.innerHTML = ''; foe.appendChild(f); anim(foe, 'enter'); }
-    function tiko(html, good) { var b = el('div', 'tiko' + (good ? ' good' : '')); b.appendChild(stage(F.owl())); b.appendChild(el('div', '', html)); b.setAttribute('role', 'status'); return b; }
+    function foeShow(f) { foe.innerHTML = ''; foe.appendChild(F.lite(f, 2)); foe.classList.remove('enter'); void foe.offsetWidth; foe.classList.add('enter'); }
+    function earn(n) { var v = Math.round(n * (1 + lv('purse') / 10)); save.coins += v; earned += v; store(); return v; }
+    function tiko(html, good) { var b = el('div', 'tiko' + (good ? ' good' : '')); b.appendChild(owl); b.appendChild(el('div', '', html)); b.setAttribute('role', 'status'); return b; }
     function head(q) {
       var d = el('div', 'q-head', '<div class="q-text">' + q.text + ' </div>' + (q.en ? '<div class="q-en">🇬🇧 ' + q.en + '</div>' : ''));
       var s = el('button', 'spk', '🔊'); s.setAttribute('aria-label', 'Bacakan'); s.addEventListener('click', function () { speak(q.text); });
@@ -395,6 +509,7 @@
       for (var i = 0; i < max; i++) p += '<i class="' + (i < left ? '' : 'off') + '"></i>';
       hp.hidden = false; hp.innerHTML = (boss() ? C.boss : C.foe) + '<div class="pips">' + p + '</div>';
       step.textContent = boss() ? miss >= 2 ? 'Kabut Besar · Tiko membantu' : 'Kabut Besar · tanpa bantuan' : 'Kabut ' + (slot + 1) + ' dari 3';
+      if (combo > 1) step.innerHTML += '<br>🔥 ' + combo + ' beruntun' + (shields ? ' 🛡️' : '');
       light(slot / 8);
     }
     function next() {
@@ -411,34 +526,57 @@
       function answer(r, reveal) {
         if (lock) return; lock = true;
         reveal();
+        if (hb) hb.remove();
+        var kill = r.ok && (slot < 3 || slot === 7), done = slot, note = '', jurus = '', f;
         if (r.ok) {
-          if (first) clean++;
-          SND.hit(); anim(me, 'strike'); pop(pick(C.move));
-          slot++; first = true; miss = 0;
-          var kill = slot <= 3 || slot === 8;
-          anim(foe, kill ? 'poof' : 'hit');
-          if (kill) later(function () { anim(foe); foe.innerHTML = ''; foe.appendChild(F.cloud()); light(slot / 8); }, 1200); else { hud(); }
-          L.side.appendChild(tiko(q.good, true));
-          more(slot === 8 ? 'Lihat hadiah 🎁' : slot === 3 ? 'Kabut Besar datang! ➡️' : 'Lanjut ➡️', kill ? 1250 : 800);
+          if (first) { clean++; combo++; best = Math.max(best, combo); }
+          jurus = first && (combo >= 2 || kill) ? save.gear.move || '' : '';
         } else {
-          first = false; miss++; errs[r.tag] = (errs[r.tag] || 0) + 1; save.errs[r.tag] = (save.errs[r.tag] || 0) + 1; store();
-          SND.block(); anim(me, 'strike'); anim(foe, 'guard'); pop('Ditangkis!');
-          L.side.appendChild(tiko(r.why));
-          more('Coba soal serupa 💪', 500);
+          miss++; errs[r.tag] = (errs[r.tag] || 0) + 1; save.errs[r.tag] = (save.errs[r.tag] || 0) + 1; store();
+          if (first && combo > 1 && shields) { shields--; note = '<br>🛡️ Perisaimu menjaga ' + combo + ' beruntun!'; } else combo = 0;
+        }
+        f = FX.attack(arena, me, foe, { ok: r.ok, kill: kill, move: jurus, color: save.hero.needle, foeColors: F.FOG[c] });
+        if (r.ok) pop(jurus ? moveName(jurus) + '!' : pick(C.move));
+        later(SND.swing, Math.max(0, f.hit - 130));
+        if (r.ok) {
+          var got = (first ? 10 : 5) + (first ? Math.min(combo - 1, 5) * 2 : 0);   // jawaban langsung benar 10, setelah belajar dari salah 5, beruntun +2
+          slot++; first = true; miss = 0;
+          later(function () {
+            var v = earn(got), g = el('div', 'gain', '+' + COIN(v)); SND.hit();
+            arena.appendChild(g); setTimeout(function () { g.remove(); }, 1250);
+            FX.coins(foe, coinBtn, 4); later(function () { SND.coin(); coinLabel(); }, 620);
+            if (!kill) hud();
+            L.side.appendChild(tiko(q.good, true));
+          }, f.hit + 20);
+          if (kill) later(function () { foe.classList.remove('enter'); foe.innerHTML = ''; foe.appendChild(F.lite(F.cloud(), 2)); FX.appear(foe); light(slot / 8); }, f.gone || f.hit + 60);
+          more(done === 7 ? 'Lihat hadiah 🎁' : done === 2 ? 'Kabut Besar datang! ➡️' : 'Lanjut ➡️', f.end);
+        } else {
+          first = false;
+          later(function () { SND.block(); pop('Ditangkis!'); L.side.appendChild(tiko(r.why + note)); }, f.hit + 20);
+          more('Coba soal serupa 💪', f.end);
         }
       }
       function more(t, ms) {
         later(function () { var b = el('button', 'big-btn alt', t); b.addEventListener('click', next); L.side.appendChild(b); b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, ms);
       }
+      var hb = null, showAid = function () {};
+      if (boss() && !aid && hints > 0) {
+        hb = el('button', 'gong', '🦉 Bisikan Tiko (' + hints + ')');
+        hb.addEventListener('click', function () { if (lock) return; hints--; showAid(); var t = tiko('💡 ' + HINT[kind]); hb.replaceWith(t); hb = t; SND.tap(); });
+      }
       if (q.set) {
         var atk = el('button', 'big-btn', '⚔️ Serang!'); atk.disabled = true;
         K = Clock(L.clock, { mode: q.set, value: q.start, mins: q.mins || (q.set === 'm' && aid), sector: q.set === 'h' && aid, onChange: function () { atk.disabled = lock; } });
+        showAid = function () { K.aid(); };
         var gb = q.gong ? gongBtn(function () { return K; }) : null;
         if (gb) L.side.appendChild(gb);
         atk.addEventListener('click', function () { var r = q.check(K.get()); answer(r, function () { K.lock(r.ok ? null : q.reveal); atk.remove(); if (gb) gb.remove(); }); });
         L.side.appendChild(atk);
       } else {
-        if (q.clock) L.clock.innerHTML = pic(q.clock.h, q.clock.m, q.clock);
+        if (q.clock) {
+          L.clock.innerHTML = pic(q.clock.h, q.clock.m, q.clock);
+          showAid = function () { L.clock.innerHTML = pic(q.clock.h, q.clock.m, q.clock.m == null ? { sector: Math.floor(q.clock.h) % 12 } : { mins: true }); };
+        }
         var mc = el('div', 'mc' + (q.clocks ? ' clocks' : ''));
         q.options.forEach(function (o) {
           var b = el('button', '', o.html); o.b = b;
@@ -447,6 +585,7 @@
         });
         L.side.appendChild(mc);
       }
+      if (hb) L.side.appendChild(hb);
     }
 
     /* ---- hasil ---- */
@@ -455,25 +594,31 @@
       var st = clean >= 7 ? 3 : clean >= 5 ? 2 : 1, isNew = !save.ch[c];
       save.ch[c] = Math.max(save.ch[c] || 0, st);
       if (isNew) save.hero.needle = C.needle[0];
-      store(); SND.win(); screen();
+      var hits = earned, bonus = earn(st * 20), firstB = isNew ? earn(50) : 0;
+      store(); SND.win(); screen(); coinLabel(); coinBtn.disabled = false;
       var r = el('section', 'card-w result', '<h1>Jam di Desa kembali berputar! 🎉</h1><div class="stars" aria-label="' + st + ' bintang">' + '⭐'.repeat(st) + '<span style="opacity:.25">' + '⭐'.repeat(3 - st) + '</span></div><p>' + clean + ' dari 8 serangan langsung kena di percobaan pertama.</p>');
       var g = el('div', 'gcard'); g.appendChild(stage(F.master(c))); g.appendChild(el('div', '', '<b>Kartu Guru</b><br>' + C.m)); r.appendChild(g);
-      if (isNew) r.appendChild(el('p', '', '🗡️ Senjata baru: <b style="color:' + C.needle[0] + '">' + C.needle[1] + '</b> sudah kamu pakai!'));
+      r.appendChild(el('table', 'tally', '<tr><td>⚔️ Serangan kena</td><td>' + COIN(hits) + '</td></tr><tr><td>⭐ Bonus ' + st + ' bintang</td><td>' + COIN(bonus) + '</td></tr>' + (firstB ? '<tr><td>🎉 Pertama kali menang</td><td>' + COIN(firstB) + '</td></tr>' : '') + '<tr><td>Koin didapat</td><td>' + COIN(earned) + '</td></tr>'));
+      r.appendChild(el('p', '', (best > 1 ? '🔥 Beruntun terpanjang: <b>' + best + '</b>. ' : '') + goalText()));
+      if (isNew) r.appendChild(el('p', '', '🗡️ Warna senjata baru: <b style="color:' + C.needle[0] + '">' + C.needle[1] + '</b> sudah kamu pakai!'));
       var bad = Object.keys(errs).sort(function (a, b) { return errs[b] - errs[a]; });
       if (bad.length) r.appendChild(el('p', '', '🔎 Latih lagi: ' + ERR[bad[0]] + '.'));
       var bs = el('div', 'opts'); bs.style.justifyContent = 'center';
       function btn(t, fn, alt) { var b = el('button', 'big-btn' + (alt ? ' alt' : ''), t); b.addEventListener('click', fn); bs.appendChild(b); }
       if (c < 3) btn('Bab ' + (c + 1) + ' ➡️', function () { startChapter(c + 1); });
-      btn('🔁 Ulangi', function () { startChapter(c); }, true); btn('🗺️ Peta', function () { mapScreen(); }, true);
+      btn('🛒 Toko', function () { shopScreen(); }, true); btn('🔁 Ulangi', function () { startChapter(c); }, true); btn('🗺️ Peta', function () { mapScreen(); }, true);
       r.appendChild(bs); game.appendChild(r);
     }
     train(0);
   }
 
+  function moveName(id) { var n = ''; SHOP.jurus.groups[0].items.forEach(function (x) { if (x[0] === id) n = x[2]; }); return n; }
+
   /* ================= mulai ================= */
   document.getElementById('nav-map').addEventListener('click', function () { run++; try { speechSynthesis.cancel(); } catch (e) { /* abaikan */ } mapScreen(); });
+  coinBtn.addEventListener('click', function () { if (save.hero) { SND.tap(); shopScreen(); } });
   var sb = document.getElementById('nav-sound');
-  function sLabel() { sb.textContent = save.sound ? '🔊 Suara' : '🔇 Senyap'; }
+  function sLabel() { sb.innerHTML = save.sound ? '🔊<span class="lbl"> Suara</span>' : '🔇<span class="lbl"> Senyap</span>'; }
   sb.addEventListener('click', function () { save.sound = !save.sound; store(); sLabel(); SND.tap(); });
   sLabel();
   window.PWTest = { GEN: GEN, CH: CH };
