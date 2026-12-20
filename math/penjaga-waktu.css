@@ -79,8 +79,8 @@ body.pw { padding: 12px 12px 32px; background: linear-gradient(180deg, #DBEAFE 0
 .misi-bar { height: 9px; border-radius: 5px; background: #E2E8F0; overflow: hidden; margin-top: 4px; } .misi-bar i { display: block; height: 100%; background: #F59E0B; transform-origin: 0 0; transition: transform .5s; } .misi-bar.ok i { background: #16A34A; } .misi-bar.low i { background: #DC2626; } .misi-bar.na i { background: #94A3B8; }
 .misi h2 .coin, .alb-h .coin, .goal .coin, .toast .coin { width: 16px; height: 16px; border-radius: 5px; background: #FBBF24; vertical-align: -3px; }
 .misi-n { font-weight: bold; min-width: 44px; text-align: right; } .take { background: #FEF3C7; border-color: #F59E0B; font-weight: bold; }
-.toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: #1E293B; color: #fff; border-radius: 14px; padding: 11px 18px; font-size: 16px; z-index: 60; pointer-events: none; width: max-content; max-width: 92vw; text-align: center; animation: toast 2.6s both; }
-@keyframes toast { 0%, 100% { opacity: 0; transform: translate(-50%, 24px); } 10%, 90% { opacity: 1; transform: translate(-50%, 0); } }
+.toast { position: fixed; left: 50%; top: 74px; transform: translateX(-50%); background: #1E293B; color: #fff; border-radius: 14px; padding: 11px 18px; font-size: 16px; z-index: 60; pointer-events: none; width: max-content; max-width: 92vw; text-align: center; animation: toast 2.6s both; }
+@keyframes toast { 0%, 100% { opacity: 0; transform: translate(-50%, -24px); } 10%, 90% { opacity: 1; transform: translate(-50%, 0); } }
 .alb-h { font-size: 18px; margin: 16px 0 8px !important; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
 .tcard { border: 5px solid #F59E0B; border-radius: 18px; background: linear-gradient(#FEF3C7, #FDBA74); padding: 4px 8px 10px; text-align: center; font-size: 14px; line-height: 1.35; } .tcard .stage { height: 160px; } .tcard .fig { --s: .76; top: 55%; } .tcard .twins { --s: .66; }
@@ -163,7 +163,7 @@ body.pw { padding: 12px 12px 32px; background: linear-gradient(180deg, #DBEAFE 0
 .mc { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .mc.clocks { grid-template-columns: repeat(3, 1fr); }
 .mc button { border: 3px solid #CBD5E1; background: #fff; border-radius: 16px; padding: 13px 6px; font-size: 20px !important; font-weight: bold; box-shadow: 0 4px 0 #CBD5E1; }
 .mc button.right { border-color: #16A34A; background: #DCFCE7; } .mc button.wrong { border-color: #F97316; background: #FFEDD5; } .mc button:disabled { cursor: default; }
-.mc.clocks button { padding: 4px; }
+.mc.clocks button { padding: 4px; } .mc.words button { font-size: 18px !important; }
 .gong { border: 3px solid #CA8A04 !important; background: #FEF3C7 !important; border-radius: 14px; padding: 10px 16px; font-weight: bold; }
 .clock { width: 100%; max-width: 290px; display: block; margin: auto; touch-action: none; cursor: grab; } .clock.still { cursor: default; touch-action: auto; }
 .readout { text-align: center; font-size: 19px; font-weight: bold; min-height: 28px; }

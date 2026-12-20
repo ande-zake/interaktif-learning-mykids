@@ -1,5 +1,5 @@
 /*
- * PENJAGA WAKTU · game belajar jam (Bab 1–3)
+ * PENJAGA WAKTU · game belajar jam (Bab 1–5)
  * ------------------------------------------
  * Alur tiap bab: latihan guru → 3 Kabut kecil (dengan bantuan) → 1 Kabut besar (5 soal, tanpa bantuan).
  * Jawaban = serangan. Salah tidak membuat kalah: Tiko menjelaskan, lalu muncul soal serupa.
@@ -12,7 +12,7 @@
   var ID = 'math/penjaga-waktu', F = window.PWFigur, FX = window.PWFx, P = window.TamanProgress;
   var game = document.getElementById('game');
 
-  var ALL = [1, 2, 3], SOON = ['4 · Quarter & half', '5 · a.m. / p.m.', '6 · Berapa lama?', '7 · Jadwal'];   // bab yang siap dan yang menyusul
+  var ALL = [1, 2, 3, 4, 5], SOON = ['6 · Berapa lama?', '7 · Jadwal'];   // bab yang siap dan yang menyusul
 
   /* ================= data tersimpan ================= */
   var save = Object.assign({ hero: null, ch: {}, errs: {}, sound: true, coins: null, owned: {}, gear: {}, pow: {} }, P.getData(ID));
@@ -62,17 +62,25 @@
     } catch (e) { /* tanpa suara */ }
   }
   var SND = { swing: function () { tone([180, 320, 520], 'sine', 0.045); }, coin: function () { tone([988, 1319], 'square', 0.07); }, buy: function () { tone([659, 784, 988, 1319], 'triangle', 0.08); }, tap: function () { tone([620]); }, hit: function () { tone([392, 523, 784]); }, block: function () { tone([240, 200], 'sine', 0.14); }, gong: function () { tone([330, 660], 'sine', 0.02); }, win: function () { tone([523, 659, 784, 1047, 1319], 'triangle', 0.13); } };
-  function speak(html) {
+  function speak(html, say) {   // say = ungkapan bahasa Inggris, dibaca dengan suara Inggris
     try {
-      var d = el('div', '', html.replace(/<br>/g, '. ')), u = new SpeechSynthesisUtterance(d.textContent.replace(/(\d+):(\d\d)/g, '$1 lewat $2 menit'));
+      var d = el('div', '', html.replace(/<br>/g, '. ')), u, e;
+      if (say) [].forEach.call(d.querySelectorAll('.en'), function (x) { x.textContent = ''; });
+      u = new SpeechSynthesisUtterance(d.textContent.replace(/(\d+):(\d\d)/g, '$1 lewat $2 menit'));
       speechSynthesis.cancel(); u.lang = 'id-ID'; u.rate = 0.92; speechSynthesis.speak(u);
+      if (say) { e = new SpeechSynthesisUtterance(say); e.lang = 'en-GB'; e.rate = 0.85; speechSynthesis.speak(e); }
     } catch (e) { /* abaikan */ }
   }
 
   /* ================= JAM yang bisa diputar =================
-     mode 'h' (jarum pendek saja; nilai = jam pecahan 0–12), 'm' (jarum panjang saja; 0–55), 'hm' (total menit 0–719) */
+     mode 'day' = 'hm' untuk 24 jam (0–1439). mode 'h' (jarum pendek saja; nilai = jam pecahan 0–12), 'm' (jarum panjang saja; 0–55), 'hm' (total menit 0–719) */
   function clockSVG(o) {
     var C = 120, s = '<circle cx="120" cy="120" r="114" fill="#fff" stroke="#334155" stroke-width="7"/>', i, a;
+    if (o.pie && o.m) {   // potongan kue dari 12 sampai jarum panjang
+      var pa = o.m * Math.PI / 30;
+      s += '<path d="M120 120L120 16A104 104 0 ' + (o.m > 30 ? 1 : 0) + ' 1 ' + (C + 104 * Math.sin(pa)) + ' ' + (C - 104 * Math.cos(pa)) + 'Z" fill="#FBCFE8"/>';
+    }
+    if (o.pie) s += '<path d="M120 16V224M16 120H224" stroke="#F472B6" stroke-width="3" stroke-dasharray="6 6"/>';
     if (o.sector != null) {   // daerah "jam H"
       var a1 = o.sector * Math.PI / 6, a2 = a1 + Math.PI / 6;
       s += '<path d="M120 120L' + (C + 104 * Math.sin(a1)) + ' ' + (C - 104 * Math.cos(a1)) + 'A104 104 0 0 1 ' + (C + 104 * Math.sin(a2)) + ' ' + (C - 104 * Math.cos(a2)) + 'Z" fill="#DBEAFE"/>';
@@ -102,7 +110,7 @@
   function pic(h, m, extra) { return '<svg class="clock still" viewBox="0 0 240 240" role="img" aria-label="jam">' + clockSVG(Object.assign({ h: h, m: m }, extra || {})) + '</svg>'; }
 
   function Clock(host, o) {
-    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), v = o.value || 0, live = true, opt = { mins: o.mins }, me;
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), v = o.value || 0, live = true, opt = { mins: o.mins, pie: o.pie }, both = o.mode === 'hm' || o.mode === 'day', me;
     svg.setAttribute('viewBox', '0 0 240 240'); svg.setAttribute('class', 'clock'); svg.setAttribute('tabindex', '0');
     svg.setAttribute('role', 'slider'); svg.setAttribute('aria-label', 'Jam. Putar jarumnya, atau pakai tombol panah.');
     host.appendChild(svg);
@@ -114,10 +122,10 @@
     function draw() {
       var q = hands();
       svg.innerHTML = clockSVG(Object.assign({ knob: live, sector: o.sector ? Math.floor(v + 1e-6) % 12 : null }, opt, q));
-      svg.setAttribute('aria-valuetext', o.mode === 'h' ? 'jarum pendek di ' + v.toFixed(1) : o.mode === 'm' ? v + ' menit' : tm(Math.floor(v / 60), v % 60));
+      svg.setAttribute('aria-valuetext', o.mode === 'h' ? 'jarum pendek di ' + v.toFixed(1) : o.mode === 'm' ? v + ' menit' : o.mode === 'day' ? f24(v) : tm(Math.floor(v / 60), v % 60));
     }
     function set(nv, user) {
-      var mod = o.mode === 'h' ? 12 : o.mode === 'm' ? 60 : 720, old = v;
+      var mod = o.mode === 'h' ? 12 : o.mode === 'm' ? 60 : o.mode === 'day' ? 1440 : 720, old = v;
       v = ((nv % mod) + mod) % mod; draw();
       if (user && o.onChange && v !== old) o.onChange(v, nv - old);
     }
@@ -130,7 +138,7 @@
     function turn(p) {
       if (drag === 'h') {
         if (o.mode === 'h') { var h = p.d / 30, n = Math.round(h); set(Math.abs(h - n) < 0.07 ? n : h, true); }
-        else { var mm = v % 60, hh = Math.round(p.d / 30 - mm / 60); set((((hh % 12) + 12) % 12) * 60 + mm, true); }
+        else { var mm = v % 60, hh = Math.round(p.d / 30 - mm / 60), dh = (((hh * 60 + mm - v) % 720) + 1080) % 720 - 360; if (dh) set(v + dh, true); }
       } else {
         var m = (Math.round(p.d / 30) * 5) % 60;
         if (o.mode === 'm') set(m, true);
@@ -140,13 +148,13 @@
     svg.addEventListener('pointerdown', function (e) {
       if (!live) return;
       var p = ang(e), q = hands();
-      if (o.mode !== 'hm') drag = o.mode;
+      if (!both) drag = o.mode;
       else {
         var gh = gap(p.d, q.h * 30), gm = gap(p.d, q.m * 6);
         drag = Math.abs(gh - gm) < 14 ? (p.r > 42 ? 'm' : 'h') : gh < gm ? 'h' : 'm';
       }
       try { svg.setPointerCapture(e.pointerId); } catch (x) { /* abaikan */ }
-      if (o.mode !== 'hm') turn(p);
+      if (!both) turn(p);
       e.preventDefault();
     });
     svg.addEventListener('pointermove', function (e) { if (live && drag) turn(ang(e)); });
@@ -169,9 +177,13 @@
     2: { say: 'Setiap angka = lompat 5 menit.', t: 'Jarum Panjang', m: 'Gentala, penabuh genta', foe: 'Kabut Hitung', boss: 'Kabut Besar Bongkah-Menit', needle: ['#16A34A', 'Jarum Genta'], move: ['Lompatan Lima!', 'Gema Genta!'],
       small: ['set2', 'read2', 'set2'], bossQ: ['read2', 'set2', 'num2', 'read2', 'set2'] },
     3: { say: 'Biru dulu, lalu merah.', t: 'Dua Jarum', m: 'Si Kembar Jarum', foe: 'Kabut Tukar', boss: 'Kabut Besar Si Ruwet', needle: ['#DB2777', 'Jarum Kembar'], move: ['Putaran Kembar!', 'Serangan Dua Jarum!'],
-      small: ['read3', 'set3', 'pick3'], bossQ: ['read3', 'set3', 'pick3', 'read3', 'set3'] }
+      small: ['read3', 'set3', 'pick3'], bossQ: ['read3', 'set3', 'pick3', 'read3', 'set3'] },
+    4: { say: 'To = menuju. Past = sudah lewat.', t: 'Quarter & Half', m: 'Koki Mochi', foe: 'Kabut Adonan', boss: 'Kabut Besar Setengah-Setengah', needle: ['#F472B6', 'Jarum Mochi'], move: ['Potongan Seperempat!', 'Adonan Terbang!'],
+      small: ['read4', 'set4', 'half4'], bossQ: ['half4', 'set4', 'to4', 'read4', 'match4'] },
+    5: { say: 'Sehari, jarum pendek berputar dua kali.', t: 'a.m. & p.m.', m: 'Surya & Candra', foe: 'Kabut Siang-Malam', boss: 'Kabut Besar Gerhana', needle: ['#6366F1', 'Jarum Candra'], move: ['Cahaya Surya!', 'Sabit Candra!'],
+      small: ['side5', 'to24', 'to12'], bossQ: ['same5', 'to24', 'set5', 'to12', 'same5'] }
   };
-  var ERR = { hourNext: 'jam yang belum sampai (7:45 dibaca 8:45)', near: 'arti "hampir" dan "lewat sedikit"', minuteNumber: 'angka di jam = kelipatan 5 menit', count5: 'menghitung lompat 5', swap: 'jarum pendek dan panjang tertukar', hour: 'posisi jarum pendek', minute: 'posisi jarum panjang' };
+  var ERR = { hourNext: 'jam yang belum sampai (7:45 dibaca 8:45)', near: 'arti "hampir" dan "lewat sedikit"', minuteNumber: 'angka di jam = kelipatan 5 menit', count5: 'menghitung lompat 5', swap: 'jarum pendek dan panjang tertukar', hour: 'posisi jarum pendek', minute: 'posisi jarum panjang', quarter: 'quarter = 15 menit, half = 30 menit', half: '"setengah delapan" = 7:30 = half past 7', toPast: '"to" = menuju, "past" = sudah lewat', ampm: 'beda a.m. dan p.m.', plus12: 'mengubah ke jam 24 (± 12)', noon: 'jam 12 siang dan 12 malam' };
   var SH = '<span class="s">jarum pendek</span>', LO = '<span class="l">jarum panjang</span>';
 
   function opts(ok, wrongs) {   // wrongs: [label, tag, penjelasan]
@@ -180,6 +192,27 @@
     return shuffle(out);
   }
   function circ(a, b, n) { var d = ((a - b) % n + n) % n; return d > n / 2 ? d - n : d; }
+
+  // ungkapan Inggris: 7:45 → quarter to 8
+  function phr(H, M) { var N = h12(H + 1); return M === 0 ? h12(H) + " o'clock" : M === 15 ? 'quarter past ' + h12(H) : M === 30 ? 'half past ' + h12(H) : M === 45 ? 'quarter to ' + N : M < 30 ? M + ' past ' + h12(H) : 60 - M + ' to ' + N; }
+  function EN(t) { return '<b class="en">' + t + '</b>'; }
+  function words4(H, M) {   // pilihan ungkapan untuk jam H:M, M = 15 / 30 / 45
+    var N = h12(H + 1);
+    return opts(phr(H, M), {
+      15: [['quarter to ' + H, 'toPast', '<b>To</b> = menuju, belum sampai. Jarumnya <b>sudah lewat</b> ' + H + ', jadi quarter <b>past</b> ' + H + '.'], ['half past ' + H, 'quarter', '<b>Half</b> = 30 menit (angka 6). Jarum panjang di angka 3 = 15 menit = <b>quarter</b>.'], ['quarter past ' + N, 'hour', 'Jarum pendek baru melewati <b>' + H + '</b>, jadi quarter past ' + H + '.']],
+      30: [['half past ' + N, 'half', 'Jarum pendek <b>belum sampai</b> ' + N + ', jadi half past <b>' + H + '</b>. Dalam bahasa Indonesia memang disebut “setengah ' + N + '”.'], ['quarter past ' + H, 'quarter', '<b>Quarter</b> = 15 menit (angka 3). Jarum panjang di angka 6 = 30 menit = <b>half</b>.'], ['quarter to ' + N, 'quarter', 'Quarter to = kurang 15 menit (angka 9). Jarum panjang di angka 6 = <b>half past</b>.']],
+      45: [['quarter past ' + N, 'toPast', '<b>Past</b> = sudah lewat. Jarum pendek <b>belum sampai</b> ' + N + ', jadi quarter <b>to</b> ' + N + '.'], ['quarter to ' + H, 'hour', 'Jam yang <b>dituju</b> adalah ' + N + ', jadi quarter to <b>' + N + '</b>.'], ['quarter past ' + H, 'toPast', 'Quarter past = angka 3. Jarum panjang di angka 9 = kurang 15 menit lagi = quarter <b>to</b> ' + N + '.']]
+    }[M]);
+  }
+  // 24 jam: v = menit sejak tengah malam
+  function f24(v) { return pad(Math.floor(v / 60)) + ':' + pad(v % 60); }
+  function f12(v) { return tm(Math.floor(v / 60), v % 60) + (v < 720 ? ' a.m.' : ' p.m.'); }
+  function time5() { var k = Math.random(), h = k < 0.6 ? ri(13, 23) : k < 0.85 ? ri(1, 11) : pick([0, 12]); return h * 60 + pick([0, 5, 15, 20, 30, 40, 45, 50]); }
+  function rule5(v) {   // cara mengubah 24 jam <-> a.m./p.m.
+    var h = Math.floor(v / 60);
+    return h === 0 ? 'Tengah malam = <b>00</b>, awal hari baru, jadi 12 a.m. = 00.' : h === 12 ? 'Jam 12 siang tetap <b>12</b> dan termasuk <b>p.m.</b>' : h > 12 ? 'p.m. → tambah 12: <b>' + (h - 12) + ' + 12 = ' + h + '</b>.' : 'a.m. → angkanya <b>tetap</b>: ' + h + ' a.m. = ' + pad(h) + '.';
+  }
+  var ACT = [[390, 'sarapan sebelum sekolah'], [420, 'berangkat ke sekolah'], [345, 'melihat matahari terbit'], [570, 'istirahat pertama di sekolah'], [630, 'belajar di kelas'], [750, 'makan siang'], [735, 'berdiri di bawah matahari yang sangat terik'], [840, 'pulang sekolah'], [990, 'main sepeda sore-sore'], [1080, 'melihat matahari terbenam'], [1140, 'makan malam'], [1245, 'sikat gigi sebelum tidur'], [1290, 'sudah tidur nyenyak'], [10, 'bermimpi, baru lewat tengah malam']];
 
   /* setiap pembuat soal: {text, en, clock|null, options|check, reveal, good} */
   var GEN = {
@@ -254,6 +287,64 @@
         options: opts(pic(H + M / 60, M), [
           [pic(M / 5, (H % 12) * 5), 'swap', 'Di jam itu jarumnya tertukar. Yang <b>pendek biru</b> harus menunjukkan jam ' + H + '.'],
           [pic(h2 + M / 60, M), up ? 'hourNext' : 'hour', 'Jam itu menunjukkan ' + tm(h2, M) + '. Untuk jam ' + H + ', jarum pendek ada di antara <b>' + H + ' dan ' + h12(H + 1) + '</b>.']]) };
+    },
+    /* ---- Bab 4: quarter, half, to / past ---- */
+    read4: function (aid) { var H = ri(1, 12), M = pick([15, 30, 45]); return { text: 'Jam berapa ini dalam bahasa Inggris?', en: 'What time is it?', words: true, clock: { h: H + M / 60, m: M, mins: aid }, good: 'Tepat! ' + tm(H, M) + ' = ' + EN(phr(H, M)) + '.', options: words4(H, M) }; },
+    match4: function () { var H = ri(1, 12), M = pick([15, 30, 45]); return { text: '<b>' + tm(H, M) + '</b> dalam bahasa Inggris?', en: 'Say ' + tm(H, M) + ' in words.', words: true, good: 'Tepat! ' + tm(H, M) + ' = ' + EN(phr(H, M)) + '.', options: words4(H, M) }; },
+    set4: function (aid) {
+      var H = ri(1, 12), M = pick([15, 30, 45]), N = h12(H + 1), T = (H % 12) * 60 + M, p = phr(H, M);
+      return { text: 'Putar jam ke ' + EN(p) + '.', en: 'Set the clock to ' + p + '.', say: p, set: 'hm', mins: aid, start: ((H + ri(3, 8)) % 12) * 60, reveal: { h: H + M / 60, m: M }, good: 'Sempurna! ' + p + ' = ' + tm(H, M) + '.',
+        check: function (v) {
+          if (v === T) return { ok: true };
+          var h = h12(Math.floor(v / 60)), m = v % 60, now = 'Jammu menunjukkan <b>' + tm(h, m) + '</b>. ';
+          if (M === 45 && h === N && (m === 15 || m === 45)) return { tag: 'toPast', why: now + '<b>To ' + N + '</b> = menuju ' + N + ', belum sampai. Jadi masih jam ' + H + ': <b>' + tm(H, 45) + '</b>.' };
+          if (M === 15 && m === 45) return { tag: 'toPast', why: now + '<b>Past</b> = sudah lewat. Quarter past ' + H + ' = ' + H + ' lewat 15 menit, jarum panjang di angka <b>3</b>.' };
+          if (M === 30 && m === 30 && h === h12(H - 1)) return { tag: 'half', why: now + 'Itu “setengah ' + H + '” dalam bahasa Indonesia. <b>Half past ' + H + '</b> = ' + H + ' <b>lewat</b> 30 = ' + tm(H, 30) + '.' };
+          if (m !== M) return { tag: 'quarter', why: now + 'Quarter past = angka <b>3</b>, half past = angka <b>6</b>, quarter to = angka <b>9</b>.' };
+          return { tag: 'hour', why: now + 'Menitnya benar 👍 Jarum pendek harus di antara <b>' + H + ' dan ' + N + '</b>.' };
+        } };
+    },
+    half4: function () {
+      var H = ri(1, 12), N = h12(H + 1), why = '“Setengah ' + N + '” = setengah jam <b>sebelum</b> jam ' + N + ', yaitu <b>' + tm(H, 30) + '</b>. Bahasa Inggrisnya half past <b>' + H + '</b>.', qu = 'Setengah = <b>30 menit</b>, bukan 15 menit. Jadi ' + tm(H, 30) + '.';
+      if (Math.random() < 0.5) return { text: 'Kata Tiko: “Sekarang <b>setengah ' + N + '</b>.” Jam berapa itu?', en: 'Careful! Indonesian “setengah” is different.', good: 'Hebat! Setengah ' + N + ' = ' + tm(H, 30) + ' = half past ' + H + '.', options: opts(tm(H, 30), [[tm(N, 30), 'half', why], [tm(N, 0), 'half', why], [tm(H, 15), 'quarter', qu]]) };
+      return { text: '“<b>Setengah ' + N + '</b>” sama dengan…', en: 'Choose the English words.', words: true, good: 'Hebat! Setengah ' + N + ' = ' + tm(H, 30) + ' = half past ' + H + '.', options: opts('half past ' + H, [['half past ' + N, 'half', why], ['quarter to ' + N, 'quarter', qu], ['quarter past ' + H, 'quarter', qu]]) };
+    },
+    to4: function () {
+      var H = ri(1, 12), k = pick([5, 10, 20, 25]), to = Math.random() < 0.65, N = h12(H + 1), p = to ? k + ' to ' + N : k + ' past ' + H, ok = to ? tm(H, 60 - k) : tm(H, k);
+      var why = to ? '<b>To ' + N + '</b> = kurang ' + k + ' menit <b>menuju</b> jam ' + N + '. Jadi 60 − ' + k + ' = ' + (60 - k) + ' → <b>' + ok + '</b>.' : '<b>Past ' + H + '</b> = <b>sudah lewat</b> ' + k + ' menit dari jam ' + H + ' → <b>' + ok + '</b>.';
+      return { text: EN(p) + ' itu jam berapa?', en: 'What time is ' + p + '?', say: p, good: 'Tepat! ' + p + ' = ' + ok + '.', options: opts(ok, (to ? [tm(N, k), tm(N, 60 - k), tm(H, k)] : [tm(H - 1, 60 - k), tm(H, 60 - k), tm(H + 1, k)]).map(function (x) { return [x, 'toPast', why]; })) };
+    },
+    /* ---- Bab 5: a.m. / p.m. dan 24 jam ---- */
+    side5: function () {
+      var a = pick(ACT), am = a[0] < 720, noon = a[0] < 60 || Math.floor(a[0] / 60) === 12, r = am ? 'a.m.' : 'p.m.';
+      return { text: 'Jam ' + tm(Math.floor(a[0] / 60), a[0] % 60) + ', kamu <b>' + a[1] + '</b>. a.m. atau p.m.?', en: 'Is it a.m. or p.m.?', good: 'Benar! ' + f12(a[0]) + ' = ' + f24(a[0]) + '.',
+        options: opts(r, [[am ? 'p.m.' : 'a.m.', noon ? 'noon' : 'ampm', '<b>a.m.</b> = tengah malam sampai sebelum jam 12 siang. <b>p.m.</b> = jam 12 siang sampai sebelum tengah malam. Jadi ini <b>' + r + '</b>']]) };
+    },
+    to24: function () {
+      var v = time5(), h = Math.floor(v / 60), m = v % 60, f = function (x) { return pad(x) + ':' + pad(m); }, why = rule5(v);
+      return { text: '<b>' + f12(v) + '</b> dalam jam 24 = …', en: 'Write it in 24-hour time.', good: 'Tepat! ' + f12(v) + ' = ' + f24(v) + '.',
+        options: opts(f24(v), h % 12 === 0 ? [[f(12 - h), 'noon', why], [f(24), 'noon', h ? why : 'Jam 24 ditulis <b>00</b>. ' + why], [f(h + 1), 'noon', why]] : h > 12 ? [[f(h - 12), 'ampm', 'Itu jam pagi (a.m.). ' + why], [f(h - 2), 'plus12', why], [f(h === 23 ? 22 : h + 1), 'plus12', why]] : [[f(h + 12), 'ampm', 'Itu sore atau malam (p.m.). ' + why], [f(h + 10), 'plus12', why], [f(h + 1), 'plus12', why]]) };
+    },
+    to12: function () {
+      var v = time5(), h = Math.floor(v / 60), g = function (x) { return f12(((x % 24) + 24) % 24 * 60 + v % 60); };
+      var why = h > 12 ? 'Lebih dari 12 → p.m. Kurangi 12: <b>' + h + ' − 12 = ' + (h - 12) + '</b>.' : rule5(v);
+      return { text: '<b>' + f24(v) + '</b> = … (a.m. / p.m.)', en: 'Write it in 12-hour time.', good: 'Tepat! ' + f24(v) + ' = ' + f12(v) + '.',
+        options: opts(f12(v), h % 12 === 0 ? [[g(h + 12), 'noon', why], [g(h + 1), 'noon', why], [g(h + 2), 'noon', why]] : [[g(h + 12), 'ampm', why], [g(h > 12 ? h - 10 : h + 2), 'plus12', why], [g(h > 12 ? h - 11 : h + 1), 'plus12', why]]) };
+    },
+    same5: function () {
+      var v = time5(), h = Math.floor(v / 60), same = Math.random() < 0.45, flip = h % 12 === 0 || Math.random() < 0.65, w = same ? v : flip ? (v + 720) % 1440 : h > 12 ? v - 120 : v + 600;
+      var why = rule5(v) + ' Jadi ' + f12(v) + ' = <b>' + f24(v) + '</b>' + (same ? '.' : ', sedangkan ' + f24(w) + ' = ' + f12(w) + '.'), tag = h % 12 === 0 ? 'noon' : same || !flip ? 'plus12' : 'ampm';
+      return { text: 'Apakah <b>' + f12(v) + '</b> sama dengan <b>' + f24(w) + '</b>?', en: 'Are they the same time?', good: 'Benar! ' + f12(v) + ' = ' + f24(v) + (same ? '.' : ', bukan ' + f24(w) + '.'), options: opts(same ? 'Ya, sama' : 'Tidak sama', [[same ? 'Tidak sama' : 'Ya, sama', tag, why]]) };
+    },
+    set5: function (aid) {
+      var v = ri(13, 23) * 60 + pick([0, 15, 30, 45, 10, 50]), h = Math.floor(v / 60), M = v % 60, T = v - 720, H = h - 12;
+      return { text: 'Putar jam ke <b>' + f24(v) + '</b>.', en: 'Set the clock to ' + f24(v) + '.', set: 'hm', mins: aid, start: ((H + ri(3, 8)) % 12) * 60, reveal: { h: H + M / 60, m: M }, good: 'Sempurna! ' + f24(v) + ' = ' + f12(v) + '.',
+        check: function (x) {
+          if (x === T) return { ok: true };
+          var now = 'Jammu menunjukkan <b>' + tm(Math.floor(x / 60), x % 60) + '</b>. ';
+          if (x % 60 !== M) return { tag: 'minute', why: now + 'Untuk ' + M + ' menit, jarum panjang ada di angka <b>' + (M / 5 || 12) + '</b>.' };
+          return { tag: 'plus12', why: now + 'Kurangi 12 dulu: <b>' + h + ' − 12 = ' + H + '</b>. Jarum pendek ke jam ' + H + '.' };
+        } };
     }
   };
   function jumps(M) { var a = []; for (var i = 5; i <= M; i += 5) a.push(i); return a.length > 6 ? a.slice(0, 3).join(', ') + ' … ' + M : a.join(', '); }
@@ -279,6 +370,15 @@
     3: [
       { say: 'Kami Si Kembar! Putar ' + LO + ' <b>satu putaran penuh</b>. Perhatikan si biru ikut berjalan!', mode: 'hm', v: 420, read: function (v) { return tm(Math.floor(v / 60), v % 60); }, done: function (v) { return v >= 480 && v < 520; }, ok: 'Satu putaran panjang = <b>60 menit</b>, dan si pendek pindah dari 7 ke 8.' },
       { say: 'Buat <b>7:45</b>. Lihat, si biru <b>hampir</b> di 8, tapi belum sampai!', mode: 'hm', v: 420, mins: true, read: function (v) { return tm(Math.floor(v / 60), v % 60); }, done: function (v) { return v === 465; }, ok: 'Cara membaca: <b>1. Biru dulu</b> (jam yang sudah dilewati), <b>2. Merah</b> (menit).' }
+    ],
+    4: [
+      { say: 'Aku Mochi! Kue jamku dibagi 4. Satu potong = <b>quarter</b> = seperempat jam. Putar ' + LO + ' sampai <b>satu potong</b>.', mode: 'm', v: 0, pie: true, read: function (v) { return v + ' menit' + ({ 15: ' = quarter', 30: ' = half (2 potong)', 45: ' = 3 potong' }[v] || ''); }, done: function (v) { return v === 15; }, ok: '<b>Quarter = 15 menit</b> (angka 3). Dua potong = <b>half = 30 menit</b> (angka 6).' },
+      { say: 'Sekarang putar ke <b>half past 7</b>, artinya 7 lewat 30.', mode: 'hm', v: 420, mins: true, read: function (v) { return tm(Math.floor(v / 60), v % 60) + ' · ' + phr(Math.floor(v / 60), v % 60); }, done: function (v) { return v === 450; }, ok: 'Awas jebakan! <b>half past 7</b> dalam bahasa Indonesia = <b>setengah 8</b>. Dua-duanya 7:30.' },
+      { say: 'Terakhir: <b>quarter to 8</b>. <b>To</b> = menuju, jadi belum sampai jam 8.', mode: 'hm', v: 450, mins: true, read: function (v) { return tm(Math.floor(v / 60), v % 60) + ' · ' + phr(Math.floor(v / 60), v % 60); }, done: function (v) { return v === 465; }, ok: 'Kurang satu potong lagi ke jam 8, jadi <b>quarter to 8 = 7:45</b>.' }
+    ],
+    5: [
+      { say: 'Kami Surya dan Candra! Sekarang 6 pagi. Putar ' + SH + ' <b>satu putaran</b> sampai jam <b>6 sore</b>, dan lihat langitnya!', mode: 'day', v: 360, sky: true, read: function (v) { return f24(v) + ' = ' + f12(v); }, done: function (v) { return v === 1080; }, ok: 'Jarumnya sama-sama di 6! Pagi = <b>6:00 a.m. = 06:00</b>. Sore = <b>6:00 p.m. = 18:00</b>.' },
+      { say: 'Lewat jam 12 siang, hitungan lanjut: 13, 14, 15… Putar ke <b>19:30</b>.', mode: 'day', v: 720, sky: true, read: function (v) { return f24(v) + ' = ' + f12(v); }, done: function (v) { return v === 1170; }, ok: 'Triknya <b>12</b>: 19 − 12 = 7, jadi 19:30 = <b>7:30 p.m.</b> Untuk a.m., angkanya tetap.' }
     ]
   };
 
@@ -446,6 +546,7 @@
   function reportScreen() { screen(); nav(!!save.hero); coinLabel(); game.appendChild(M.report()); }
 
   function mapScreen() {
+    if (location.hash) history.replaceState(null, '', location.pathname);
     screen(); nav(false); M.ensure(); coinLabel(); toasts = toasts.filter(function (t) { return t.indexOf('di peta') < 0; });
     var v = el('section', 'village'), top = el('div', 'village-top'), next = ALL.filter(function (c) { return !save.ch[c]; })[0];
     top.appendChild(stage(heroFig()));
@@ -488,7 +589,9 @@
   var HINT = {
     set1: 'Jarum pendek tepat di angka jamnya.', read1: 'Ikuti jarum biru sampai ke ujungnya.', between1: 'Cari angka terakhir yang <b>sudah dilewati</b> jarum biru.',
     near1: '<b>Hampir</b> = belum sampai. <b>Lewat sedikit</b> = baru saja melewati.', set2: 'Angka di jam <b>× 5</b> = menit.', read2: 'Angka di jam <b>× 5</b> = menit.', num2: 'Angka di jam <b>× 5</b> = menit. Hitung lompat 5.',
-    read3: '<b>Biru dulu</b>: angka yang sudah dilewati. Lalu <b>merah</b>: angka × 5.', set3: 'Putar <b>merah</b> ke menitnya dulu, lalu <b>biru</b> ke jamnya.', pick3: 'Cek jarum <b>merah</b> dulu, lalu lihat biru sudah melewati angka berapa.'
+    read3: '<b>Biru dulu</b>: angka yang sudah dilewati. Lalu <b>merah</b>: angka × 5.', set3: 'Putar <b>merah</b> ke menitnya dulu, lalu <b>biru</b> ke jamnya.', pick3: 'Cek jarum <b>merah</b> dulu, lalu lihat biru sudah melewati angka berapa.',
+    read4: 'Jarum panjang: angka 3 = quarter past, 6 = half past, 9 = quarter to.', match4: ':15 = quarter past, :30 = half past, :45 = quarter to jam berikutnya.', set4: '<b>To</b> = belum sampai. <b>Past</b> = sudah lewat.', half4: 'Setengah … = setengah jam <b>sebelum</b> jam itu.', to4: '<b>To</b> = kurang berapa menit lagi. <b>Past</b> = sudah lewat berapa menit.',
+    side5: 'Sebelum jam 12 siang = a.m. Mulai jam 12 siang = p.m.', to24: 'p.m. tambah 12. a.m. tetap. Jam 12 itu istimewa!', to12: 'Lebih dari 12? Kurangi 12 dan tulis p.m.', same5: 'Ubah dulu ke jam 24: p.m. tambah 12, a.m. tetap.', set5: 'Kurangi 12 dulu untuk tahu jarum pendeknya.'
   };
   function startChapter(c) {
     var my = ++run, C = CH[c], slots = C.small.concat(C.bossQ), slot = 0, first = true, miss = 0, clean = 0, errs = {}, used = {};
@@ -503,10 +606,10 @@
     function pop(t) { var p = el('div', 'pop', t); arena.appendChild(p); setTimeout(function () { p.remove(); }, 1150); }
     function foeShow(f) { foe.innerHTML = ''; foe.appendChild(F.lite(f, 2)); foe.classList.remove('enter'); void foe.offsetWidth; foe.classList.add('enter'); }
     function earn(n) { var v = Math.round(n * (1 + lv('purse') / 10)); save.coins += v; earned += v; store(); return v; }
-    function tiko(html, good) { var b = el('div', 'tiko' + (good ? ' good' : '')); b.appendChild(owl); b.appendChild(el('div', '', html)); b.setAttribute('role', 'status'); return b; }
+    function tiko(html, good) { var b = el('div', 'tiko' + (good ? ' good' : '')); b.appendChild(owl); b.appendChild(el('div', '', html.replace(/([ap]\.m\.)(<\/b>)?\./g, '$1$2'))); b.setAttribute('role', 'status'); return b; }
     function head(q) {
       var d = el('div', 'q-head', '<div class="q-text">' + q.text + ' </div>' + (q.en ? '<div class="q-en">🇬🇧 ' + q.en + '</div>' : ''));
-      var s = el('button', 'spk', '🔊'); s.setAttribute('aria-label', 'Bacakan'); s.addEventListener('click', function () { speak(q.text); });
+      var s = el('button', 'spk', '🔊'); s.setAttribute('aria-label', 'Bacakan'); s.addEventListener('click', function () { speak(q.text, q.say); });
       d.firstChild.appendChild(s); return d;
     }
     function layout(clockOn) {
@@ -521,16 +624,19 @@
     /* ---- latihan guru ---- */
     function train(i) {
       var T = TRAIN[c][i], L = layout(true), K, ro = el('div', 'readout'), done = false;
-      light(0.45); hp.hidden = true; step.textContent = 'Latihan ' + (i + 1) + '/2 · ' + C.m;
+      var last = i === TRAIN[c].length - 1;
+      function sky(v) { var h = v / 60; light(h < 5 || h >= 19 ? 0 : h < 7 ? (h - 5) / 2 : h < 17 ? 1 : (19 - h) / 2); }
+      if (T.sky) sky(T.v); else light(0.45);
+      hp.hidden = true; step.textContent = 'Latihan ' + (i + 1) + '/' + TRAIN[c].length + ' · ' + C.m;
       if (!i) foeShow(F.master(c));
       L.side.appendChild(head({ text: T.say }));
-      K = Clock(L.clock, { mode: T.mode, value: T.v, mins: T.mins, sector: T.sector, onChange: function (v) {
-        ro.textContent = T.read(v);
+      K = Clock(L.clock, { mode: T.mode, value: T.v, mins: T.mins, sector: T.sector, pie: T.pie, onChange: function (v) {
+        ro.textContent = T.read(v); if (T.sky) sky(v);
         if (!done && T.done(v)) {
           done = true; SND.hit(); if (gb) gb.disabled = true;
           L.side.appendChild(tiko(T.ok, true));
-          var n = el('button', 'big-btn', i ? '⚔️ Lawan Kabut!' : 'Lanjut ➡️');
-          n.addEventListener('click', function () { if (i) next(); else train(1); });
+          var n = el('button', 'big-btn', last ? '⚔️ Lawan Kabut!' : 'Lanjut ➡️');
+          n.addEventListener('click', function () { if (last) next(); else train(i + 1); });
           L.side.appendChild(n);
         }
       } });
@@ -617,7 +723,7 @@
           L.clock.innerHTML = pic(q.clock.h, q.clock.m, q.clock);
           showAid = function () { L.clock.innerHTML = pic(q.clock.h, q.clock.m, q.clock.m == null ? { sector: Math.floor(q.clock.h) % 12 } : { mins: true }); };
         }
-        var mc = el('div', 'mc' + (q.clocks ? ' clocks' : ''));
+        var mc = el('div', 'mc' + (q.clocks ? ' clocks' : q.words ? ' words' : ''));
         q.options.forEach(function (o) {
           var b = el('button', '', o.html); o.b = b;
           b.addEventListener('click', function () { answer(o, function () { q.options.forEach(function (x) { x.b.disabled = true; if (x.ok) x.b.classList.add('right'); }); if (!o.ok) b.classList.add('wrong'); }); });

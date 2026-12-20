@@ -3,7 +3,7 @@
  * Semua tokoh di sini desain asli untuk game ini, disusun dari balok CSS 3D (tanpa gambar / library).
  *   PWFigur.hero({sex: 'l'|'p', skin, hair, hairC, cloak, needle, hat, back, weapon})
  *   PWFigur.lite(fig, sisi): buang sisi balok yang tak pernah terlihat (2 = simpan sisi kanan, 3 = kiri) supaya ringan
- *   PWFigur.master(1..3) · PWFigur.monster(bab, bos) · PWFigur.cloud() · PWFigur.owl()
+ *   PWFigur.master(1..5) · PWFigur.monster(bab, bos) · PWFigur.cloud() · PWFigur.owl()
  * Setiap fungsi mengembalikan elemen .fig (titik tengah = tengah badan).
  */
 (function () {
@@ -120,6 +120,7 @@
   }
   function shade2(c) { return c === '#1E293B' ? '#475569' : '#1E293B'; }
   function lantern() { return group(0, 38, 4, '', [cub(4, 40, 4, '#92400E', { y: -6 }), cub(24, 26, 24, '#FDE047', { y: 26 }), cub(28, 5, 28, '#B45309', { y: 12 }), cub(28, 5, 28, '#B45309', { y: 40 })]); }
+  function ladle() { return group(0, 38, 4, '', [cub(6, 66, 6, '#B45309', { y: -22 }), cub(24, 14, 22, '#CBD5E1', { y: -60 }), cub(16, 5, 14, '#F9A8D4', { y: -68 })], 'rotateX(-20deg) rotateZ(16deg)'); }
   function mallet() { return group(0, 38, 4, '', [cub(6, 70, 6, '#92400E', { y: -20 }), cub(24, 24, 44, '#CA8A04', { y: -58 })], 'rotateX(-20deg) rotateZ(16deg)'); }
 
   /* ---------------- manusia balok ---------------- */
@@ -154,6 +155,14 @@
       skin: '#8D5524', hair: 'topi', cloak: '#16A34A', trim: '#CA8A04', pants: '#14532D', face: 'brave', width: 54, tool: mallet(),
       hat: [cub(74, 8, 66, '#CA8A04', { y: -28 }), cub(60, 18, 54, '#EAB308', { y: -40 }), cub(40, 12, 36, '#FACC15', { y: -54 }), cub(12, 12, 12, '#CA8A04', { y: -65 })]
     }));
+    if (n === 4) return fig('master', human({   // Koki Mochi: topi koki + sendok adonan
+      skin: '#F5CBA7', hair: 'bob', hairC: '#5B3A29', flat: true, cloak: '#F472B6', trim: '#FFFFFF', pants: '#7C2D12', face: 'happy', width: 48, tool: ladle(),
+      hat: [cub(66, 14, 60, '#FFFFFF', { y: -40 }), cub(74, 20, 68, '#FFFFFF', { y: -57 }), cub(46, 10, 42, '#F8FAFC', { y: -71 })]
+    }));
+    if (n === 5) return fig('master twins', [   // Surya (siang) dan Candra (malam)
+      group(-40, 10, 0, '', human({ skin: '#E0AC69', hair: 'jabrik', hairC: '#F59E0B', cloak: '#FB923C', trim: '#FDE047', pants: '#9A3412', face: 'happy', hat: [cub(20, 20, 6, '#FDE047', { y: -20, z: 31, rz: 45 })] }), 'scale3d(.78,.78,.78)'),
+      group(40, 10, 0, '', human({ skin: '#A86B3C', hair: 'panjang', hairC: '#312E81', cloak: '#4338CA', trim: '#C7D2FE', pants: '#1E1B4B', face: 'normal', hat: [cub(18, 6, 6, '#E0E7FF', { x: 2, y: -11, z: 32 }), cub(6, 18, 6, '#E0E7FF', { x: -9, y: -20, z: 32 }), cub(18, 6, 6, '#E0E7FF', { x: 2, y: -29, z: 32 })] }), 'scale3d(.78,.78,.78)')
+    ]);
     // Si Kembar Jarum: Pendek (biru, gempal) dan Panjang (merah, jangkung)
     var a = group(-40, 18, 0, '', human({ skin: '#F1C27D', hair: 'kuncir', hairC: '#1E3A8A', cloak: '#2563EB', pants: '#1E3A8A', legs: 14, width: 54, face: 'happy' }), 'scale3d(.78,.78,.78)');
     var b = group(40, 6, 0, '', human({ skin: '#F1C27D', hair: 'jabrik', hairC: '#7F1D1D', cloak: '#E11D48', pants: '#881337', legs: 52, width: 34, face: 'normal' }), 'scale3d(.78,.78,.78)');
@@ -161,7 +170,7 @@
   }
 
   /* ---------------- Kabut pengacau jam ---------------- */
-  var FOG = { 1: ['#8B7BD8', '#C4B5FD'], 2: ['#3FA7A0', '#99F6E4'], 3: ['#D06A9C', '#FBCFE8'] };
+  var FOG = { 1: ['#8B7BD8', '#C4B5FD'], 2: ['#3FA7A0', '#99F6E4'], 3: ['#D06A9C', '#FBCFE8'], 4: ['#D08A2E', '#FDE68A'], 5: ['#5865A8', '#C7D2FE'] };
   function fogFace(boss) {
     return '<svg viewBox="0 0 80 64"><circle cx="24" cy="28" r="12" fill="#fff"/><circle cx="56" cy="28" r="12" fill="#fff"/><circle cx="27" cy="30" r="5" fill="#1E293B"/><circle cx="53" cy="30" r="5" fill="#1E293B"/>' +
       (boss ? '<path d="M10 12l20 6M70 12l-20 6" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/><path d="M24 52h32" stroke="#1E293B" stroke-width="4"/><path d="M30 52l4-6 4 6M42 52l4-6 4 6" fill="#fff"/>'
@@ -177,7 +186,7 @@
       cub(24, 14, 24, l, { x: -24, y: 42 }), cub(30, 16, 24, c, { x: 20, y: 43 })
     ]));
     // angka jam yang dicuri melayang di sekitarnya
-    (boss ? [[-66, -34, 12], [62, -44, 7], [-70, 30, 3], [74, 34, 5]] : [[58, -34, ch * 3]]).forEach(function (n, i) {
+    (boss ? [[-66, -34, 12], [62, -44, 7], [-70, 30, 3], [74, 34, 5]] : [[58, -34, [3, 6, 9, 12, 8][ch - 1]]]).forEach(function (n, i) {
       k.push(group(n[0], n[1], 10, 'float f' + i, [cub(24, 24, 12, '#FEF3C7', { front: num(n[2]) })]));
     });
     if (boss) k.push(group(0, -42, 0, '', [cub(16, 24, 12, '#F59E0B', { x: -26, y: -4, rz: -14 }), cub(16, 30, 12, '#F59E0B', { x: 0, y: -24 }), cub(16, 24, 12, '#F59E0B', { x: 26, y: 0, rz: 14 })]));
