@@ -11,6 +11,7 @@ Math, Science, dan English. Dibuat untuk iPad (Safari) dan di-host statis di Git
 | 🔬 Science (25 soal) | Unit 1 Living things · Unit 2 Energy · Unit 3 Materials |
 | 🌍 English (30 soal) | Grammar Unit 1–5 · Vocabulary · Reading · Listening · Writing |
 | 🏝️ Game Penjaga Angka | Petualangan untuk semua materi Math: satu pulau per materi, soalnya dari bank soal yang sama · Gua Campuran (10 soal harian, yang pernah salah dulu), Menara EASE (50 soal ujian asli), Naga Kabut (pertarungan akhir) · *(plus Penjaga Waktu: game khusus jam)* |
+| 🏗️ Game Dream Builders | Math, Science, dan English dalam satu game: pilih tokoh, pilih impian, kumpulkan Build Points dari soal, beli perlengkapan, lalu bangun dengan adegan sinematik. Ada lima impian: Dream Aquarium, Pet Clinic, Space Station, Chocolate Café, Eco House (`dream/dream-builders.html`, laporan orang tua ada di dalamnya dan di halaman Progres) |
 | 🔍 Pemeriksa Soal | Untuk orang tua: semua soal Math beserta jawaban, penjelasan, dan pemeriksaan otomatis (`math/periksa-soal.html`, tautannya ada di laporan orang tua) |
 | 🎯 Mock Ujian | Simulasi per mapel dengan jumlah soal per topik seperti kisi-kisi, hasil per topik + pembahasan |
 | ⭐ Progres | Bintang per bahasan, skor Mock Ujian, daftar bahasan yang perlu diulang |
@@ -51,6 +52,7 @@ index.html, misi-ujian.html, progres.html
 shared/   menu-data.js (daftar menu), progress.js (bintang), topic.js (mesin bahasan & latihan),
           math-widgets.js, english-widgets.js, *.css
 math/penjaga-*     game Penjaga Angka dan Penjaga Waktu (bagian bersama: penjaga.inti.js, penjaga.jurus.js + .css, penjaga.suara.js, penjaga-waktu.figur/fx/dunia/misi.js)
+dream/             game Dream Builders: mesin.js (3D), suara.js, alat.js (benda bersama), panggung.js (adegan), soal.js, game.js (layar), goal-*.js (satu file per impian)
 math/ science/ english/   <bahasan>.html + <bahasan>.data.js (widget & bank soal) + <bahasan>.id.js (terjemahan)
 ```
 
