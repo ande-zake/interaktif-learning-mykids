@@ -266,8 +266,8 @@
 
   /* ================= LAYAR: buat pendekar ================= */
   var SKIN = ['#FFDBAC', '#F1C27D', '#D9A066', '#A86B3C', '#6F4424'];
-  var HAIRC = ['#3F2A1D', '#1E293B', '#B45309', '#0D9488', '#7C3AED', '#EAB308'];
-  var CLOAK = ['#0EA5E9', '#DC2626', '#EA580C', '#15803D', '#7C3AED', '#334155'];
+  var HAIRC = ['#3F2A1D', '#1E293B', '#B45309', '#0D9488', '#7C3AED', '#EAB308', '#DB6B97'];
+  var CLOAK = ['#0EA5E9', '#DC2626', '#EA580C', '#15803D', '#7C3AED', '#334155', '#DB2777'];
   function needles() { var n = [['#94A3B8', 'Jarum Besi']]; [1, 2, 3].forEach(function (c) { if (save.ch[c]) n.push(CH[c].needle); }); return n; }
 
   function nav(map) { document.getElementById('nav-map').hidden = !map; document.getElementById('nav-menu').hidden = !!map; }
@@ -275,7 +275,7 @@
 
   function makerScreen() {
     screen(); nav(!!save.hero);
-    var h = Object.assign({ name: '', skin: SKIN[1], hair: 'pendek', hairC: HAIRC[0], cloak: CLOAK[0], needle: '#94A3B8' }, save.hero || {});
+    var h = Object.assign({ name: '', sex: 'l', skin: SKIN[1], hair: 'pendek', hairC: HAIRC[0], cloak: CLOAK[0], needle: '#94A3B8' }, save.hero || {});
     var box = el('section', 'card-w'), grid = el('div', 'maker'), view = el('div', 'stage'), side = el('div');
     box.appendChild(el('h1', '', '🕰️ Penjaga Waktu'));
     box.appendChild(el('p', '', 'Kabut mengacaukan semua jam di Desa Jam! Buat pendekarmu, lalu selamatkan waktunya.')).style.margin = '6px 0 12px';
@@ -287,17 +287,24 @@
     window.addEventListener('pointerup', function () { down = null; });
     var nm = el('div', 'opt-row', '<b><label for="hero-name">Nama pendekar</label></b>'), inp = el('input'); inp.id = 'hero-name'; inp.maxLength = 14; inp.value = h.name; inp.placeholder = 'Tulis nama…'; inp.autocomplete = 'off';
     nm.appendChild(inp); side.appendChild(nm);
-    function row(title, key, list, swatch) {
+    var hairPicked = !!save.hero, rows = {};
+    function mark(key) { rows[key].forEach(function (x) { x.b.classList.toggle('on', x.v === h[key]); x.b.setAttribute('aria-pressed', x.v === h[key]); }); }
+    function row(title, key, list, swatch, after) {
+      rows[key] = [];
       var r = el('div', 'opt-row', '<b>' + title + '</b>'), o = el('div', 'opts');
       list.forEach(function (x, i) {
         var val = Array.isArray(x) ? x[0] : x, b = el('button', (swatch ? 'sw' : 'chip') + (h[key] === val ? ' on' : ''), swatch ? '' : x[1]);
         if (swatch) { b.style.background = val; b.setAttribute('aria-label', Array.isArray(x) ? x[1] : title + ' ' + (i + 1)); b.title = Array.isArray(x) ? x[1] : ''; }
-        b.addEventListener('click', function () { h[key] = val; [].forEach.call(o.children, function (c) { c.classList.toggle('on', c === b); }); draw(); SND.tap(); });
-        o.appendChild(b);
+        b.addEventListener('click', function () { h[key] = val; mark(key); if (after) after(val); draw(); SND.tap(); });
+        rows[key].push({ v: val, b: b }); o.appendChild(b);
       });
-      r.appendChild(o); side.appendChild(r);
+      mark(key); r.appendChild(o); side.appendChild(r);
     }
-    row('Rambut', 'hair', [['pendek', 'Pendek'], ['panjang', 'Panjang'], ['jabrik', 'Jabrik'], ['kuncir', 'Kuncir']]);
+    row('Pendekar', 'sex', [['l', '👦 Laki-laki'], ['p', '👧 Perempuan']], false, function (v) {
+      // ganti ke rambut awal yang cocok, kecuali pemain sudah memilih rambut sendiri
+      if (!hairPicked) { h.hair = v === 'p' ? 'dua' : 'pendek'; mark('hair'); }
+    });
+    row('Rambut', 'hair', [['pendek', 'Pendek'], ['jabrik', 'Jabrik'], ['bob', 'Bob'], ['panjang', 'Panjang'], ['kuncir', 'Kuncir'], ['dua', 'Kuncir dua'], ['kepang', 'Kepang']], false, function () { hairPicked = true; });
     row('Warna rambut', 'hairC', HAIRC, true); row('Warna kulit', 'skin', SKIN, true); row('Warna jubah', 'cloak', CLOAK, true);
     row('Senjata jarum jam' + (needles().length < 4 ? ' (menangkan bab untuk warna baru)' : ''), 'needle', needles(), true);
     var go = el('button', 'big-btn', save.hero ? '✔️ Simpan' : '🗡️ Mulai petualangan'); go.style.marginTop = '16px';

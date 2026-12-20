@@ -1,7 +1,7 @@
 /*
  * PENJAGA WAKTU · FIGUR BALOK 3D
  * Semua tokoh di sini desain asli untuk game ini, disusun dari balok CSS 3D (tanpa gambar / library).
- *   PWFigur.hero({skin, hair, hairC, cloak, needle})
+ *   PWFigur.hero({sex: 'l'|'p', skin, hair, hairC, cloak, needle})
  *   PWFigur.master(1..3) · PWFigur.monster(bab, bos) · PWFigur.cloud() · PWFigur.owl()
  * Setiap fungsi mengembalikan elemen .fig (titik tengah = tengah badan).
  */
@@ -57,6 +57,7 @@
   function face(kind) {
     var eyes = {
       normal: '<ellipse cx="18" cy="28" rx="5" ry="7" fill="#1E293B"/><ellipse cx="42" cy="28" rx="5" ry="7" fill="#1E293B"/><circle cx="20" cy="25" r="2" fill="#fff"/><circle cx="44" cy="25" r="2" fill="#fff"/>',
+      girl: '<ellipse cx="18" cy="29" rx="5.5" ry="7.5" fill="#1E293B"/><ellipse cx="42" cy="29" rx="5.5" ry="7.5" fill="#1E293B"/><circle cx="20" cy="26" r="2.3" fill="#fff"/><circle cx="44" cy="26" r="2.3" fill="#fff"/><path d="M13 24l-6-4M12 29l-6-1M47 24l6-4M48 29l6-1" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>',
       happy: '<path d="M11 30q7-9 14 0M35 30q7-9 14 0" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>',
       brave: '<path d="M10 18l14 3M50 18l-14 3" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/><circle cx="18" cy="30" r="5" fill="#1E293B"/><circle cx="42" cy="30" r="5" fill="#1E293B"/>'
     }[kind] || '';
@@ -75,9 +76,14 @@
     ];
     if (style === 'panjang') p.push(cub(64, 44, 9, c, { y: y + 22, z: -29 }), cub(8, 40, 14, c, { x: -32, y: y + 10, z: -12 }), cub(8, 40, 14, c, { x: 32, y: y + 10, z: -12 }));
     if (style === 'jabrik') [[-20, 12, -18], [0, -4, 6], [20, 8, 22], [-10, -18, 30], [12, -20, -28]].forEach(function (k) { p.push(cub(17, 17, 17, c, { x: k[0], y: top - 9, z: k[1], rz: k[2] })); });
+    if (style === 'bob') p.push(cub(66, 22, 10, c, { y: y + 14, z: -27 }), cub(9, 46, 34, c, { x: -32, y: y + 2, z: -8 }), cub(9, 46, 34, c, { x: 32, y: y + 2, z: -8 }), cub(54, 9, 5, c, { y: y - 21, z: 29 }));
+    if (style === 'dua') [-1, 1].forEach(function (k) { p.push(cub(9, 9, 12, '#FDE047', { x: k * 37, y: y - 14, z: -10 }), cub(15, 18, 17, c, { x: k * 46, y: y - 8, z: -10, rz: k * -10 }), cub(12, 32, 13, c, { x: k * 49, y: y + 14, z: -10 })); });
+    if (style === 'kepang') [-1, 1].forEach(function (k) { [0, 1, 2].forEach(function (i) { p.push(cub(14 - i, 13, 14 - i, i % 2 ? shade3(c) : c, { x: k * 33, y: y + 10 + i * 13, z: 12, rz: i % 2 ? 8 : -8 })); }); p.push(cub(12, 5, 12, '#FDE047', { x: k * 33, y: y + 46, z: 12 }), cub(9, 9, 9, c, { x: k * 33, y: y + 53, z: 12 })); });
     if (style === 'kuncir') p.push(cub(18, 14, 14, c, { y: top - 11, z: -10 }), cub(13, 34, 13, c, { y: top - 2, z: -34, rx: -24 }), cub(20, 6, 16, '#F59E0B', { y: top - 5, z: -10 }));
     return p;
   }
+
+  function shade3(c) { return '#' + [1, 3, 5].map(function (i) { return ('0' + Math.round(parseInt(c.substr(i, 2), 16) * 0.86).toString(16)).slice(-2); }).join(''); }
 
   /* ---------------- senjata / alat ---------------- */
   function needle(c) {   // jarum jam raksasa
@@ -97,6 +103,7 @@
     k.push(group(w / 4, footY - L, 0, 'leg r', [cub(w / 2 - 3, L, 18, s.pants || '#334155', { y: L / 2 })]));
     k.push(cub(w, 44, 26, s.cloak, { y: bodyY, front: EMBLEM }));
     k.push(cub(w + 4, 6, 30, s.trim || '#F8FAFC', { y: bodyY + 12 }));
+    if (s.skirt) k.push(cub(w + 6, 7, 32, s.cloak, { y: bodyY + 19 }), cub(w + 13, 7, 39, s.cloak, { y: bodyY + 26 }), cub(w + 14, 3, 40, s.trim || '#F8FAFC', { y: bodyY + 31 }));
     k.push(group(0, bodyY - 20, -15, 'cape', [cub(w + 8, 50, 5, s.cloak, { y: 26, z: -3 })]));
     var head = [cub(58, 52, 50, s.skin, { y: 0, front: face(s.face || 'normal') })].concat(s.hair === 'topi' ? [] : hairParts(s.hair, s.hairC, 0));
     (s.hat || []).forEach(function (h) { head.push(h); });
@@ -108,7 +115,7 @@
     return k;
   }
 
-  function hero(h) { return fig('hero', human({ skin: h.skin, hair: h.hair, hairC: h.hairC, cloak: h.cloak, tool: needle(h.needle), face: 'normal' })); }
+  function hero(h) { return fig('hero', human({ skin: h.skin, hair: h.hair, hairC: h.hairC, cloak: h.cloak, tool: needle(h.needle), face: h.sex === 'p' ? 'girl' : 'normal', skirt: h.sex === 'p' })); }
 
   function master(n) {
     if (n === 1) return fig('master', human({   // Arun, penjaga fajar: topi lebar + lentera
