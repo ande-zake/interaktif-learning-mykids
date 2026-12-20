@@ -4,13 +4,11 @@
  */
 (function () {
   'use strict';
-  var A = DBAlat, Q$ = DBSoal, G = A.G, PI = A.PI, rnd = A.rnd, cl = A.cl, ez = A.ez, fall = A.fall, pop = A.pop, m = Q$.m, n = Q$.n, ri = Q$.ri, pick = Q$.pick, near = Q$.near, UP = 7.6;
+  var A = DBAlat, Q$ = DBSoal, G = A.G, PI = A.PI, rnd = A.rnd, cl = A.cl, ez = A.ez, fall = A.fall, pop = A.pop, m = Q$.m, n = Q$.n, ri = Q$.ri, pick = Q$.pick, near = Q$.near, cyl = A.cyl, tip = A.tip, UP = 7.6;
   var SIGN = { t: 'SPACE STATION', y: 11.2, z: -3.4, rz: 5.4, rw: 7.4, vz: 8.6, w: 17.5, u: .215, post: false };
   var PAD = [['#94a3b8', '#f59e0b'], ['#60a5fa', '#fde047'], ['#334155', '#22d3ee']], ROC = [['#f1f5f9', '#ef4444', '#1e3a8a'], ['#38bdf8', '#f97316', '#0f3d6e'], ['#1f2937', '#fbbf24', '#b91c1c']], SOL = ['#1d4ed8', '#7c3aed', '#d97706'], FIRE = [['#ffb020', '#fff2b0'], ['#ff4fd8', '#5ef2ff'], ['#7c5cff', '#8dffd6']];
 
   /* ---------- benda ---------- */
-  function cyl(L, P, x, y, z, r, h, c, e) { for (var i = 0; i < 4; i++) L.box(P, x, y, z, r * 2, h, r * .84, c, e || 0, i * PI / 4); }
-  function tip(L, P, x, y, z, r, h, c, k, e) { for (var i = 0; i < k; i++) cyl(L, P, x, y + h * (i + .5) / k, z, r * (1 - (i + .4) / k), h / k * 1.02, c, e); }
   function r1(L, P, c) { cyl(L, P, 0, 1.6, 0, 1.15, 3.2, c[0]); cyl(L, P, 0, .5, 0, 1.2, .3, c[1]); cyl(L, P, 0, 3, 0, 1.2, .24, c[1]); cyl(L, P, 0, -.2, 0, .7, .5, '#475569'); L.box(P, 0, 1.9, 1.16, .5, 1.4, .06, c[2]); for (var i = 0; i < 4; i++) L.box(G(P, 0, 0, 0, i * PI / 2 + PI / 4), 0, .5, 1.5, .16, 1.2, .9, c[1]); }
   function r2(L, P, c, lit) { cyl(L, P, 0, 1.2, 0, 1, 2.4, c[0]); cyl(L, P, 0, 2.3, 0, 1.04, .22, c[2]); for (var i = 0; i < 4; i++) L.box(G(P, 0, 1.4, 0, i * PI / 2), 0, 0, 1, .5, .5, .08, '#bae6fd', lit); cyl(L, P, 0, .2, 0, 1.06, .2, c[1]); }
   function r3(L, P, c) { tip(L, P, 0, 0, 0, 1, 1.9, c[1], 5); L.box(P, 0, 2.1, 0, .08, .7, .08, '#e2e8f0'); L.box(P, 0, 2.5, 0, .18, .18, .18, '#ff3b5c', 1); }

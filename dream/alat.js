@@ -91,6 +91,7 @@
   function hat(L, h, id) {
     var B = function (x, y, z, w, hh, d, c, e, rz) { L.box(h, x, y, z, w, hh, d, c, e || 0, 0, 0, rz || 0); }, s, i;
     if (id === 'ikat') { B(0, .58, 0, .76, .12, .74, '#ef4444'); B(.3, .5, -.44, .1, .34, .06, '#ef4444', 0, .3); }
+    else if (id === 'chef') { B(0, .78, 0, .74, .26, .72, '#ffffff'); B(0, 1.06, 0, .9, .36, .86, '#ffffff'); B(.1, 1.28, .04, .6, .2, .6, '#f1f5f9'); }
     else if (id === 'kucing') { for (s = -1; s < 2; s += 2) { B(s * .22, .9, 0, .22, .26, .16, '#1f2937'); B(s * .22, .88, .09, .1, .14, .02, '#f9a8d4'); } }
     else if (id === 'sihir') { B(0, .8, 0, 1.1, .08, 1.1, '#4338ca'); B(0, 1, 0, .66, .34, .66, '#4f46e5'); B(0, 1.3, -.04, .42, .34, .42, '#4f46e5'); B(.06, 1.58, -.1, .2, .28, .2, '#6366f1'); B(0, 1.02, .35, .2, .2, .04, '#fde047', .8, .785); }
     else if (id === 'robot') { B(0, .5, 0, .8, .72, .76, '#64748b'); B(0, .42, .39, .6, .2, .04, '#22d3ee', 1); B(0, 1, 0, .08, .3, .08, '#94a3b8'); B(0, 1.16, 0, .16, .16, .16, '#f43f5e', 1); }
@@ -169,7 +170,9 @@
   function wall(L, P, x, y, z, w, h, d, c1, c2, q, nx, ny, hole) {
     var i, j, N = nx * ny, bw = w / nx, bh = h / ny; for (j = 0; j < ny; j++) for (i = 0; i < nx; i++) { if (hole && hole(i, j)) continue; var k = cl(q * (N + 6) - (j * nx + i)) ; if (k <= 0) continue; k = k > 1 ? 1 : k; var r = 1 - Math.min(1, k / 1); L.box(P, x - w / 2 + (i + .5) * bw, y + (j + .5) * bh + r * 4, z + r * 3, bw * .985, bh * .985, d, (i + j) & 1 ? c1 : c2, 0, r * 2); }
   }
+  function cyl(L, P, x, y, z, r, h, c, e) { for (var i = 0; i < 4; i++) L.box(P, x, y, z, r * 2, h, r * .84, c, e || 0, i * PI / 4); }   // tabung dari 4 balok
+  function tip(L, P, x, y, z, r, h, c, k, e) { for (var i = 0; i < k; i++) cyl(L, P, x, y + h * (i + .5) / k, z, r * (1 - (i + .4) / k), h / k * 1.02, c, e); }   // kerucut
   function flower(L, P, x, z, c, s) { s = s || 1; L.box(P, x, .22 * s, z, .07 * s, .44 * s, .07 * s, '#3f9c4c'); L.box(P, x, .5 * s, z, .3 * s, .16 * s, .3 * s, c); L.box(P, x, .58 * s, z, .14 * s, .08 * s, .14 * s, '#ffe14d'); }
 
-  window.DBAlat = { G: G, col: col, PI: PI, rnd: rnd, cl: cl, ez: ez, fall: fall, pop: pop, STYLE: STYLE, build: build, sky: sky, tree: tree, human: human, guest: guest, cheer: cheer, pet: pet, bird: bird, text: text, textW: textW, opening: opening, openFilm: openFilm, signHit: HIT_SIGN, wall: wall, flower: flower };
+  window.DBAlat = { G: G, col: col, PI: PI, rnd: rnd, cl: cl, ez: ez, fall: fall, pop: pop, STYLE: STYLE, build: build, sky: sky, tree: tree, human: human, guest: guest, cheer: cheer, pet: pet, bird: bird, text: text, textW: textW, opening: opening, openFilm: openFilm, signHit: HIT_SIGN, wall: wall, cyl: cyl, tip: tip, flower: flower };
 })();
