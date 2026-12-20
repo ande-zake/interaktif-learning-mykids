@@ -1734,7 +1734,9 @@
                     // Pastikan pakai penyebut ramah (2,4,5,10) agar mudah disederhanakan
                     const friendlyDens = [2, 4, 5, 10];
                     const fDen = friendlyDens[Math.floor(Math.random() * friendlyDens.length)];
-                    const fNum = Math.floor(Math.random() * (fDen - 1)) + 1;
+                    // pembilang tanpa faktor bersama, supaya jawabannya sungguh paling sederhana (bukan 2/4 atau 5/10)
+                    const fNums = Array.from({ length: fDen - 1 }, (_, n) => n + 1).filter(n => gcd(n, fDen) === 1);
+                    const fNum = fNums[Math.floor(Math.random() * fNums.length)];
                     const fPct = (fNum / fDen) * 100;
                     const correctFrac = `${fNum}/${fDen}`;
 

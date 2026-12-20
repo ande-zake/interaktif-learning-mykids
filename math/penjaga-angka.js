@@ -131,10 +131,10 @@
       var s = st(x); if (full && !s.read) { s.read = 1; save.coins += 20; FX.coins(box, coinBtn, 4); SND.buy(); I.toast('🏕️ Belajar sampai selesai! +' + COIN(20)); }
       s.camp = 1; store(); islandScreen(x);
     }
-    function failed() { box.innerHTML = ''; var a = el('a', 'card-w door', '<b>📖 Buka penjelasan ' + esc(pg.title) + ' ➡️</b><span>Penjelasan tidak bisa dimuat di sini, tapi bisa dibuka di halamannya.</span>'); a.href = '../' + pg.href; box.appendChild(a); }
+    function failed(own) { box.innerHTML = ''; var a = el('a', 'card-w door', own ? '<b>🎮 Main ' + esc(pg.title) + ' ➡️</b><span>Materi ini punya permainan belajar sendiri. Coba di sana, lalu kembali ke pulau ini untuk duel.</span>' : '<b>📖 Buka penjelasan ' + esc(pg.title) + ' ➡️</b><span>Penjelasan tidak bisa dimuat di sini, tapi bisa dibuka di halamannya.</span>'); a.href = '../' + pg.href; box.appendChild(a); }
     fetch('../' + pg.href).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) {
       if (my !== run) return;
-      var doc = new DOMParser().parseFromString(t, 'text/html'), steps = doc.querySelector('.steps'); if (!steps) return failed();
+      var doc = new DOMParser().parseFromString(t, 'text/html'), steps = doc.querySelector('.steps'); if (!steps) return failed(true);
       box.innerHTML = ''; box.appendChild(document.importNode(steps, true));
       // skrip kecil halaman itu (isi tabel, kosakata) dijalankan dengan init pengganti
       var me = Object.assign({}, TT, { init: function (cfg) { TT.mountVocab(cfg.vocab); } });

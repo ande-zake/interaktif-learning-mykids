@@ -297,3 +297,11 @@
 .q-visual .hg-svg { width: 150px; }
 .q-visual .fr { font-size: 26px; }
 .q-text .fr, .mcq-opt .fr, .check-q .fr, .check-opt .fr { font-size: 1em; }
+
+/* berjalan mundur (operasi kebalikan) */
+.iv { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.iv-row { display: flex; align-items: center; gap: 6px; }
+.iv-box, .iv-gap { min-width: 58px; text-align: center; } .iv-box { border: 3px solid #CBD5E1; border-radius: 12px; background: #FFFFFF; padding: 8px 6px; font-size: 22px; font-weight: bold; }
+.iv-box.on { border-color: #F97316; background: #FFEDD5; }
+.iv-op { min-width: 86px; text-align: center; font-size: 17px; font-weight: bold; color: #1D4ED8; } .iv-row.back .iv-op { color: #C2410C; } .iv-op.off { opacity: 0.18; }
+@media (max-width: 480px) { .iv-box, .iv-gap { min-width: 42px; } .iv-box { font-size: 17px; padding: 7px 3px; } .iv-op { min-width: 62px; font-size: 14px; } .iv-row { gap: 3px; } }

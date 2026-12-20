@@ -596,7 +596,7 @@
       solvedThisProblem = true;
       const solved = getSolvedCounts().slice();
       solved[currentLevelIdx] = (solved[currentLevelIdx] || 0) + 1;
-      TamanProgress.setData(PROGRESS_ID, { solved });
+      TamanProgress.setData(PROGRESS_ID, Object.assign({}, TamanProgress.getData(PROGRESS_ID), { solved }));
       const total = solved.reduce((sum, n) => sum + starsForCount(n), 0);
       TamanProgress.setStars(PROGRESS_ID, total, 15);
       updateLevelStars();

@@ -1215,4 +1215,34 @@
     }
     render();
   });
+
+  /* ================================================================
+     BERJALAN MUNDUR (operasi kebalikan) untuk mencari angka yang hilang
+     params: { res: hasil, ops: [['×', 3], ['+', 4]] }  dibaca: □ × 3, lalu + 4, hasilnya res
+     Setiap ketukan berjalan satu langkah mundur.
+     ================================================================ */
+  W.register('inverse', function (host, p, api) {
+    var ops = p.ops || [['+', 5]], INV = { '+': '−', '−': '+', '×': '÷', '÷': '×' }, at = ops.length, vals = [], v = p.res;
+    vals[ops.length] = v;
+    for (var i = ops.length - 1; i >= 0; i--) { var o = ops[i][0], n = ops[i][1]; v = o === '+' ? v - n : o === '−' ? v + n : o === '×' ? v / n : v * n; vals[i] = v; }
+    var stage = el('div', 'iv'), info = el('div', 'fb-info'), btn = el('button', 'btn primary');
+    host.appendChild(stage); host.appendChild(info); host.appendChild(btn);
+    function row(cls, sign) {
+      var h = '<div class="iv-row ' + cls + '">';
+      for (var k = 0; k <= ops.length; k++) {
+        if (cls === 'go') h += '<span class="iv-box' + (k === at ? ' on' : '') + '">' + (k >= at ? fmt(vals[k]) : k ? '…' : '□') + '</span>';
+        else h += '<span class="iv-gap"></span>';
+        if (k < ops.length) h += '<span class="iv-op' + (cls === 'back' && k < at ? ' off' : '') + '">' + sign(ops[k]) + '</span>';
+      }
+      return h + '</div>';
+    }
+    function render() {
+      stage.innerHTML = row('go', function (o) { return o[0] + ' ' + o[1] + ' ➡️'; }) + row('back', function (o) { return '⬅️ ' + INV[o[0]] + ' ' + o[1]; });
+      var o = ops[at];
+      info.innerHTML = o ? '<div class="fb-big">' + fmt(vals[at + 1]) + ' ' + INV[o[0]] + ' ' + o[1] + ' = <b>' + fmt(vals[at]) + '</b></div>' + (at ? '' : '<div>Angka di kotak □ adalah <b>' + fmt(vals[0]) + '</b>. 🎉</div>') : '<div>Kita tahu hasilnya <b>' + fmt(p.res) + '</b>. Berjalan mundur, pakai operasi kebalikan.</div>';
+      btn.innerHTML = at ? '⬅️ Mundur satu langkah' : '🔄 Ulangi';
+    }
+    btn.addEventListener('click', function () { at = at ? at - 1 : ops.length; api.beep(at ? 'tap' : 'good'); if (!at && p.gate) api.done(); render(); });
+    render();
+  });
 })();

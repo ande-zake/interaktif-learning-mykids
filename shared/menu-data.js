@@ -52,7 +52,7 @@ window.TAMAN_MENU = {
         {
           unit: 3, title: 'Addition and Subtraction of Whole Numbers', emoji: '⚖️', examQuestions: 4,
           modules: [
-            { id: 'math/persamaan', title: 'Missing Number Mystery', icon: '🎁', desc: 'Cari angka yang hilang dengan inverse operation (+ − × ÷) dan soal cerita "I think of a number…".', href: 'math/persamaan-simple.html', status: 'ready', maxStars: 15 },
+            { id: 'math/persamaan', title: 'Missing Number Mystery', icon: '🎁', desc: 'Cari angka yang hilang dengan inverse operation (+ − × ÷) dan soal cerita "I think of a number…".', href: 'math/persamaan-simple.html', status: 'ready', maxStars: 15, quiz: ['math/persamaan.data.js'], island: 'math/add-subtract' },
             { id: 'math/add-subtract', title: 'Odd & Even, Smart Adding', icon: '➕', desc: 'Ganjil-genap dan cara cepat menjumlah & mengurang (termasuk unit 13.1).', href: 'math/add-subtract.html', status: 'ready', maxStars: 3, quiz: ['math/add-subtract.data.js', 'math/add-subtract.id.js'] }
           ]
         },
@@ -72,7 +72,7 @@ window.TAMAN_MENU = {
           unit: '7·11', title: 'Fractions and Percentages', emoji: '🍕', examQuestions: 5,
           modules: [
             { id: 'math/fractions', title: 'Fractions, Amounts, Adding & Percentages', icon: '🧁', desc: '1/4 of 20, mengurutkan pecahan, 2/7 + 3/7, dan persen (sesuai kisi-kisi).', href: 'math/fractions.html', status: 'ready', maxStars: 3, quiz: ['math/fractions.data.js', 'math/fractions.id.js'] },
-            { id: 'math/pecahan', title: 'Jago Pecahan & Persen', icon: '🍕', desc: 'Fractions, equivalent fractions, fractions of amounts & percentages (juga 13.2).', href: 'math/pecahan.html', status: 'ready', maxStars: 15 }
+            { id: 'math/pecahan', title: 'Jago Pecahan & Persen', icon: '🍕', desc: 'Fractions, equivalent fractions, fractions of amounts & percentages (juga 13.2).', href: 'math/pecahan.html', status: 'ready', maxStars: 15, quiz: ['math/pecahan.data.js'], island: 'math/fractions' }
           ]
         },
         {
