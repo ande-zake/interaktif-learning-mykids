@@ -25,7 +25,7 @@
   function say(t) { if (save.sound && TT) TT.speak(plain(t).replace(/_{2,}|…/g, ' … '), .85, 'en'); }
   function hush() { try { window.speechSynthesis.cancel(); } catch (e) { /* tidak ada suara */ } }
   function en(text, id, cls) { var d = el('p', 'en ' + (cls || ''), text + (id ? '<small>' + id + '</small>' : '')), b = el('button', 'dengar', '🔊'); b.type = 'button'; b.setAttribute('aria-label', 'Dengarkan kalimat bahasa Inggris'); b.addEventListener('click', function () { say(text); }); d.insertBefore(b, d.firstChild); return d; }
-  function pop(t, cls) { var p = el('div', 'pop ' + (cls || ''), t); pops.appendChild(p); setTimeout(function () { p.remove(); }, 1500); }
+  function pop(t, cls) { [].forEach.call(pops.querySelectorAll('.pop'), function (x) { x.remove(); }); var p = el('div', 'pop ' + (cls || ''), t); pops.appendChild(p); setTimeout(function () { p.remove(); }, 1500); }
   function toast(t) { var p = el('div', 'kabar', t); pops.appendChild(p); setTimeout(function () { p.remove(); }, 3600); }
   function earn(n, why) { save.bp += n; store(); if (n) { pop('+' + n + ' BP' + (why ? ' <small>' + why + '</small>' : '')); S.fx('coin', .12); } head(); }
   function G(g) { var o = save.goals[g.id]; if (!o) o = save.goals[g.id] = { n: 0, V: [0, 0, 0, 0, 0, 0, 0], buy: 0, bag: {}, deco: [], ok: 0, all: 0, star: 0 }; return o; }

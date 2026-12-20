@@ -149,7 +149,7 @@
     var k = 1 - dk * .86, sp = space, nt = [.004, .006, .02]; function mixC(a, b) { return [0, 1, 2].map(function (n) { return a[n] + (b[n] - a[n]) * sp; }); }
     var glow = g && g.glow && !st.town && pl.k < .6 ? g.glow(T, t) : null;
     E.render({
-      t: t, sun: S0.sun, sunC: m3(mixC(S0.sunC, [2.1, 2, 1.8]), 1 - dk * .95), skyA: m3(mixC(S0.skyA, [.16, .2, .34]), k), gndA: m3(mixC(S0.gndA, [.1, .16, .3]), k), top: m3(mixC(S0.top, nt), 1 - dk * .93), hor: m3(mixC(S0.hor, nt), 1 - dk * .88), low: m3(mixC(S0.low, nt), 1 - dk * .88),
+      t: t, sun: S0.sun, sunC: m3(mixC(S0.sunC, [1.6, 1.52, 1.36]), 1 - dk * .95), skyA: m3(mixC(S0.skyA, [.16, .2, .34]), k), gndA: m3(mixC(S0.gndA, [.1, .16, .3]), k), top: m3(mixC(S0.top, nt), 1 - dk * .93), hor: m3(mixC(S0.hor, nt), 1 - dk * .88), low: m3(mixC(S0.low, nt), 1 - dk * .88),
       star: Math.max(S0.star, sp, dk > .5 ? (dk - .5) * 1.4 : 0), wat: g && g.wat && !st.town ? g.wat(st.V, S0) : S0.wat, fogD: S0.fogD * (1 - sp) * (st.town ? .5 : 1), edge: S0.edge, soft: S0.soft, shR: st.town ? 27 : view.n === 'idle' || act ? 19 : 17, bloom: S0.bloom + dk * .5 + sp * .2, tilt: S0.tilt * (view.n === 'place' ? .3 : 1), sat: S0.sat, pl: glow ? glow.p : pl.p, pc: glow ? m3(col(glow.c), glow.k) : m3(pl.c, pl.k), lv: st.lv,
       lamp: lamp, wave: g && g.tank && T[2] > 0 && T[2] < 900 ? 1.9 : 1, flash: flash, fade: 0, ch: shake
     }, c, ps);
