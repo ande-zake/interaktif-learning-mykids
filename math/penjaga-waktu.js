@@ -12,15 +12,17 @@
   var ID = 'math/penjaga-waktu', F = window.PWFigur, FX = window.PWFx, P = window.TamanProgress;
   var game = document.getElementById('game');
 
+  var ALL = [1, 2, 3], SOON = ['4 · Quarter & half', '5 · a.m. / p.m.', '6 · Berapa lama?', '7 · Jadwal'];   // bab yang siap dan yang menyusul
+
   /* ================= data tersimpan ================= */
   var save = Object.assign({ hero: null, ch: {}, errs: {}, sound: true, coins: null, owned: {}, gear: {}, pow: {} }, P.getData(ID));
   if (save.coins == null) {   // simpanan sebelum ada koin: hadiah sesuai bintang yang sudah diraih
-    save.coins = 0; [1, 2, 3].forEach(function (c) { if (save.ch[c]) save.coins += 50 + save.ch[c] * 20; });
+    save.coins = 0; ALL.forEach(function (c) { if (save.ch[c]) save.coins += 50 + save.ch[c] * 20; });
   }
   function store() {
     P.setData(ID, save);
-    var s = 0; [1, 2, 3].forEach(function (c) { s += save.ch[c] || 0; });
-    P.setStars(ID, s, 9);
+    var s = 0; ALL.forEach(function (c) { s += save.ch[c] || 0; });
+    P.setStars(ID, s, ALL.length * 3);
   }
 
   /* ================= util ================= */
@@ -37,6 +39,14 @@
   var coinBtn = document.getElementById('nav-coin'), coinN = document.getElementById('coin-n');
   function coinLabel() { coinN.textContent = save.coins; coinBtn.hidden = !save.hero; }
   function COIN(n) { return n + ' <span class="coin"></span>'; }
+
+  var toasts = [], toastOn = false;
+  function toast(html) { toasts.push(html); if (!toastOn) nextToast(); }
+  function nextToast() {
+    var h = toasts.shift(); toastOn = !!h; if (!h) return;
+    var t = el('div', 'toast', h); t.setAttribute('role', 'status'); document.body.appendChild(t); SND.coin();
+    setTimeout(function () { t.remove(); nextToast(); }, 2600);
+  }
 
   var ctx;
   function tone(notes, type, gap) {
@@ -154,11 +164,11 @@
 
   /* ================= BAB ================= */
   var CH = {
-    1: { t: 'Jarum Pendek', m: 'Arun, penjaga fajar', foe: 'Kabut Lupa', boss: 'Kabut Besar Lupa-Jam', needle: ['#F59E0B', 'Jarum Fajar'], move: ['Sinar Fajar!', 'Tebasan Pagi!'],
+    1: { say: 'Lihat angka yang sudah dilewati.', t: 'Jarum Pendek', m: 'Arun, penjaga fajar', foe: 'Kabut Lupa', boss: 'Kabut Besar Lupa-Jam', needle: ['#F59E0B', 'Jarum Fajar'], move: ['Sinar Fajar!', 'Tebasan Pagi!'],
       small: ['set1', 'read1', 'between1'], bossQ: ['between1', 'near1', 'set1', 'between1', 'near1'] },
-    2: { t: 'Jarum Panjang', m: 'Gentala, penabuh genta', foe: 'Kabut Hitung', boss: 'Kabut Besar Bongkah-Menit', needle: ['#16A34A', 'Jarum Genta'], move: ['Lompatan Lima!', 'Gema Genta!'],
+    2: { say: 'Setiap angka = lompat 5 menit.', t: 'Jarum Panjang', m: 'Gentala, penabuh genta', foe: 'Kabut Hitung', boss: 'Kabut Besar Bongkah-Menit', needle: ['#16A34A', 'Jarum Genta'], move: ['Lompatan Lima!', 'Gema Genta!'],
       small: ['set2', 'read2', 'set2'], bossQ: ['read2', 'set2', 'num2', 'read2', 'set2'] },
-    3: { t: 'Dua Jarum', m: 'Si Kembar Jarum', foe: 'Kabut Tukar', boss: 'Kabut Besar Si Ruwet', needle: ['#DB2777', 'Jarum Kembar'], move: ['Putaran Kembar!', 'Serangan Dua Jarum!'],
+    3: { say: 'Biru dulu, lalu merah.', t: 'Dua Jarum', m: 'Si Kembar Jarum', foe: 'Kabut Tukar', boss: 'Kabut Besar Si Ruwet', needle: ['#DB2777', 'Jarum Kembar'], move: ['Putaran Kembar!', 'Serangan Dua Jarum!'],
       small: ['read3', 'set3', 'pick3'], bossQ: ['read3', 'set3', 'pick3', 'read3', 'set3'] }
   };
   var ERR = { hourNext: 'jam yang belum sampai (7:45 dibaca 8:45)', near: 'arti "hampir" dan "lewat sedikit"', minuteNumber: 'angka di jam = kelipatan 5 menit', count5: 'menghitung lompat 5', swap: 'jarum pendek dan panjang tertukar', hour: 'posisi jarum pendek', minute: 'posisi jarum panjang' };
@@ -314,7 +324,7 @@
     box.appendChild(tabs); grid.appendChild(view); grid.appendChild(list); box.appendChild(grid); game.appendChild(box);
 
     function demo(id) {   // jurus diperagakan langsung
-      var A = makeArena(), busy = false; A.light(0.1); A.me.appendChild(F.lite(heroFig(), 3)); A.foe.appendChild(F.lite(F.monster(1, false), 2)); view.appendChild(A.box);
+      var A = makeArena(2), busy = false; A.light(0.1); A.me.appendChild(F.lite(heroFig(), 3)); A.foe.appendChild(F.lite(F.monster(1, false), 2)); view.appendChild(A.box);
       function go() { if (busy || !A.box.isConnected) return; busy = true; SND.swing(); var f = FX.attack(A.box, A.me, A.foe, { ok: true, move: id, color: save.hero.needle, foeColors: F.FOG[1] }); setTimeout(function () { SND.hit(); }, f.hit); setTimeout(function () { busy = false; }, f.end); }
       setTimeout(go, 350);
       var b = el('button', 'chip', '▶️ Lihat lagi'); b.addEventListener('click', go); view.appendChild(b);
@@ -367,10 +377,29 @@
   var SKIN = ['#FFDBAC', '#F1C27D', '#D9A066', '#A86B3C', '#6F4424'];
   var HAIRC = ['#3F2A1D', '#1E293B', '#B45309', '#0D9488', '#7C3AED', '#EAB308', '#DB6B97'];
   var CLOAK = ['#0EA5E9', '#DC2626', '#EA580C', '#15803D', '#7C3AED', '#334155', '#DB2777'];
-  function needles() { var n = [['#94A3B8', 'Jarum Besi']]; [1, 2, 3].forEach(function (c) { if (save.ch[c]) n.push(CH[c].needle); }); return n; }
+  function needles() { var n = [['#94A3B8', 'Jarum Besi']]; ALL.forEach(function (c) { if (save.ch[c]) n.push(CH[c].needle); }); return n; }
 
   function nav(map) { coinBtn.disabled = false; document.getElementById('nav-map').hidden = !map; document.getElementById('nav-menu').hidden = !!map; }
   function screen() { game.innerHTML = ''; window.scrollTo(0, 0); }
+
+  function startScreen() {   // pertama kali: satu ketukan langsung main, dandan belakangan lewat "Ubah"
+    screen(); nav(false); coinLabel();
+    var box = el('section', 'card-w first'), inp = el('input');
+    box.appendChild(el('h1', '', '🕰️ Penjaga Waktu'));
+    box.appendChild(el('p', '', 'Kabut mengacaukan semua jam di Desa Jam! <b>Ketuk pendekarmu</b> untuk mulai.'));
+    var g = el('div', 'pickers');
+    [['l', 'pendek', CLOAK[0], 'Laki-laki'], ['p', 'dua', CLOAK[4], 'Perempuan']].forEach(function (x) {
+      var h = { sex: x[0], skin: SKIN[1], hair: x[1], hairC: HAIRC[0], cloak: x[2], needle: '#94A3B8' }, b = el('button', 'picker');
+      b.appendChild(stage(F.hero(h))); b.appendChild(el('b', '', x[3]));
+      b.addEventListener('click', function () { h.name = inp.value.trim() || 'Pendekar'; save.hero = h; store(); SND.hit(); startChapter(1); });
+      g.appendChild(b);
+    });
+    box.appendChild(g);
+    var nm = el('div', 'opt-row', '<b><label for="hero-name">Nama pendekar (boleh dikosongkan)</label></b>'); inp.id = 'hero-name'; inp.maxLength = 14; inp.placeholder = 'Tulis nama…'; inp.autocomplete = 'off';
+    nm.appendChild(inp); box.appendChild(nm);
+    box.appendChild(el('p', 'sub', 'Rambut, warna, dan skin bisa diganti nanti di peta.'));
+    game.appendChild(box);
+  }
 
   function makerScreen() {
     screen(); nav(!!save.hero); coinLabel();
@@ -405,7 +434,7 @@
     });
     row('Rambut', 'hair', [['pendek', 'Pendek'], ['jabrik', 'Jabrik'], ['bob', 'Bob'], ['panjang', 'Panjang'], ['kuncir', 'Kuncir'], ['dua', 'Kuncir dua'], ['kepang', 'Kepang']], false, function () { hairPicked = true; });
     row('Warna rambut', 'hairC', HAIRC, true); row('Warna kulit', 'skin', SKIN, true); row('Warna jubah', 'cloak', CLOAK, true);
-    row('Warna senjata' + (needles().length < 4 ? ' (menangkan bab untuk warna baru)' : ''), 'needle', needles(), true);
+    row('Warna senjata' + (needles().length <= ALL.length ? ' (menangkan bab untuk warna baru)' : ''), 'needle', needles(), true);
     var go = el('button', 'big-btn', save.hero ? '✔️ Simpan' : '🗡️ Mulai petualangan'); go.style.marginTop = '16px';
     go.addEventListener('click', function () { h.name = inp.value.trim() || 'Pendekar'; save.hero = h; store(); SND.hit(); mapScreen(); });
     side.appendChild(go);
@@ -413,17 +442,23 @@
   }
 
   /* ================= LAYAR: peta ================= */
+  function albumScreen() { screen(); nav(true); coinLabel(); game.appendChild(M.album(SOON)); }
+  function reportScreen() { screen(); nav(!!save.hero); coinLabel(); game.appendChild(M.report()); }
+
   function mapScreen() {
-    screen(); nav(false); coinLabel();
-    var v = el('section', 'village'), top = el('div', 'village-top'), next = [1, 2, 3].filter(function (c) { return !save.ch[c]; })[0];
+    screen(); nav(false); M.ensure(); coinLabel(); toasts = toasts.filter(function (t) { return t.indexOf('di peta') < 0; });
+    var v = el('section', 'village'), top = el('div', 'village-top'), next = ALL.filter(function (c) { return !save.ch[c]; })[0];
     top.appendChild(stage(heroFig()));
-    var t = el('div', '', '<b style="font-size:20px">Halo, ' + esc(save.hero.name) + '!</b><p style="font-size:15px">' + (next ? 'Ayo belajar dari guru di Bab ' + next + '.' : 'Tiga bab selesai! Ulangi untuk bintang dan koin.') + '</p><p class="goal">' + goalText() + '</p>'); t.style.flex = '1';
+    var t = el('div', '', '<b style="font-size:20px">Halo, ' + esc(save.hero.name) + '!</b><p style="font-size:15px">' + (next ? 'Ayo belajar dari guru di Bab ' + next + '.' : 'Semua bab selesai! Ulangi untuk bintang dan koin.') + '</p><p class="goal">' + goalText() + '</p>'); t.style.flex = '1';
     var ed = el('button', 'chip', '🎨 Ubah'); ed.addEventListener('click', makerScreen);
     var sh = el('button', 'chip shop-b', '🛒 Toko'), bx = el('div', 'vt-btns'); sh.addEventListener('click', function () { SND.tap(); shopScreen(); });
-    bx.appendChild(sh); bx.appendChild(ed); top.appendChild(t); top.appendChild(bx); v.appendChild(top);
+    var al = el('button', 'chip', '📖 Album'); al.addEventListener('click', function () { SND.tap(); albumScreen(); });
+    bx.appendChild(sh); bx.appendChild(al); bx.appendChild(ed); top.appendChild(t); top.appendChild(bx); v.appendChild(top);
+    function claimed(b) { FX.coins(b, coinBtn, 5); SND.buy(); coinLabel(); v.querySelector('.misi').replaceWith(M.panel(claimed)); }
+    v.appendChild(M.panel(claimed));
     var g = el('div', 'stations');
-    [1, 2, 3].forEach(function (c) {
-      var s = save.ch[c] || 0, b = el('button', 'station' + (c === next ? ' next' : ''));
+    ALL.forEach(function (c) {
+      var s = save.ch[c] || 0, b = el('button', 'station w' + c + (c === next ? ' next' : ''));
       if (c === next) b.appendChild(el('span', 'flag', 'Mulai di sini'));
       b.appendChild(stage(F.master(c)));
       b.appendChild(el('div', '', '<h2>Bab ' + c + ' · ' + CH[c].t + '</h2><p>' + CH[c].m + '</p><div class="st" aria-label="' + s + ' dari 3 bintang">' + '⭐'.repeat(s) + '<span style="opacity:.28">' + '⭐'.repeat(3 - s) + '</span></div>'));
@@ -431,14 +466,17 @@
       g.appendChild(b);
     });
     v.appendChild(g);
-    v.appendChild(el('div', 'soon', ['4 · Quarter & half', '5 · a.m. / p.m.', '6 · Berapa lama?', '7 · Jadwal', '👑 Raja Kabut'].map(function (x) { return '<span>🔒 Segera: ' + x + '</span>'; }).join('')));
+    v.appendChild(el('div', 'soon', SOON.concat('👑 Raja Kabut').map(function (x) { return '<span>🔒 Segera: ' + x + '</span>'; }).join('')));
     game.appendChild(v);
+    var pr = el('button', 'parent-l', '👨‍👩‍👧 Laporan untuk orang tua'); pr.addEventListener('click', reportScreen); game.appendChild(pr);
+    M.badges();
   }
 
   /* ================= LAYAR: pertarungan ================= */
   var run = 0;   // pengaman: batalkan timer bila pemain keluar dari bab
-  function makeArena() {
-    var b = el('section', 'arena', '<div class="dawn"></div><div class="orb moon"></div><div class="orb sun"></div><div class="hill b" style="left:0;width:17%;height:58px"></div><div class="hill" style="left:12%;width:22%;height:32px"></div><div class="hill b" style="right:22%;width:16%;height:26px"></div><div class="hill" style="right:0;width:24%;height:50px"></div><div class="ground"></div>');
+  function makeArena(c) {
+    var b = el('section', 'arena w' + c, '<div class="dawn"></div><div class="orb moon"></div><div class="orb sun"></div><div class="cl"></div><div class="cl c2"></div><div class="hill b" style="left:0;width:17%;height:58px"></div><div class="hill" style="left:12%;width:22%;height:32px"></div><div class="hill b" style="right:22%;width:16%;height:26px"></div><div class="hill" style="right:0;width:24%;height:50px"></div><div class="ground"></div>');
+    b.insertBefore(window.PWDunia.scene(c), b.lastChild);
     var me = el('div', 'actor me stage'), foe = el('div', 'actor foe stage');
     b.appendChild(me); b.appendChild(foe);
     return { box: b, me: me, foe: foe, light: function (x) {
@@ -456,7 +494,7 @@
     var my = ++run, C = CH[c], slots = C.small.concat(C.bossQ), slot = 0, first = true, miss = 0, clean = 0, errs = {}, used = {};
     var combo = 0, best = 0, earned = 0, hints = lv('hint'), shields = lv('shield');
     screen(); nav(true); coinLabel(); coinBtn.disabled = true;
-    var A = makeArena(), arena = A.box, me = A.me, foe = A.foe, light = A.light, hp = el('div', 'hp'), step = el('div', 'steps-pw'), owl = stage(F.owl());
+    var A = makeArena(c), arena = A.box, me = A.me, foe = A.foe, light = A.light, hp = el('div', 'hp'), step = el('div', 'steps-pw'), owl = stage(F.owl());
     me.appendChild(F.lite(heroFig(), 3)); arena.appendChild(hp); arena.appendChild(step);
     var panel = el('section', 'card-w'); panel.style.marginTop = '14px';
     game.appendChild(arena); game.appendChild(panel);
@@ -527,6 +565,7 @@
         if (lock) return; lock = true;
         reveal();
         if (hb) hb.remove();
+        var was = first; if (was) M.record(c, r.ok, r.tag);
         var kill = r.ok && (slot < 3 || slot === 7), done = slot, note = '', jurus = '', f;
         if (r.ok) {
           if (first) { clean++; combo++; best = Math.max(best, combo); }
@@ -546,6 +585,7 @@
             arena.appendChild(g); setTimeout(function () { g.remove(); }, 1250);
             FX.coins(foe, coinBtn, 4); later(function () { SND.coin(); coinLabel(); }, 620);
             if (!kill) hud();
+            M.tick({ c: c, first: was, combo: combo, boss: done === 7 });
             L.side.appendChild(tiko(q.good, true));
           }, f.hit + 20);
           if (kill) later(function () { foe.classList.remove('enter'); foe.innerHTML = ''; foe.appendChild(F.lite(F.cloud(), 2)); FX.appear(foe); light(slot / 8); }, f.gone || f.hit + 60);
@@ -586,6 +626,7 @@
         L.side.appendChild(mc);
       }
       if (hb) L.side.appendChild(hb);
+      window.PWTest.now = { q: q, K: K, slot: slot };   // hanya untuk pengujian otomatis
     }
 
     /* ---- hasil ---- */
@@ -594,6 +635,7 @@
       var st = clean >= 7 ? 3 : clean >= 5 ? 2 : 1, isNew = !save.ch[c];
       save.ch[c] = Math.max(save.ch[c] || 0, st);
       if (isNew) save.hero.needle = C.needle[0];
+      if (clean === 8) M.perfect();
       var hits = earned, bonus = earn(st * 20), firstB = isNew ? earn(50) : 0;
       store(); SND.win(); screen(); coinLabel(); coinBtn.disabled = false;
       var r = el('section', 'card-w result', '<h1>Jam di Desa kembali berputar! 🎉</h1><div class="stars" aria-label="' + st + ' bintang">' + '⭐'.repeat(st) + '<span style="opacity:.25">' + '⭐'.repeat(3 - st) + '</span></div><p>' + clean + ' dari 8 serangan langsung kena di percobaan pertama.</p>');
@@ -605,14 +647,17 @@
       if (bad.length) r.appendChild(el('p', '', '🔎 Latih lagi: ' + ERR[bad[0]] + '.'));
       var bs = el('div', 'opts'); bs.style.justifyContent = 'center';
       function btn(t, fn, alt) { var b = el('button', 'big-btn' + (alt ? ' alt' : ''), t); b.addEventListener('click', fn); bs.appendChild(b); }
-      if (c < 3) btn('Bab ' + (c + 1) + ' ➡️', function () { startChapter(c + 1); });
+      if (M.ready()) r.appendChild(el('p', 'goal', '🎁 Ada hadiah misi yang bisa diambil di <b>peta</b>!'));
+      if (c < ALL.length) btn('Bab ' + (c + 1) + ' ➡️', function () { startChapter(c + 1); });
       btn('🛒 Toko', function () { shopScreen(); }, true); btn('🔁 Ulangi', function () { startChapter(c); }, true); btn('🗺️ Peta', function () { mapScreen(); }, true);
-      r.appendChild(bs); game.appendChild(r);
+      r.appendChild(bs); game.appendChild(r); M.badges();
     }
     train(0);
   }
 
   function moveName(id) { var n = ''; SHOP.jurus.groups[0].items.forEach(function (x) { if (x[0] === id) n = x[2]; }); return n; }
+
+  var M = window.PWMisi({ save: save, store: store, el: el, esc: esc, COIN: COIN, CH: CH, ALL: ALL, toast: toast, coins: coinLabel, card: function (c) { return stage(F.master(c)); } });
 
   /* ================= mulai ================= */
   document.getElementById('nav-map').addEventListener('click', function () { run++; try { speechSynthesis.cancel(); } catch (e) { /* abaikan */ } mapScreen(); });
@@ -622,5 +667,5 @@
   sb.addEventListener('click', function () { save.sound = !save.sound; store(); sLabel(); SND.tap(); });
   sLabel();
   window.PWTest = { GEN: GEN, CH: CH };
-  if (save.hero) mapScreen(); else makerScreen();
+  if (location.hash === '#laporan') reportScreen(); else if (save.hero) mapScreen(); else startScreen();
 })();
