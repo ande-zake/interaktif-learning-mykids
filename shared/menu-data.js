@@ -212,6 +212,7 @@ window.TAMAN_MENU = {
 
   // Tombol khusus di dashboard
   specials: [
+    { id: 'dream-builders', title: 'Dream Builders', icon: '🏗️', desc: 'Game membangun impianmu. Kerjakan Job Math, Science, dan English, lalu bangun dan buka untuk semua orang!', href: 'dream/dream-builders.html', status: 'ready' },
     { id: 'misi-ujian', title: 'Mock Ujian', icon: '🎯', desc: 'Simulasi EASE 1 + soal asli EASE tahun lalu (Math & Science).', href: 'misi-ujian.html', status: 'ready' },
     { id: 'progres', title: 'Progres Bintangku', icon: '⭐', desc: 'Lihat bab mana yang sudah jago dan mana yang perlu diulang.', href: 'progres.html', status: 'ready' }
   ]

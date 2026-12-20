@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#061329">
+<script src="../shared/gate.js"></script>
+<title>Dream Builders</title>
+<link rel="stylesheet" href="../shared/style.css">
+<link rel="stylesheet" href="../shared/topic.css">
+<link rel="stylesheet" href="../shared/math.css?v=35">
+<link rel="stylesheet" href="../shared/english.css?v=35">
+<link rel="stylesheet" href="../science/energy.css?v=35">
+<link rel="stylesheet" href="../science/living-things.css?v=35">
+<link rel="stylesheet" href="../science/materials.css?v=35">
+<link rel="stylesheet" href="dream.css?v=35">
+</head>
+<body class="db">
+<canvas id="kanvas" aria-label="Dunia 3D tempat kamu membangun"></canvas>
+<div class="bilah atas"></div><div class="bilah bawah"></div>
+<div id="atas"></div>
+<div id="filmbar"><span id="adegan"></span><button id="lewati" type="button">Lewati</button></div>
+<div id="kartu" aria-live="polite"></div>
+<div id="daya"><div><i></i><span id="dayaT">TAP! POWER</span></div></div>
+<main id="panel" hidden></main>
+<div id="pops" aria-live="polite"></div>
+<section id="awal">
+  <h1>Dream<br>Builders</h1>
+  <p>Pilih impianmu, lalu bangun! Kerjakan Job, kumpulkan Build Points, beli barangnya, dan pasang sendiri.</p>
+  <div><button id="mulai" type="button">Mulai</button><button id="ganti" type="button" hidden>Ganti tokoh</button></div>
+</section>
+<section id="gagal" hidden><h2>Dunia 3D tidak bisa dibuka</h2><p>Perbarui browser di perangkat ini, atau buka lagi dari perangkat lain.</p><p><a href="../index.html">Kembali ke menu</a></p></section>
+
+<script src="../shared/progress.js?v=35"></script>
+<script src="../shared/menu-data.js?v=35"></script>
+<script src="../shared/topic.js?v=35"></script>
+<script src="../shared/math-widgets.js?v=35"></script>
+<script src="../math/penjaga-angka.soal.js?v=35"></script>
+<script src="mesin.js?v=35"></script>
+<script src="suara.js?v=35"></script>
+<script src="alat.js?v=35"></script>
+<script src="panggung.js?v=35"></script>
+<script src="soal.js?v=35"></script>
+<!-- Setiap goal satu file. Urutannya sama dengan urutan di Dream Town. -->
+<script src="goal-aquarium.js?v=35"></script>
+<script src="game.js?v=35"></script>
+</body>
+</html>
