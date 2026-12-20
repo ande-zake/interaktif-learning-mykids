@@ -300,6 +300,7 @@
   });
   add(T, 'as-word', function () {
     var kind = ri(0, 2), a = ri(250, 900), b = ri(120, 480), q, qId, ans, ex, exId;
+    if (kind !== 1 && b > a - 30) b = ri(100, a - 30);   // yang diambil tidak boleh lebih banyak dari yang ada
     if (kind === 0) { ans = a - b; q = 'A library has <b>' + a + '</b> books. <b>' + b + '</b> books are borrowed. How many books are left?'; qId = 'Perpustakaan punya ' + a + ' buku. ' + b + ' buku dipinjam. Berapa buku yang tersisa?'; ex = a + ' − ' + b + ' = ' + ans + '.'; }
     else if (kind === 1) { ans = a + b; q = 'On Saturday <b>' + a + '</b> people visit the zoo. On Sunday <b>' + b + '</b> people visit. How many people visit altogether?'; qId = 'Hari Sabtu ' + a + ' orang mengunjungi kebun binatang. Hari Minggu ' + b + ' orang. Berapa jumlah pengunjung seluruhnya?'; ex = a + ' + ' + b + ' = ' + ans + '.'; }
     else { ans = a - b; q = 'Sara has <b>' + a + '</b> stickers. She gives <b>' + b + '</b> stickers to her friends. How many stickers does she have now?'; qId = 'Sara punya ' + a + ' stiker. Ia memberi ' + b + ' stiker kepada teman-temannya. Berapa stiker Sara sekarang?'; ex = a + ' − ' + b + ' = ' + ans + '.'; }

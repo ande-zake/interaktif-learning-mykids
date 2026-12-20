@@ -64,6 +64,10 @@ body.pa { background: linear-gradient(180deg, #BAE6FD 0%, #E0F2FE 60%, #FEF3C7 1
 .kp-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; width: 100%; } .kp-keys button { border: 3px solid #CBD5E1; background: #fff; border-radius: 14px; min-height: 52px; font-size: 24px !important; font-weight: bold; box-shadow: 0 4px 0 #CBD5E1; } .kp-keys button:active { transform: translateY(3px); box-shadow: 0 1px 0 #CBD5E1; } .kp-keys .x { background: #EEF2FF; border-color: #C7D2FE; box-shadow: 0 4px 0 #C7D2FE; }
 .kp-text { font: inherit; font-size: 22px; width: 100%; border: 4px solid #1E293B; border-radius: 16px; padding: 12px 16px; text-align: center; }
 
+/* ---------- bagian latar yang bergerak: kail derek, daun, kincir ---------- */
+.hook { width: 3px; height: 22px; background: #1E293B; transform-origin: 50% 0; animation: hook 5s ease-in-out infinite; } .hook::after { content: ''; position: absolute; left: -9px; top: 22px; width: 21px; height: 15px; background: #EA580C; border-top: 4px solid #FDBA74; } @keyframes hook { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+.leaf { width: 9px; height: 7px; background: #4ADE80; animation: leaf 6s linear infinite; } .leaf.l2 { background: #FACC15; animation-delay: -3s; } @keyframes leaf { 0% { transform: none; opacity: 0; } 15% { opacity: 1; } 50% { transform: translate(-22px, 32px) rotate(160deg); } 85% { opacity: 1; } 100% { transform: translate(6px, 66px) rotate(330deg); opacity: 0; } }
+.mill { width: 60px; height: 60px; animation: mill 9s linear infinite; } .mill i { position: absolute; left: 25px; top: 0; width: 10px; height: 60px; background: linear-gradient(#FEF3C7 40%, #B45309 40% 60%, #FEF3C7 60%); } .mill i + i { transform: rotate(90deg); } @keyframes mill { to { transform: rotate(360deg); } }
 @media (max-width: 720px) {
   .isles { grid-template-columns: 1fr 1fr; gap: 10px; } .isle h2 { font-size: 15px; } .isle p { font-size: 12px; } .isle .st { font-size: 16px; } .dots i { width: 14px; } .isle .flag { left: 6px; right: auto; top: 6px; bottom: auto; font-size: 11px; padding: 2px 8px; }
   .isle-top { grid-template-columns: 1fr 110px; padding: 0; } .isle-top > .stage { height: 140px; } .isle-top > .stage .fig { --s: .62; } .isle-say { grid-column: 1 / -1; margin: 0; border-radius: 0; } .isle-say h1 { font-size: 20px; } .isle-top .twins { --s: .5 !important; }
@@ -72,4 +76,4 @@ body.pa { background: linear-gradient(180deg, #BAE6FD 0%, #E0F2FE 60%, #FEF3C7 1
   .actor.foe .chest { --s: .7; } .pa .actor.foe .boss { --s: .68; } .br .scene { bottom: 48px; } .bank { height: 50px; } .river { height: 45px; } .slot { bottom: 36px; height: 13px; } .walker { bottom: 42px; height: 120px; width: 90px; left: -45px; } .walker .fig { --s: .52; } .walker.goal { right: -14px; } .walker.goal .fig { --s: .46; } .walker.goal .twins { --s: .36; }
   .mc.long button { font-size: 16px !important; } .kp-keys button { min-height: 48px; }
 }
-@media (prefers-reduced-motion: reduce) { .fog, .river i, .plank, .splash i { animation: none; } .walker, .chest .lid, .chest .lock { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .hook, .leaf, .mill, .fog, .river i, .plank, .splash i { animation: none; } .walker, .chest .lid, .chest .lock { transition: none; } }

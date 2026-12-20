@@ -5,7 +5,7 @@
  *   name   nama pulau                       who    nama guru                say   ucapan guru (pengingat inti materi)
  *   hi     sambutan guru di kemah           s      simbol yang dicuri Kabut  c     [warna Kabut, warna muda]
  *   needle [warna, nama] senjata hadiah     move   teriakan serangan        sky   [malam atas, malam bawah, fajar atas, fajar bawah]
- *   art()  latar SVG 600 × 130 (tanah di y = 130)     moving  HTML bagian yang bergerak    teacher()  figur guru
+ *   art()  latar SVG 600 × 130 (tanah di y = 130)     moving  HTML bagian yang bergerak    still  pengganti bagian bergerak di peta    teacher()  figur guru
  *   PADunia.theme(pulau, urutan) → tema lengkap · isle(tema) → gambar pulau untuk peta · chest(n) → peti · bridge() → arena jembatan
  */
 (function () {
@@ -61,12 +61,105 @@
           tool: group(0, 38, 4, '', [cub(6, 60, 6, '#94A3B8', { y: -18 }), cub(44, 5, 34, '#CBD5E1', { y: -50 }), cub(32, 16, 24, '#FDE68A', { y: -60 }), cub(34, 6, 26, '#F472B6', { y: -70 }), cub(8, 8, 8, '#DC2626', { y: -76 })], 'rotateX(-10deg) rotateZ(8deg)') }));
       }
     },
-    // enam pulau di bawah ini memakai guru dan latar bawaan (tahap berikutnya)
-    'math/add-subtract': { name: 'Pelabuhan Hitung', icon: '⚓', say: 'Cek lagi dengan kebalikannya.', s: ['+', '−', '=', '?'], c: ['#3B6EA5', '#BAE6FD'], needle: ['#1D4ED8', 'Jarum Jangkar'], move: ['Ombak Tambah!', 'Tarikan Jangkar!'] },
-    'math/multiplication': { name: 'Hutan Kelipatan', icon: '🌳', say: 'Kelipatan itu lompatan yang sama besar.', s: ['×', '7', '÷', '8'], c: ['#3F8F5B', '#BBF7D0'], needle: ['#15803D', 'Jarum Rimba'], move: ['Akar Berganda!', 'Badai Daun!'] },
-    'math/2d-shapes': { name: 'Kota Bentuk', icon: '🔷', say: 'Hitung sisinya, cari cerminnya.', s: ['▲', '■', '⬟', '⬢'], c: ['#6D5BD0', '#DDD6FE'], needle: ['#7C3AED', 'Jarum Cermin'], move: ['Sudut Tajam!', 'Pantulan Simetri!'] },
-    'math/3d-shapes': { name: 'Tambang Kristal', icon: '💎', say: 'Sisi, rusuk, titik sudut: hitung satu per satu.', s: ['6', '12', '8', '5'], c: ['#4B7F8C', '#A5F3FC'], needle: ['#0D9488', 'Jarum Kristal Biru'], move: ['Ledakan Kristal!', 'Kubus Jatuh!'] },
-    'math/area-perimeter': { name: 'Ladang Petak', icon: '🌾', say: 'Luas isinya, keliling tepinya.', s: ['cm²', 'cm', 'm²', 'm'], c: ['#A3812B', '#FDE68A'], needle: ['#CA8A04', 'Jarum Panen'], move: ['Bajak Petak!', 'Pagar Keliling!'] }
+    'math/add-subtract': {
+      name: 'Pelabuhan Hitung', icon: '⚓', who: 'Kapten Dela, penghitung muatan', say: 'Cek lagi dengan kebalikannya.', hi: 'Kapal datang membawa peti, kapal pergi membawa peti. Tugas kita: hitung semuanya dengan tepat!',
+      s: ['+', '−', '=', '?'], c: ['#3B6EA5', '#BAE6FD'], needle: ['#1D4ED8', 'Jarum Jangkar'], move: ['Ombak Tambah!', 'Tarikan Jangkar!'], sky: ['#0B2447', '#2F6690', '#7DD3FC', '#FDE68A'], ground: ['#B58352', '#D6A871'],
+      art: function () {   // mercusuar, derek, kapal peti + dan −
+        function box(x, y, t, c) { return R(x, y, 28, 20, c) + R(x, y, 28, 4, 'rgba(255,255,255,.35)') + T(x + 14, y + 16.5, t, 15, '#fff'); }
+        return R(340, 118, 130, 12, '#0EA5E9') + R(340, 118, 130, 3, '#BAE6FD') +
+          R(168, 40, 34, 90, '#F8FAFC') + R(168, 58, 34, 16, '#DC2626') + R(168, 92, 34, 16, '#DC2626') + R(160, 34, 50, 7, '#1E293B') + R(172, 16, 26, 18, '#FDE047') + R(166, 8, 38, 9, '#B91C1C') + R(178, 112, 14, 18, '#44403C') +
+          R(232, 14, 9, 116, '#F59E0B') + R(206, 14, 118, 8, '#F59E0B') + R(208, 22, 18, 14, '#64748B') + R(241, 30, 8, 8, '#B45309') + R(249, 22, 8, 8, '#B45309') + R(224, 120, 26, 10, '#B45309') +
+          R(262, 110, 28, 20, '#2563EB') + T(276, 126.5, '8', 15, '#fff') + R(292, 110, 28, 20, '#16A34A') + T(306, 126.5, '5', 15, '#fff') + box(277, 90, '+', '#DC2626') +
+          R(352, 102, 104, 10, '#1E3A8A') + R(360, 112, 88, 10, '#1E40AF') + R(352, 99, 104, 4, '#F8FAFC') + box(362, 79, '−', '#7C3AED') + box(392, 79, '=', '#EA580C') + R(428, 72, 20, 27, '#F8FAFC') + R(432, 77, 12, 8, '#7DD3FC') + R(432, 56, 10, 16, '#DC2626');
+      },
+      still: R(300, 22, 3, 28, '#1E293B') + R(291, 50, 21, 16, '#EA580C') + R(291, 50, 21, 4, '#FDBA74'),
+      moving: '<div class="deco hook" style="left:300px;top:32px"></div><div class="deco puff" style="left:430px;top:42px"></div><div class="deco puff p2" style="left:430px;top:42px"></div>',
+      teacher: function () {   // topi kapten + jangkar
+        return K.fig('master', K.human({ skin: '#8D5524', hair: 'bob', hairC: '#1E293B', flat: true, cloak: '#1E3A8A', trim: '#FBBF24', pants: '#F8FAFC', face: 'happy',
+          hat: [cub(66, 12, 60, '#1E293B', { y: -34 }), cub(78, 14, 72, '#F8FAFC', { y: -47 }), cub(58, 5, 22, '#0F172A', { y: -27, z: 38 }), cub(16, 14, 5, '#FBBF24', { y: -36, z: 32, front: sign('⚓', 22) })],
+          tool: group(0, 38, 4, '', [cub(8, 70, 8, '#94A3B8', { y: -26 }), cub(30, 7, 8, '#CBD5E1', { y: -44 }), cub(18, 18, 6, '#CBD5E1', { y: -66, rz: 45 }), cub(52, 9, 9, '#94A3B8', { y: 8 }), cub(9, 18, 9, '#CBD5E1', { x: -25, y: -2, rz: -20 }), cub(9, 18, 9, '#CBD5E1', { x: 25, y: -2, rz: 20 })], 'rotateX(-14deg) rotateZ(10deg)') }));
+      }
+    },
+    'math/multiplication': {
+      name: 'Hutan Kelipatan', icon: '🌳', who: 'Rimba, penjaga pohon kali', say: 'Kelipatan itu lompatan yang sama besar.', hi: 'Di hutan ini, setiap dahan punya jumlah buah yang sama. Jadi tidak perlu dihitung satu-satu!',
+      s: ['×', '7', '÷', '8'], c: ['#3F8F5B', '#BBF7D0'], needle: ['#15803D', 'Jarum Rimba'], move: ['Akar Berganda!', 'Badai Daun!'], sky: ['#052E2B', '#1F6F54', '#A7F3D0', '#FEF9C3'], ground: ['#3F8F4F', '#6BBF6F'],
+      art: function () {   // rumah pohon 3 × 4 buah, batu lompat 3 6 9 12
+        var s = '', r, c;
+        s += R(286, 60, 28, 70, '#7C4A21') + R(286, 60, 8, 70, '#653A18') + R(272, 118, 56, 12, '#653A18');
+        s += R(222, 6, 156, 58, '#15803D') + R(238, -6, 124, 14, '#22A355') + R(210, 24, 180, 28, '#15803D') + R(222, 60, 156, 6, '#166534');
+        for (r = 0; r < 3; r++) for (c = 0; c < 4; c++) s += R(240 + c * 34, 2 + r * 20, 13, 13, '#EF4444') + R(245 + c * 34, -1 + r * 20, 3, 4, '#FDE047');
+        s += R(252, 78, 34, 5, '#92400E') + R(256, 66, 4, 12, '#92400E') + R(314, 88, 10, 5, '#92400E') + R(322, 72, 46, 22, '#92400E') + T(345, 88, '3 × 4', 14, '#FEF3C7') + R(293, 96, 14, 22, '#FDE68A');
+        s += [3, 6, 9, 12].map(function (n, i) { var h = 14 + i * 5; return R(368 + i * 28, 130 - h, 24, h, '#78716C') + R(368 + i * 28, 130 - h, 24, 5, '#A8A29E') + T(380 + i * 28, 130 - h + 16, n, 11, '#fff'); }).join('');
+        return D.tree(134, 1.25, '#166534', '#22A355') + D.tree(176, 0.9, '#2F855A', '#48A56E') + s + R(206, 120, 5, 10, '#FEF3C7') + R(200, 113, 17, 8, '#DC2626') + R(226, 122, 4, 8, '#FEF3C7') + R(221, 116, 14, 7, '#DC2626');
+      },
+      moving: '<div class="deco leaf" style="left:232px;top:56px"></div><div class="deco leaf l2" style="left:352px;top:50px"></div>',
+      teacher: function () {   // mahkota daun + tongkat bercabang
+        return K.fig('master', K.human({ skin: '#6F4424', hair: 'kepang', hairC: '#3F2A1D', flat: true, cloak: '#15803D', trim: '#BBF7D0', pants: '#713F12', face: 'normal', width: 46,
+          hat: [cub(68, 10, 62, '#22A355', { y: -30 }), cub(26, 12, 24, '#4ADE80', { x: -18, y: -42, rz: -16 }), cub(26, 12, 24, '#16A34A', { x: 16, y: -42, rz: 14 }), cub(18, 22, 16, '#4ADE80', { y: -50 }), cub(10, 10, 10, '#EF4444', { x: -24, y: -32, z: 30 }), cub(10, 10, 10, '#EF4444', { x: 24, y: -32, z: 30 })],
+          tool: group(0, 38, 4, '', [cub(8, 96, 8, '#92400E', { y: -26 }), cub(7, 30, 7, '#92400E', { x: -12, y: -80, rz: -38 }), cub(7, 30, 7, '#92400E', { x: 12, y: -80, rz: 38 }), cub(20, 16, 18, '#22A355', { x: -22, y: -96 }), cub(20, 16, 18, '#4ADE80', { x: 22, y: -96 }), cub(16, 14, 14, '#16A34A', { y: -80 })], 'rotateX(-12deg) rotateZ(10deg)') }));
+      }
+    },
+    'math/2d-shapes': {
+      name: 'Kota Bentuk', icon: '🔷', who: 'Lintang, arsitek cermin', say: 'Hitung sisinya, cari cerminnya.', hi: 'Semua gedung di kota ini dibangun dari bangun datar. Coba cari garis simetrinya!',
+      s: ['▲', '■', '⬟', '⬢'], c: ['#6D5BD0', '#DDD6FE'], needle: ['#7C3AED', 'Jarum Cermin'], move: ['Sudut Tajam!', 'Pantulan Simetri!'], sky: ['#1E1B4B', '#6D5BD0', '#A5B4FC', '#FCE7F3'], ground: ['#8B83B8', '#C4B5FD'],
+      art: function () {   // istana simetris, gedung bangun datar, garis cermin
+        function P(pts, c) { return '<polygon points="' + pts + '" fill="' + c + '"/>'; }
+        function half(m) { function X(x) { return m ? 600 - x : x; } function B(x, y, w, h, c) { return R(m ? 600 - x - w : x, y, w, h, c); }
+          return B(236, 58, 34, 72, '#818CF8') + P([X(230), 58, X(276), 58, X(253), 30].join(' '), '#4F46E5') + B(246, 74, 14, 14, '#FDE047') + B(270, 76, 30, 54, '#A5B4FC') + B(278, 92, 12, 12, '#FDE047'); }
+        var hex = [], oct = [], i; for (i = 0; i < 6; i++) hex.push((190 + 25 * Math.sin(i * Math.PI / 3)).toFixed(1) + ',' + (78 - 25 * Math.cos(i * Math.PI / 3)).toFixed(1));
+        for (i = 0; i < 5; i++) oct.push((412 + 27 * Math.sin(i * Math.PI * 0.4)).toFixed(1) + ',' + (80 - 27 * Math.cos(i * Math.PI * 0.4)).toFixed(1));
+        var tile = ''; for (i = 0; i < 12; i++) tile += P([232 + i * 11.4, 130, 243.4 + i * 11.4, 130, 237.7 + i * 11.4, 121].join(' '), i % 2 ? '#F472B6' : '#FDE047');
+        return half(0) + half(1) + P('262 76 338 76 300 40', '#7C3AED') + R(288, 100, 24, 30, '#4338CA') + '<circle cx="300" cy="62" r="8" fill="#FDE047"/>' +
+          '<path d="M300 -6V130" stroke="#DB2777" stroke-width="2.5" stroke-dasharray="7 5"/>' + tile +
+          R(186, 100, 8, 30, '#64748B') + P(hex.join(' '), '#F59E0B') + T(190, 84, '6', 17, '#fff') + R(408, 100, 8, 30, '#64748B') + P(oct.join(' '), '#10B981') + T(412, 88, '5', 17, '#fff') + D.tree(134, 0.8, '#2F855A', '#48A56E') + D.tree(444, 0.8, '#2F855A', '#48A56E');
+      },
+      moving: '<div class="deco star" style="left:214px;top:8px"></div><div class="deco star b2" style="left:378px;top:8px"></div>',
+      teacher: function () {   // topi segitiga + penggaris siku
+        return K.fig('master', K.human({ skin: '#F1C27D', hair: 'panjang', hairC: '#312E81', flat: true, cloak: '#7C3AED', trim: '#FDE047', pants: '#4338CA', face: 'brave', width: 40,
+          hat: [cub(66, 8, 60, '#FDE047', { y: -30 }), cub(54, 14, 48, '#4F46E5', { y: -41 }), cub(38, 13, 34, '#6366F1', { y: -54 }), cub(22, 12, 20, '#818CF8', { y: -66 }), cub(10, 10, 10, '#FDE047', { y: -77, rz: 45 })],
+          tool: group(0, 38, 4, '', [cub(9, 92, 6, '#FBBF24', { y: -30, front: '<svg viewBox="0 0 9 92"><path d="M0 8h5M0 18h3M0 28h5M0 38h3M0 48h5M0 58h3M0 68h5M0 78h3" stroke="#78350F" stroke-width="1.6"/></svg>' }), cub(50, 9, 6, '#FBBF24', { x: 21, y: -72 }), cub(9, 46, 5, '#FCD34D', { x: 22, y: -52, rz: 45 })], 'rotateX(-12deg) rotateZ(8deg)') }));
+      }
+    },
+    'math/3d-shapes': {
+      name: 'Tambang Kristal', icon: '💎', who: 'Garnet, penambang kubus', say: 'Sisi, rusuk, titik sudut: hitung satu per satu.', hi: 'Kristal di sini berbentuk kubus, prisma, dan limas. Putar di kepalamu, lalu hitung sisinya!',
+      s: ['6', '12', '8', '5'], c: ['#4B7F8C', '#A5F3FC'], needle: ['#0D9488', 'Jarum Kristal Biru'], move: ['Ledakan Kristal!', 'Kubus Jatuh!'], sky: ['#0B1120', '#155E75', '#67E8F9', '#E0E7FF'], ground: ['#64748B', '#94A3B8'],
+      art: function () {   // mulut tambang, kristal kubus, limas, prisma
+        function P(pts, c) { return '<polygon points="' + pts + '" fill="' + c + '"/>'; }
+        function cube(x, y, a, c) { var d = a * 0.4; return P([x, y, x + a, y, x + a, y + a, x, y + a].join(' '), c[0]) + P([x, y, x + d, y - d, x + a + d, y - d, x + a, y].join(' '), c[1]) + P([x + a, y, x + a + d, y - d, x + a + d, y + a - d, x + a, y + a].join(' '), c[2]); }
+        var C = ['#22D3EE', '#A5F3FC', '#0891B2'], V = ['#A78BFA', '#DDD6FE', '#7C3AED'];
+        return R(214, 70, 172, 60, '#475569') + R(232, 42, 136, 30, '#556274') + R(258, 18, 84, 26, '#64748B') + R(214, 70, 14, 60, '#334155') + R(232, 42, 12, 28, '#3F4C5E') +
+          R(266, 72, 68, 58, '#1E293B') + R(258, 64, 84, 10, '#92400E') + R(260, 72, 10, 58, '#A16207') + R(330, 72, 10, 58, '#A16207') + R(292, 76, 16, 14, '#FDE047') + R(296, 70, 8, 7, '#78350F') +
+          cube(276, 34, 18, V) + R(248, 126, 104, 4, '#94A3B8') + cube(160, 96, 34, C) + cube(176, 72, 18, V) +
+          P('396 130 436 130 416 78', '#F472B6') + P('436 130 450 120 416 78', '#BE185D') + P('140 130 156 130 148 100', '#FBCFE8') + P('352 130 380 130 366 92', '#34D399') + P('380 130 390 122 366 92', '#047857') + cube(438, 108, 22, C);
+      },
+      moving: '<div class="deco cart" style="left:282px;top:118px"></div><div class="deco star" style="left:186px;top:62px"></div><div class="deco star b3" style="left:414px;top:70px"></div>',
+      teacher: function () {   // helm lampu + beliung
+        return K.fig('master', K.human({ skin: '#D9A066', hair: 'pendek', hairC: '#B45309', flat: true, cloak: '#0F766E', trim: '#F59E0B', pants: '#334155', face: 'happy', width: 54,
+          hat: [cub(76, 7, 70, '#F59E0B', { y: -28 }), cub(64, 20, 58, '#FBBF24', { y: -40 }), cub(44, 8, 40, '#FCD34D', { y: -53 }), cub(18, 16, 10, '#E2E8F0', { y: -38, z: 32 }), cub(11, 10, 5, '#FEF9C3', { y: -38, z: 39 }), cub(62, 14, 6, '#B45309', { y: 20, z: 27 })],
+          tool: group(0, 38, 4, '', [cub(8, 88, 8, '#92400E', { y: -26 }), cub(12, 12, 34, '#94A3B8', { y: -68 }), cub(9, 12, 22, '#CBD5E1', { y: -63, z: 26, rx: -22 }), cub(9, 12, 22, '#CBD5E1', { y: -63, z: -26, rx: 22 })], 'rotateX(-20deg) rotateZ(16deg) rotateY(60deg)') }));
+      }
+    },
+    'math/area-perimeter': {
+      name: 'Ladang Petak', icon: '🌾', who: 'Pak Galuh, petani petak', say: 'Luas isinya, keliling tepinya.', hi: 'Ladang ini dibagi menjadi petak persegi. Isinya dihitung dengan luas, pagarnya dengan keliling.',
+      s: ['cm²', 'cm', 'm²', 'm'], c: ['#A3812B', '#FDE68A'], needle: ['#CA8A04', 'Jarum Panen'], move: ['Bajak Petak!', 'Pagar Keliling!'], sky: ['#3B2307', '#A16207', '#7DD3FC', '#FEF3C7'], ground: ['#8A6A2F', '#C9A24A'],
+      art: function () {   // papan ladang 5 × 3 petak berpagar, lumbung, kincir
+        var s = '', i, j, col = ['#FACC15', '#84CC16', '#EAB308'];
+        s += R(230, 34, 118, 74, '#78350F');
+        for (j = 0; j < 3; j++) for (i = 0; i < 5; i++) s += R(235 + i * 22, 39 + j * 22, 20, 20, col[j]) + R(238 + i * 22, 45 + j * 22, 14, 3, 'rgba(120,53,15,.28)') + R(238 + i * 22, 52 + j * 22, 14, 3, 'rgba(120,53,15,.28)');
+        s += R(238, 108, 8, 22, '#78350F') + R(332, 108, 8, 22, '#78350F') + R(271, 13, 36, 18, '#FEF3C7') + T(289, 27, '5 m', 14, '#78350F') + R(350, 62, 34, 18, '#FEF3C7') + T(367, 76, '3 m', 14, '#78350F');
+        for (i = 0; i < 7; i++) s += R(228 + i * 19.4, 112, 5, 18, '#FEF3C7'); s += R(226, 117, 124, 4, '#FEF3C7');
+        s += R(150, 84, 62, 46, '#DC2626') + '<polygon points="142 86 220 86 204 60 158 60" fill="#7F1D1D"/>' + R(168, 100, 26, 30, '#FEF3C7') + '<path d="M168 100L194 130M194 100L168 130" stroke="#DC2626" stroke-width="3"/>' + R(174, 68, 14, 12, '#FDE68A');
+        s += '<polygon points="400 130 428 130 420 62 408 62" fill="#E2E8F0"/>' + R(406, 54, 16, 9, '#B45309') + R(409, 112, 10, 18, '#92400E');
+        return s + [382, 392, 438, 448].map(function (x, k) { return R(x, 108 - k % 2 * 6, 3, 22 + k % 2 * 6, '#A16207') + R(x - 2, 98 - k % 2 * 6, 7, 12, '#FACC15'); }).join('');
+      },
+      still: R(409, 28, 10, 60, '#FEF3C7') + R(384, 53, 60, 10, '#FEF3C7') + R(408, 52, 12, 12, '#B45309'),
+      moving: '<div class="deco mill" style="left:384px;top:28px"><i></i><i></i></div>',
+      teacher: function () {   // caping + garpu jerami
+        return K.fig('master', K.human({ skin: '#B97A4B', hair: 'pendek', hairC: '#E2E8F0', flat: true, cloak: '#CA8A04', trim: '#FEF3C7', pants: '#1D4ED8', face: 'happy', width: 50,
+          hat: [cub(104, 6, 96, '#E7C892', { y: -29 }), cub(82, 8, 76, '#D6B27A', { y: -36 }), cub(58, 9, 54, '#E7C892', { y: -44 }), cub(34, 9, 32, '#D6B27A', { y: -52 }), cub(14, 8, 14, '#B45309', { y: -60 })],
+          tool: group(0, 38, 4, '', [cub(7, 92, 7, '#92400E', { y: -26 }), cub(36, 7, 7, '#94A3B8', { y: -70 }), cub(5, 26, 5, '#CBD5E1', { x: -15, y: -84 }), cub(5, 30, 5, '#CBD5E1', { y: -86 }), cub(5, 26, 5, '#CBD5E1', { x: 15, y: -84 })], 'rotateX(-14deg) rotateZ(12deg)') }));
+      }
+    }
   };
 
   /* ---------- tampilan bawaan ---------- */
@@ -87,14 +180,14 @@
     return { name: name, t: name, icon: icon, who: t.who || 'Penjaga ' + name, m: t.who || 'Penjaga ' + name, say: t.say || 'Baca soalnya pelan-pelan, lalu bayangkan gambarnya.', hi: t.hi || 'Selamat datang di ' + name + '! Di sini kamu belajar: ' + isl.desc,
       fog: { c: c, s: t.s || ['?', '1', '2', '3'] }, needle: t.needle || [c[0], 'Jarum ' + isl.title], move: t.move || ['Serangan Tepat!', 'Tebasan Angka!'],
       sky: t.sky || ['#172554', c[0], '#7DD3FC', c[1]], ground: t.ground, door: t.door, custom: !!t.teacher,
-      art: t.art ? t.art() : hut(icon, color), moving: t.moving || '<div class="deco bird" style="left:214px;top:14px"></div><div class="deco bird b2" style="left:332px;top:28px"></div>',
+      art: t.art ? t.art() : hut(icon, color), still: t.still || '', moving: t.moving || '<div class="deco bird" style="left:214px;top:14px"></div><div class="deco bird b2" style="left:332px;top:28px"></div>',
       teacher: t.teacher || function () { return guide(icon, color, n); } };
   }
 
   function isle(t) {   // gambar pulau untuk peta
     var g = (t.ground || ['#5AA469', '#7CC47F']);
     return '<svg viewBox="116 -18 368 206" aria-hidden="true">' + R(128, 172, 344, 8, '#fff', 0.45) + R(150, 182, 300, 5, '#fff', 0.3) +
-      R(136, 130, 328, 14, g[0]) + R(136, 130, 328, 5, g[1]) + R(150, 144, 300, 13, '#E9C98F') + R(168, 157, 264, 11, '#C99A5B') + R(196, 168, 208, 8, '#A87B43') + t.art + '</svg>';
+      R(136, 130, 328, 14, g[0]) + R(136, 130, 328, 5, g[1]) + R(150, 144, 300, 13, '#E9C98F') + R(168, 157, 264, 11, '#C99A5B') + R(196, 168, 208, 8, '#A87B43') + t.art + t.still + '</svg>';
   }
 
   /* ---------- peti terkunci ---------- */

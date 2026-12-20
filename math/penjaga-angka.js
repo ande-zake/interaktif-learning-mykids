@@ -329,6 +329,7 @@
     var isl = BY[q._isl], acc = Q.accepted(q), v = '', box = el('div', 'kp'), out = el('div', 'kp-out'), unit = unitOf(q), keys = el('div', 'kp-keys'), ok = el('button', 'big-btn', 'Cek ✔️');
     var plain = acc.some(function (a) { return /^[\d\s.,:\/\-%]+$/.test(a); }), ex = ['-', '/', ':', '%'].filter(function (c) { return isl.chars[c]; });   // tombol tambahan sama untuk semua soal pulau ini, jadi tidak membocorkan jawaban
     if (isl.chars['.'] && ex.indexOf(':') < 0) ex.push('.');
+    var need = acc.filter(function (a) { return /^[\d\s.,:\/\-%]+$/.test(a); })[0] || ''; ['-', '/', ':', '%', '.'].forEach(function (c) { if (need.indexOf(c) >= 0 && ex.indexOf(c) < 0) ex.push(c); });   // tombol yang dibutuhkan selalu ada
     if (!plain) ex.push('a.m.', 'p.m.');
     function draw() { out.innerHTML = '<b>' + (v ? esc(v) : '<span>?</span>') + '</b>' + (unit ? ' <i>' + unit + '</i>' : ''); ok.disabled = !/\d/.test(v); }
     function put(c) { if (v.length < 12) { v += c.length > 1 ? ' ' + c : c === '-' ? '−' : c; SND.tap(); draw(); } }
