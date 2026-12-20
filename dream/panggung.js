@@ -134,7 +134,8 @@
     if (space < 1) A.sky(L, st.style, t);
     if (st.town) { plot(L, Q, st.town[town.sel], town.sel, t); }
     else if (g) {
-      st.guests = view.n === 'idle' || !!act; if (!T[1] && !g.bare) sign(L, S0, g); g.draw(L, Q, st, S0, C); decoIn(L, g, st.deco, S0, t); if (g.beams) g.beams(beam, st, S0, act);
+      st.guests = view.n === 'idle' || !!act; if (!T[1] && !g.bare) sign(L, S0, g); g.draw(L, Q, st, S0, C); if (!act || act === 6 || g.tank) decoIn(L, g, st.deco, S0, t);   // hiasan tidak boleh menutupi adegan
+      if (g.beams) g.beams(beam, st, S0, act);
       if (g.dark) dk = g.dark(T, act); if (g.lamp) lamp = g.lamp(T, dk);
       if (T[6] > 3.6) { dk = Math.max(dk, (st.style === 'blok' ? .74 : .4) * ez(3.6, 4.6, T[6]) * (view.n === 'place' ? .3 : 1)); if (!space) for (i = 0; i < 4; i++) { var a = Math.sin(t * (.7 + i * .13) + i * 2) * .5, x = [-13, -10, 10, 13][i]; beam([x, .4, -5], [x + Math.sin(a) * 26, 26, -8 + Math.cos(i + t * .4) * 4], .3, 3, S0.fire[i], .26 * ez(3.8, 4.8, T[6])); } }
     }
