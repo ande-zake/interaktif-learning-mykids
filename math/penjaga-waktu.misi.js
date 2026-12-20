@@ -11,7 +11,8 @@
     S.stat = Object.assign({ ok: 0, retry: 0, best: 0, perfect: 0, full: 0 }, S.stat);
 
     function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
-    function stars() { return A.ALL.reduce(function (s, c) { return s + (S.ch[c] || 0); }, 0); }
+    var EVERY = A.ALL.concat(A.KING);   // 7 bab + Raja Kabut
+    function stars() { return EVERY.reduce(function (s, c) { return s + (S.ch[c] || 0); }, 0); }
     function recent(c, n) { return S.hist.filter(function (h) { return h[0] === c; }).slice(-n); }
     function right(list) { return list.filter(function (h) { return h[1]; }).length; }
 
@@ -96,7 +97,8 @@
       ['misi', '🎯', 'Penuntas Misi', 'Selesaikan 3 misi dalam sehari', function () { return S.stat.full > 0; }],
       ['gaya', '👒', 'Penuh Gaya', 'Punya 4 barang dari toko', function () { return Object.keys(S.owned).length >= 4; }],
       ['guru', '🏯', 'Murid Semua Guru', 'Selesaikan semua bab', function () { return A.ALL.every(function (c) { return S.ch[c]; }); }],
-      ['bintang', '🌟', 'Langit Berbintang', '3 bintang di semua bab', function () { return A.ALL.every(function (c) { return S.ch[c] === 3; }); }]
+      ['bintang', '🌟', 'Langit Berbintang', '3 bintang di semua bab', function () { return A.ALL.every(function (c) { return S.ch[c] === 3; }); }],
+      ['raja', '👑', 'Penakluk Raja Kabut', 'Kalahkan Raja Kabut', function () { return !!S.ch[A.KING]; }]
     ];
     function badges() {
       var got = false;
@@ -105,17 +107,16 @@
     }
 
     /* ---------- album ---------- */
-    function album(soon) {
+    function album() {
       var box = el('section', 'card-w'), n = BADGES.filter(function (b) { return S.badge[b[0]]; }).length;
       box.appendChild(el('h1', '', '📖 Album Penjaga Waktu'));
-      box.appendChild(el('h2', 'alb-h', 'Kartu guru · ' + A.ALL.filter(function (c) { return S.ch[c]; }).length + '/' + (A.ALL.length + soon.length)));
+      box.appendChild(el('h2', 'alb-h', 'Kartu · ' + EVERY.filter(function (c) { return S.ch[c]; }).length + '/' + EVERY.length));
       var g = el('div', 'cards');
-      A.ALL.forEach(function (c) {
+      EVERY.forEach(function (c) {
         var have = S.ch[c], k = el('div', 'tcard' + (have ? '' : ' shut')); k.appendChild(A.card(c));
-        k.appendChild(el('div', '', '<b>' + (have ? A.CH[c].m : '???') + '</b><br>' + (have ? '“' + A.CH[c].say + '”' : 'Menangkan Bab ' + c)));
+        k.appendChild(el('div', '', '<b>' + (have ? A.CH[c].m : '???') + '</b><br>' + (have ? '“' + A.CH[c].say + '”' : c === A.KING ? 'Kalahkan Raja Kabut' : 'Menangkan Bab ' + c)));
         g.appendChild(k);
       });
-      soon.forEach(function (t) { g.appendChild(el('div', 'tcard shut soon-c', '<div class="lock">🔒</div><div><b>Segera</b><br>' + t + '</div>')); });
       box.appendChild(g);
       box.appendChild(el('h2', 'alb-h', 'Lencana · ' + n + '/' + BADGES.length + ' <span>setiap lencana +' + A.COIN(PAY_BADGE) + '</span>'));
       var l = el('div', 'badges');
@@ -138,14 +139,21 @@
       quarter: ['Quarter dan half', 'Anak belum yakin quarter = 15 menit dan half = 30 menit.', 'Potong roti atau kertas bulat jadi 4, lalu cocokkan dengan jam.'],
       ampm: ['a.m. dan p.m. tertukar', 'Contoh: 7:15 a.m. dianggap sama dengan 19:15.', 'Kaitkan dengan kegiatan: sarapan = a.m., makan malam = p.m.'],
       plus12: ['Mengubah ke jam 24', 'Anak salah menambah atau mengurangi 12.', 'Latih: sore dan malam + 12. Contoh 6 p.m. → 6 + 12 = 18.'],
-      noon: ['Jam 12 siang dan 12 malam', '12 siang = 12:00 (p.m.), 12 malam = 00:00 (a.m.).', 'Ingatkan bahwa hari baru dimulai tengah malam dari 00:00.']
+      noon: ['Jam 12 siang dan 12 malam', '12 siang = 12:00 (p.m.), 12 malam = 00:00 (a.m.).', 'Ingatkan bahwa hari baru dimulai tengah malam dari 00:00.'],
+      dur: ['Menghitung lama waktu', 'Anak belum tepat menghitung selisih jam mulai dan selesai.', 'Sebelum kegiatan, tanyakan “mulai jam berapa, selesai jam berapa, jadi berapa lama?”.'],
+      bridge60: ['Melewati jam pas', 'Contoh: 3:45 sampai 4:20 dihitung 75 menit, padahal 35 menit. Satu jam = 60 menit, bukan 100.', 'Lompat ke jam pas dulu: 15 menit ke 4:00, lalu 20 menit lagi.'],
+      startEnd: ['Maju atau mundur', 'Anak menambah padahal mencari jam mulai, atau sebaliknya.', 'Minta anak menyebut dulu: “jawabannya sebelum atau sesudah jam ini?”.'],
+      unit: ['Mengubah satuan waktu', 'Contoh: 2 jam dianggap 200 menit, padahal 120 menit.', 'Hafalkan lima pasangan: 60 detik, 60 menit, 24 jam, 7 hari, 12 bulan.'],
+      cell: ['Baris dan kolom di jadwal', 'Anak mengambil jam dari kereta atau tempat yang salah.', 'Pakai dua jari: satu di baris tempat, satu di kolom kereta, lalu pertemukan.'],
+      late: ['Memilih kereta yang tepat', 'Anak memilih kereta yang sudah berangkat atau yang terlambat tiba.', 'Coret dulu yang tidak mungkin, baru pilih dari sisanya.'],
+      between: ['Jam di antara mulai dan selesai', 'Anak belum yakin kegiatan mana yang sedang berlangsung.', 'Tunjuk jadwal sekolah dan tanyakan “jam segini kamu sedang apa?”.']
     };
     function report() {
       var box = el('section', 'card-w report'), rec = S.hist.slice(-40), tags = {}, src;
       box.appendChild(el('h1', '', '👨‍👩‍👧 Laporan orang tua'));
       box.appendChild(el('p', 'sub', 'Penjaga Waktu' + (S.hero ? ' · pendekar ' + A.esc(S.hero.name) : '') + '. Hanya menghitung percobaan pertama tiap soal, dan hanya tersimpan di perangkat ini.'));
       if (!S.hist.length && !stars()) { box.appendChild(el('p', '', 'Belum ada data. Laporan terisi setelah anak menjawab beberapa soal.')); return box; }
-      box.appendChild(el('div', 'facts', [[S.days, 'hari berlatih'], [S.stat.ok, 'soal benar'], [rec.length ? Math.round(right(rec) / rec.length * 100) + '%' : '–', 'langsung benar (' + rec.length + ' soal terakhir)'], [stars() + '/' + A.ALL.length * 3, 'bintang']].map(function (f) { return '<div><b>' + f[0] + '</b>' + f[1] + '</div>'; }).join('')));
+      box.appendChild(el('div', 'facts', [[S.days, 'hari berlatih'], [S.stat.ok, 'soal benar'], [rec.length ? Math.round(right(rec) / rec.length * 100) + '%' : '–', 'langsung benar (' + rec.length + ' soal terakhir)'], [stars() + '/' + EVERY.length * 3, 'bintang']].map(function (f) { return '<div><b>' + f[0] + '</b>' + f[1] + '</div>'; }).join('')));
       box.appendChild(el('h2', 'alb-h', 'Kemampuan per bab'));
       A.ALL.forEach(function (c) {
         var r = recent(c, 20), p = r.length ? right(r) / r.length : 0, lab = r.length < 5 ? ['Belum cukup data', 'na'] : p >= 0.8 ? ['Lancar', 'ok'] : p >= 0.6 ? ['Hampir lancar', 'mid'] : ['Perlu dilatih', 'low'];

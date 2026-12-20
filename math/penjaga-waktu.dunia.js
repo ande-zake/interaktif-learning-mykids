@@ -39,6 +39,21 @@
       return R(262, 78, 76, 52, '#CBD5E1') + R(262, 78, 38, 52, '#FDE68A') + R(268, 62, 64, 17, '#94A3B8') + R(268, 62, 32, 17, '#FBBF24') + R(280, 50, 40, 13, '#64748B') + R(280, 50, 20, 13, '#F59E0B') + R(318, 36, 34, 9, '#475569') + R(310, 43, 14, 10, '#334155') + R(292, 104, 16, 26, '#78350F') + dial(300, 86, 12, 6, 0) +
         flower(236, 24, '#FACC15') + flower(218, 16, '#FB923C') + flower(196, 22, '#FACC15') + tree(150, 0.8, '#2F855A', '#48A56E') +
         R(372, 84, 5, 46, '#334155') + R(366, 72, 17, 14, '#FDE047') + pine(394, 0.9) + pine(424, 0.7);
+    },
+    6: function () {   // gurun pasir: jam pasir raksasa, tenda, pohon palem
+      function palm(x, h) { return R(x, 130 - h, 7, h, '#92400E') + R(x - 18, 124 - h, 43, 7, '#15803D') + R(x - 24, 130 - h, 10, 10, '#166534') + R(x + 21, 130 - h, 10, 10, '#166534') + R(x - 8, 117 - h, 23, 8, '#22A355'); }
+      return R(150, 112, 130, 18, '#E9B872') + R(176, 102, 80, 11, '#F3CB8B') + R(330, 108, 120, 22, '#E9B872') + R(356, 97, 66, 12, '#F3CB8B') +
+        R(268, 18, 64, 9, '#92400E') + R(268, 121, 64, 9, '#92400E') + R(272, 27, 5, 94, '#B45309') + R(323, 27, 5, 94, '#B45309') + R(280, 27, 40, 30, '#E0F2FE') + R(280, 44, 40, 13, '#FBBF24') + R(287, 57, 26, 9, '#FBBF24') + R(294, 66, 12, 12, '#FBBF24') + R(287, 78, 26, 9, '#E0F2FE') + R(280, 87, 40, 34, '#E0F2FE') + R(280, 104, 40, 17, '#FBBF24') + R(290, 96, 20, 9, '#FBBF24') +
+        palm(206, 62) + palm(404, 74) + R(350, 92, 44, 38, '#DC2626') + R(361, 92, 11, 38, '#FEF3C7') + R(383, 92, 11, 38, '#FEF3C7') + R(344, 84, 56, 9, '#991B1B');
+    },
+    7: function () {   // stasiun: peron, menara jam, rel
+      return tree(150, 0.9, '#2F855A', '#48A56E') + tree(424, 0.8, '#2F855A', '#48A56E') +
+        R(214, 66, 172, 56, '#FDE9C8') + R(206, 56, 188, 11, '#0F766E') + R(220, 47, 160, 10, '#115E59') + R(278, 22, 44, 44, '#FEF3C7') + R(272, 13, 56, 10, '#0F766E') + R(286, 5, 28, 9, '#115E59') + dial(300, 43, 15, 9, 20) +
+        [226, 250, 336, 360].map(function (x) { return R(x, 78, 15, 18, '#7DD3FC'); }).join('') + R(288, 80, 24, 42, '#7C2D12') + R(196, 118, 208, 6, '#A8A29E') + R(150, 126, 300, 4, '#57534E');
+    },
+    8: function () {   // istana Kabut dan Jam Agung
+      function tower(x, w, y) { return R(x, y, w, 130 - y, '#3B3159') + R(x, y, w * 0.25, 130 - y, '#2E2647') + R(x - 4, y - 8, w + 8, 9, '#5B4B8A') + R(x, y - 15, w * 0.28, 8, '#5B4B8A') + R(x + w * 0.72, y - 15, w * 0.28, 8, '#5B4B8A') + R(x + w / 2 - 4, y + 16, 9, 14, '#FDE047', 0.85); }
+      return tower(196, 34, 62) + tower(370, 34, 54) + tower(150, 26, 88) + tower(424, 26, 84) + R(230, 56, 140, 74, '#4A3D73') + R(230, 48, 140, 9, '#6D5BA3') + R(236, 39, 16, 10, '#6D5BA3') + R(348, 39, 16, 10, '#6D5BA3') + dial(300, 60, 29, 0, 0) + R(288, 100, 24, 30, '#1E1833');
     }
   };
   // bagian yang bergerak (kiri, atas dalam kanvas 600 × 130)
@@ -47,7 +62,10 @@
     2: '<div class="deco bell" style="left:290px;top:25px"></div>',
     3: '<div class="deco cart" style="left:282px;top:80px"></div>',
     4: '<div class="deco puff" style="left:289px;top:14px"></div><div class="deco puff p2" style="left:289px;top:14px"></div>',
-    5: '<div class="deco star" style="left:360px;top:14px"></div><div class="deco star b2" style="left:404px;top:30px"></div><div class="deco star b3" style="left:436px;top:8px"></div>'
+    5: '<div class="deco star" style="left:360px;top:14px"></div><div class="deco star b2" style="left:404px;top:30px"></div><div class="deco star b3" style="left:436px;top:8px"></div>',
+    6: '<div class="deco grain" style="left:298px;top:76px"></div><div class="deco grain g2" style="left:298px;top:76px"></div>',
+    7: '<div class="deco loco" style="left:160px;top:116px"><i></i><i></i><i></i></div>',
+    8: '<div class="deco mist" style="left:170px;top:104px"></div><div class="deco mist m2" style="left:330px;top:112px"></div>'
   };
   function scene(c) {
     var d = document.createElement('div'); d.className = 'scene';

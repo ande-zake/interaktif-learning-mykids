@@ -35,7 +35,7 @@ window.TAMAN_MENU = {
           modules: [
             { id: 'math/time', title: 'Time & Timetables', icon: '⏰', desc: 'Membaca jam, jadwal, dan menghitung selang waktu.', href: 'math/time.html', status: 'ready', maxStars: 3 },
             { id: 'math/am-pm', title: 'a.m. & p.m. (12-hour ↔ 24-hour)', icon: '🌅', desc: 'Apakah 07:15 sama dengan 18:15? Pagi atau malam, jam 12 siang & tengah malam, permainan pasangkan.', href: 'math/am-pm.html', status: 'ready', maxStars: 3 },
-            { id: 'math/penjaga-waktu', title: 'Game: Penjaga Waktu', icon: '🗡️', desc: 'Petualangan pendekar balok 3D: belajar jam dari nol. 5 bab: jarum pendek, jarum panjang, dua jarum, quarter & half, a.m./p.m. Ada misi harian!', href: 'math/penjaga-waktu.html', status: 'ready', maxStars: 15 }
+            { id: 'math/penjaga-waktu', title: 'Game: Penjaga Waktu', icon: '🗡️', desc: 'Petualangan pendekar balok 3D: belajar jam dari nol. 7 bab: jarum pendek, jarum panjang, dua jarum, quarter & half, a.m./p.m., lama waktu, jadwal. Lalu lawan Raja Kabut!', href: 'math/penjaga-waktu.html', status: 'ready', maxStars: 24 }
           ]
         },
         {
