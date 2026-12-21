@@ -231,20 +231,36 @@
       } };
   }
   function crossing(x, n, later) {
-    var T = TH[x.id], b = W2.bridge(T, n), me = el('div', 'walker stage'), gu = el('div', 'walker stage goal'), at = 0; sky(b, T);
+    var T = TH[x.id], b = W2.bridge(T, n), me = el('div', 'walker stage'), gu = el('div', 'walker stage goal'), at = 0, lit = 0, A = null; sky(b, T);
     gu.appendChild(F.lite(T.teacher(), 2)); heroIn(me); b.appendChild(gu); b.appendChild(me);
     function place() { var w = b.clientWidth, p = at === 0 ? 0.12 : at > n ? 0.8 : 0.24 + (at - 0.5) * 0.52 / n; me.style.transform = 'translateX(' + (w * p).toFixed(1) + 'px)'; }
     function go(i) { at = i; place(); var y = me.querySelector('.bod'); if (y.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) y.animate([{ transform: 'none' }, { transform: 'translateY(8px) scaleY(.9)', offset: 0.18 }, { transform: 'translateY(-44px) scaleY(1.06)', offset: 0.52 }, { transform: 'translateY(4px) scaleY(.94)', offset: 0.86 }, { transform: 'none' }], { duration: 620, easing: 'ease-in-out' }); }
     var ro = window.ResizeObserver && new ResizeObserver(place); if (ro) ro.observe(b);
-    return { box: b, from: gu, start: place,
-      light: function (v) { b.querySelector('.dawn').style.opacity = v; b.querySelector('.moon').style.transform = 'translateY(' + (14 + v * 190) + 'px)'; b.querySelector('.sun').style.transform = 'translateY(' + (205 - v * 190) + 'px)'; },
+    // jurus sinematik: Kabut muncul menghalangi jembatan, jembatan diganti sebentar dengan arena pertarungan, lalu papan dipasang
+    function blast(jurus) {
+      A = I.makeArena('pa', W2.scene(T)); sky(A.box, T); A.light(lit); heroIn(A.me); A.foe.appendChild(F.lite(F.monster(T.fog, false), 2));
+      b.style.display = 'none'; b.parentNode.insertBefore(A.box, b.nextSibling);
+      var f = FX.attack(A.box, A.me, A.foe, { ok: true, kill: true, move: jurus, name: I.moveName(jurus), tier: I.moveTier(jurus), color: save.hero.needle, foeColors: T.fog.c });
+      later(function () { if (A) { A.box.remove(); A = null; } b.style.display = ''; place(); }, f.end);
+      return f;
+    }
+    var S = { start: place,
+      get box() { return A ? A.box : b; }, get from() { return A ? A.foe : gu; },
+      light: function (v) { lit = v; b.querySelector('.dawn').style.opacity = v; b.querySelector('.moon').style.transform = 'translateY(' + (14 + v * 190) + 'px)'; b.querySelector('.sun').style.transform = 'translateY(' + (205 - v * 190) + 'px)'; if (A) A.light(v); },
       hit: function (ok, last, jurus, slot) {
-        var s = b.querySelectorAll('.slot')[slot], p = el('div', 'plank' + (ok ? '' : ' fall')); s.appendChild(p);
+        var s = b.querySelectorAll('.slot')[slot], p = el('div', 'plank' + (ok ? '' : ' fall'));
+        if (ok && jurus && window.PWJurus && window.PWJurus.has(jurus) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          var f = blast(jurus), w = f.end + 60;
+          later(function () { s.appendChild(p); }, w); later(function () { go(slot + 1); }, w + 480); if (last) later(function () { go(n + 1); }, w + 1250);
+          return { hit: f.hit, end: w + (last ? 1950 : 1150), ult: true };
+        }
+        s.appendChild(p);
         if (!ok) { later(function () { p.remove(); s.appendChild(el('div', 'splash', '<i></i><i></i><i></i>')); }, 620); later(function () { var w = s.querySelector('.splash'); if (w) w.remove(); }, 1300); return { hit: 560, end: 1000 }; }
         later(function () { go(slot + 1); }, 480);
         if (last) later(function () { go(n + 1); }, 1250);
         return { hit: 440, end: last ? 1950 : 1150 };
       } };
+    return S;
   }
 
   /* ================= LAYAR: permainan ================= */
@@ -315,7 +331,7 @@
           if (first && combo > 1 && shields) { shields--; note = '<br>🛡️ Combo Shield menjaga ' + combo + ' beruntun!'; } else combo = 0;
         }
         var f = S.hit(ok, last, jurus, done), why = q.explainId || q.explain || '';
-        if (ok && !f.ult) pop(jurus && node !== 'bridge' ? I.moveName(jurus) + '!' : node === 'bridge' ? 'Papan terpasang!' : pick(T.move));
+        if (ok && !f.ult) pop(node === 'bridge' ? 'Papan terpasang!' : jurus ? I.moveName(jurus) + '!' : pick(T.move));
         if (!f.ult) later(SND.swing, Math.max(0, f.hit - 130));
         if (ok) {
           var got = (first ? 10 : 5) + (first ? Math.min(combo - 1, 5) * 2 : 0); slot++; first = true; miss = 0;   // sama dengan Penjaga Waktu
