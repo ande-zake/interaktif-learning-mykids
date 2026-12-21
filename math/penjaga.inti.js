@@ -15,6 +15,7 @@
     if (s.coins == null) {   // simpanan sebelum ada koin: hadiah sesuai bintang yang sudah diraih
       s.coins = 0; [1, 2, 3, 4, 5, 6, 7].forEach(function (c) { if (s.ch[c]) s.coins += 50 + s.ch[c] * 20; });
     }
+    s.owned['move:angin'] = 1; if (!s.gear.move) s.gear.move = 'angin';   // jurus pertama gratis, dan selalu ada satu jurus terpasang supaya sinematik keluar saat 2 beruntun
     return s;
   }
 
@@ -69,7 +70,7 @@
   // id lama tidak boleh diganti: dipakai untuk mengingat barang yang sudah dibeli. Kelas barang (RARE dst.) dihitung dari harga.
   var SHOP = {
     jurus: { t: '💥 Ultimate', groups: [
-      { slot: 'move', t: 'Keluar saat 2 jawaban beruntun langsung benar, dan saat mengalahkan Kabut. Ketuk layar cepat-cepat untuk menambah POWER!', items: [['angin', '🌪️', 'Cyclone Slash', 400], ['hujan', '⚔️', 'Thousand Blades', 700], ['ombak', '🌊', 'Tsunami Break', 1000], ['es', '❄️', 'Frozen Domain', 1300], ['sakura', '🌸', 'Sakura Storm', 1600], ['petir', '⚡', 'Thunder Judgement', 2000], ['sinar', '🌅', 'Sunrise Cannon', 2400], ['pusaran', '⏳', 'Time Breaker', 2800], ['bayangan', '🥷', 'Phantom Strike', 3400], ['api', '🐉', 'Inferno Dragon', 4200], ['meteor', '☄️', 'Meteor Crash', 5000], ['supernova', '🌌', 'Supernova', 7000]] }] },
+      { slot: 'move', t: 'Keluar saat 2 jawaban beruntun langsung benar, dan saat mengalahkan Kabut. Cyclone Slash gratis untuk semua. Ketuk layar cepat-cepat untuk menambah POWER!', items: [['angin', '🌪️', 'Cyclone Slash', 400], ['hujan', '⚔️', 'Thousand Blades', 700], ['ombak', '🌊', 'Tsunami Break', 1000], ['es', '❄️', 'Frozen Domain', 1300], ['sakura', '🌸', 'Sakura Storm', 1600], ['petir', '⚡', 'Thunder Judgement', 2000], ['sinar', '🌅', 'Sunrise Cannon', 2400], ['pusaran', '⏳', 'Time Breaker', 2800], ['bayangan', '🥷', 'Phantom Strike', 3400], ['api', '🐉', 'Inferno Dragon', 4200], ['meteor', '☄️', 'Meteor Crash', 5000], ['supernova', '🌌', 'Supernova', 7000]] }] },
     suit: { t: '🥋 Outfit', groups: [
       { slot: 'suit', t: 'Baju tempur lengkap', items: [['ninja', '🥷', 'Night Ninja', 800], ['samurai', '🎎', 'Crimson Samurai', 1400], ['knight', '🛡️', 'Royal Knight', 1800], ['mecha', '🤖', 'Mecha X-9', 2600], ['inferno', '🌋', 'Inferno Armor', 3600], ['galaksi', '🌌', 'Galaxy Warrior', 5200]] }] },
     skin: { t: '👑 Head', groups: [
@@ -137,7 +138,8 @@
       if (slot === 'pow') desc = (lv(id) ? 'Sekarang: ' + POW[id](lv(id)) : '') + (p ? (lv(id) ? '<br>' : '') + 'Level ' + (lv(id) + 1) + ': ' + POW[id](lv(id) + 1) : '');
       if (desc) view.appendChild(el('p', '', desc));
       var b = el('button', 'big-btn' + (have ? ' alt' : ''));
-      if (have) b.innerHTML = on ? 'Unequip' : 'Equip';
+      if (have && on && slot === 'move') { b.innerHTML = '✔ Equipped'; b.disabled = true; }   // Ultimate tidak bisa dilepas, hanya diganti
+      else if (have) b.innerHTML = on ? 'Unequip' : 'Equip';
       else if (!p) { b.innerHTML = 'MAX LEVEL 👑'; b.disabled = true; }
       else if (save.coins < p) { b.innerHTML = 'Need ' + COIN(p - save.coins) + ' more'; b.disabled = true; }
       else b.innerHTML = (slot === 'pow' ? 'Upgrade · ' : 'Buy · ') + COIN(p);
