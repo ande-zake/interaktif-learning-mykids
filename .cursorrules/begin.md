@@ -80,3 +80,12 @@ Target environment: Apple iPad (Safari browser) hosted statically on GitHub Page
 - New question kind: add a maker to `M` in `basic.gen.js` (prefix `bb`/`bs`/`bd` picks the lesson) that returns `mcq(...)` or `short(...)` with a `help` made from its own sentence (`move()` or `slot()`). Add it to `BASIC_KINDS` only if it needs its own lock. New subjects go in `SUB` of `grammar-widgets.js` (pronoun + Indonesian).
 - Drill: 5 right answers open a lock, a wrong answer takes nothing away (demonstration, then a twin question). Dream Builders uses the same questions (`BANK` in `dream/soal.js`).
 - Same logic, not built yet: past simple (`played` = did + play → `did not play`).
+
+## 11. Sneaky S (English grammar in 3D)
+- Why it exists: the text pages of Basic Grammar taught well but bored the child. Here the grammar move itself changes the world, so every animation has a reason. Do not add decoration that has nothing to do with the sentence.
+- Files: `english/sneaky.html`, `sneaky.css`; `sneaky.dunia.js` = stage, camera, particles, actors (`ACT`), knows no grammar; `sneaky.js` = words, the S character, the 6 scenes (`SCENES`). It reuses `dream/mesin.js`, `suara.js`, `alat.js` (3D engine, sound, characters) and `shared/grammar-widgets.js` for all language rules. Never write a conjugated sentence by hand: use `TamanGrammar.pos/neg/ask`.
+- New sentence: add `{s, v, r, id, no, act}` to `NEG`, `HAVE`, `ASK`, `BUGS` or `STORM`. A new subject also goes in `TamanGrammar.SUB` (default is "it"). New actor: `ACT.name = {init, step, draw}` with modes `on` (does it), `off` (does not), `bug` (broken sentence).
+- Words are HTML buttons placed over the 3D blocks, so text stays sharp. S can be dragged, or tapped and then DO tapped. Keep both ways.
+- Raise `?v=` in `sneaky.html` when its files change; keep the number of the `../dream/` files equal to the one in `dream-builders.html`.
+- Test without waiting: `SSUji.D.step(seconds)` moves time, `SSUji.go(0..5)` opens a scene.
+- Saved as `english/sneaky-s` (`done` per scene; stars at 2, 4 and 6 scenes).

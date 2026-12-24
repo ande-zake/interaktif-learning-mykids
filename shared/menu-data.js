@@ -135,6 +135,7 @@ window.TAMAN_MENU = {
             { id: 'english/basic-be', title: '1 · Siapa Subjeknya?', icon: '🧑‍🤝‍🧑', desc: 'He, she, it, we, they, lalu pasangannya: am, is, are.', href: 'english/basic-be.html', status: 'ready', maxStars: 3 },
             { id: 'english/basic-s', title: '2 · Rahasia Huruf S', icon: '🔎', desc: 'She plays, he goes, it has. Kapan kata kerja memakai S?', href: 'english/basic-s.html', status: 'ready', maxStars: 3 },
             { id: 'english/basic-does', title: '3 · S Pindah Rumah', icon: '🏠', desc: 'She has money → She does not have money. Ke mana S pergi?', href: 'english/basic-does.html', status: 'ready', maxStars: 3 },
+            { id: 'english/sneaky-s', title: '⭐ Sneaky S (3D)', icon: '🐉', desc: 'Lempar huruf S, dan dunia 3D menuruti kalimatmu.', href: 'english/sneaky.html', status: 'ready', maxStars: 3 },
             { id: 'english/basic-drill', title: 'Drill 12 Gembok', icon: '🔐', desc: 'Satu gembok, satu aturan. Soalnya selalu berganti.', href: 'english/basic-drill.html', status: 'ready', maxStars: 3 }
           ]
         },

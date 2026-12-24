@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b63c4">
+<script src="../shared/gate.js"></script>
+<title>Sneaky S - English Adventure</title>
+<link rel="stylesheet" href="sneaky.css?v=1">
+</head>
+<body>
+<canvas id="kanvas" aria-label="Dunia 3D yang menuruti kalimat"></canvas>
+<div id="kata"></div>
+<div id="balon" aria-live="polite" hidden></div>
+<header id="atas">
+  <a class="bulat" href="index.html" aria-label="Kembali ke menu English">✕</a>
+  <nav id="titik" aria-label="Adegan"></nav>
+  <button class="bulat" id="suara" type="button">🔊</button>
+</header>
+<div id="misi" aria-live="polite" hidden></div>
+<div id="aksi"></div>
+<div id="judul" hidden></div>
+<section id="akhir" hidden></section>
+<section id="awal">
+  <h1>Sneaky <b>S</b></h1>
+  <p>Kalimatmu menggerakkan dunia ini. Lempar huruf S ke tempat yang benar!</p>
+  <button id="mulai" type="button" class="tb utama" disabled>Mulai</button>
+</section>
+<section id="gagal" hidden><h2>Dunia 3D tidak bisa dibuka</h2><p>Perbarui browser di perangkat ini, atau pelajari versi biasa.</p><p><a class="tb utama" href="basic-does.html">Buka S Pindah Rumah</a></p></section>
+
+<script src="../shared/progress.js?v=1"></script>
+<script src="../shared/topic.js?v=1"></script>
+<script src="../shared/grammar-widgets.js?v=1"></script>
+<script src="../dream/mesin.js?v=54"></script>
+<script src="../dream/suara.js?v=54"></script>
+<script src="../dream/alat.js?v=54"></script>
+<script src="sneaky.dunia.js?v=1"></script>
+<script src="sneaky.js?v=1"></script>
+</body>
+</html>
