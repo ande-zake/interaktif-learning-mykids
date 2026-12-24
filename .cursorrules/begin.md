@@ -89,3 +89,12 @@ Target environment: Apple iPad (Safari browser) hosted statically on GitHub Page
 - Raise `?v=` in `sneaky.html` when its files change; keep the number of the `../dream/` files equal to the one in `dream-builders.html`.
 - Test without waiting: `SSUji.D.step(seconds)` moves time, `SSUji.go(0..5)` opens a scene.
 - Saved as `english/sneaky-s` (`done` per scene; stars at 2, 4 and 6 scenes).
+
+## 12. Story Machine (Math word problems in 3D)
+- Why it exists: the child gets stuck turning a story into a calculation. The child does NOT pick the operation from keywords ("more", "left", "each"): keywords fail on many problems. Two questions decide it: are the parts equal, and is the total known? different + unknown total = add, different + known = subtract, equal + unknown = multiply, equal + known = divide. Never teach a keyword list here.
+- Files in `math/`: `story-machine.html`, `.css` (on top of `english/sneaky.css`), `.dunia.js` = actors, `.js` = stories, bars, number pad, Speed Machine, parent notes. The stage, camera and particles come from `english/sneaky.dunia.js` and the engine from `dream/`. After changing one of those, test this page too, and keep the `?v=` numbers equal to the other pages.
+- The number of objects on screen must equal the number in the story (456 eggs = 456 blocks). A wrong operation shows its absurd result in the world (`aneh`), so the child sees why it cannot be right.
+- New story: add an entry to `CERITA` (its comment explains the fields) and an actor `act('name', {init, step, draw})` with modes `b0 b1 b2 siap bug win`. New quick question: add a function to `CEPAT`, with `h` = the answer; keep some with trap words.
+- Bars in the calculation (`pecah`, `langkah[].b`) must not show an answer before the child has typed it.
+- Saved as `math/story-machine`: `done`, `salah` (mistakes per step: cerita, bentuk, angka, rumus, hitung), `arti` (times the Indonesian meaning was opened), `cepatAkhir`. Stars at 2, 4 and 5 scenes.
+- Test without waiting: `SMUji.go(0..4)`, `SMUji.D.step(seconds)`, `SMUji.tekan('5')`.

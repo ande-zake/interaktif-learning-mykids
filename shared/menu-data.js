@@ -32,6 +32,7 @@ window.TAMAN_MENU = {
         {
           unit: '🗺️', title: 'Petualangan Math', emoji: '🏝️',
           modules: [
+            { id: 'math/story-machine', title: '⭐ Story Machine (3D)', icon: '⚙️', desc: 'Ubah soal cerita menjadi balok, lalu menjadi rumus + − × ÷. Ceritanya hidup di dunia 3D!', href: 'math/story-machine.html', status: 'ready', maxStars: 3 },
             { id: 'math/penjaga-angka', title: 'Game: Penjaga Angka', icon: '🏝️', desc: 'Petualangan pendekar balok 3D di Kepulauan Angka. Satu pulau untuk setiap materi Math: kemah guru, duel, peti terkunci, jembatan, lalu Kabut Besar!', href: 'math/penjaga-angka.html', status: 'ready', maxStars: 0 }
           ]
         },

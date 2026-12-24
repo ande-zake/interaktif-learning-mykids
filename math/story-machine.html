@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b63c4">
+<script src="../shared/gate.js"></script>
+<title>Story Machine - Math Adventure</title>
+<link rel="stylesheet" href="../english/sneaky.css?v=1">
+<link rel="stylesheet" href="story-machine.css?v=1">
+</head>
+<body>
+<canvas id="kanvas" aria-label="Dunia 3D dari soal cerita"></canvas>
+<div id="angka" aria-hidden="true"></div>
+<div id="kata"></div>
+<header id="atas">
+  <a class="bulat" href="index.html" aria-label="Kembali ke menu Math">✕</a>
+  <nav id="titik" aria-label="Cerita"></nav>
+  <button class="bulat" id="suara" type="button">🔊</button>
+</header>
+<section id="misi" aria-live="polite" hidden></section>
+<div id="aksi"></div>
+<section id="hitung" hidden></section>
+<div id="judul" hidden></div>
+<section id="kartu" hidden></section>
+<section id="akhir" hidden></section>
+<section id="awal">
+  <h1>Story <b>Machine</b></h1>
+  <p>Masukkan soal cerita ke mesin, dan ubah menjadi rumus.</p>
+  <button id="mulai" type="button" class="tb utama" disabled>Mulai</button>
+</section>
+<section id="gagal" hidden><h2>Dunia 3D tidak bisa dibuka</h2><p>Perbarui browser di perangkat ini.</p><p><a class="tb utama" href="index.html">Kembali ke menu Math</a></p></section>
+
+<script src="../shared/progress.js?v=1"></script>
+<script src="../shared/topic.js?v=1"></script>
+<script src="../dream/mesin.js?v=54"></script>
+<script src="../dream/suara.js?v=54"></script>
+<script src="../dream/alat.js?v=54"></script>
+<script src="../english/sneaky.dunia.js?v=1"></script>
+<script src="story-machine.dunia.js?v=1"></script>
+<script src="story-machine.js?v=1"></script>
+</body>
+</html>
