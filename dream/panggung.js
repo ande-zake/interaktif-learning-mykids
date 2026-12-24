@@ -41,7 +41,7 @@
   function confetti(n, o) { o = o || {}; for (var i = 0; i < n; i++) st.conf.push({ x: R(-11, 11) + (o.x || 0), y: R(11, 19), z: R(-2, 11) + (o.z || 0), v: R(1.4, 3), r: R(0, 6), w: R(2, 7), p: R(0, 6), c: ['#ff3b5c', '#ffd23f', '#4cc9f0', '#7cf29c', '#b388ff', '#ff9f43'][i % 6] }); }
   function hero(x, z, ry, a, y) { st.hero = { x: x, z: z, ry: ry || 0, act: a || 'idle', y: y || 0 }; }
   function home() { var h = st.goal && st.goal.home || [-5.6, 6.4, .5]; hero(h[0], h[1], h[2], 'idle'); }
-  var C = { fx: function (n, at, x) { S.fx(n, at, x); }, burst: burst, dust: dust, bubble: bubble, splash: splash, hit: hit, light: light, ring: ring, after: after, firework: firework, confetti: confetti, hero: hero, flash: function (k) { flash = Math.max(flash, calm ? k * .4 : k); }, slow: function (k) { slowTo = k; }, P: P, R: R, st: st, S: function () { return A.STYLE[st.style]; } };
+  var C = { fx: function (n, at, x) { S.fx(n, at, x); }, burst: burst, dust: dust, bubble: bubble, splash: splash, hit: hit, light: light, ring: ring, after: after, firework: firework, confetti: confetti, hero: hero, flash: function (k) { flash = Math.max(flash, calm ? k * .4 : k); }, slow: function (k) { slowTo = k; }, P: P, R: R, st: st, S: function () { return st.town ? A.STYLE[st.style] : styleOf(st.goal); } };
 
   /* ---------- kamera ---------- */
   function wide() { return Math.min(2.1, Math.max(1, Math.pow(1.5 / E.aspect(), .85))); }   // layar tegak: kamera mundur
@@ -59,6 +59,7 @@
     if (n === 'town') { a = town.a + orb.a; return { e: [Math.sin(a) * (15 + 18 * w), 8 + orb.h + (w - 1) * 5, Math.cos(a) * (15 + 18 * w)], t: [Math.sin(a) * 12, 3, Math.cos(a) * 12], f: 40, r: 0 }; }
     if (n === 'hero') { a = orb.a + sway * .25; return { e: [h.x + Math.sin(a) * 5.6, 2.2, h.z + Math.cos(a) * 5.6], t: [h.x, 1.35, h.z], f: 38, r: 0 }; }
     if (n === 'job') { a = .32 + orb.a + sway * .12; r = 6.4 * Math.pow(w, .8); return { e: [h.x + 1.4 + Math.sin(a) * r, 2.7, h.z + Math.cos(a) * r], t: [h.x + 1.4, 1.5, h.z], f: 44, r: 0 }; }
+    if (n === 'meja') { a = orb.a * .5 + sway * .1; r = 8.6 * Math.pow(w, .88); return { e: [Math.sin(a) * r, 2 + r * .24, 11 + Math.cos(a) * r], t: [0, 2.1, 11], f: 40, r: 0 }; }
     if (n === 'show') { a = orb.a; r = 6.8 * w; return { e: [Math.sin(a) * r, 2.9, 11 + Math.cos(a) * r], t: [0, 1.75, 11], f: 40, r: 0 }; }
     if (n === 'place') { var z = g.zone; return { e: [(z.x0 + z.x1) / 2 + orb.a * 6, z.y + 9 * w, (z.z0 + z.z1) / 2 + 12.5 * w], t: [(z.x0 + z.x1) / 2, z.y, (z.z0 + z.z1) / 2], f: 46, r: 0 }; }
     var done = st.T[6] > 900, q = g && g.cam || {}; a = orb.a + (q.a || 0) + sway * .3; r = (q.r || 19.5) * w * (done ? 1.42 : 1);
@@ -94,6 +95,11 @@
   }
 
   /* ---------- lukisan ---------- */
+  // My Creation: nama dan warna pilihan anak. mine[goalId] = {name, trim, board}
+  var MS = {}; function styleOf(g) { var o = g && st.mine && st.mine[g.id]; A.nama = o && o.name || ''; if (!o || !o.trim) return A.STYLE[st.style]; var k = st.style + o.trim; return MS[k] || (MS[k] = Object.assign({}, A.STYLE[st.style], { trim: o.trim, board: o.board })); }
+  // warga di depan bangunan kota: {o: tokoh, ask: masih menunggu bantuan}
+  function folkAt(i, t) { var f = st.folk[i], a = town.sel * 2 * Math.PI / Math.max(1, st.town.length), k = st.folk.slice(0, i).filter(function (q) { return !q.ask === !f.ask; }).length, off, r; if (f.ask) { off = [5.9, -5.9, 7.7][k % 3]; r = [12.4, 12.4, 11][k % 3]; } else { off = (k % 2 ? -1 : 1) * (5.3 + (k >> 1) * 1.5); r = 9.4 + Math.sin(t * .3 + k * 1.9) * 2; } return { x: Math.sin(a) * r + Math.cos(a) * off, z: Math.cos(a) * r - Math.sin(a) * off, ry: f.ask ? a : a + (Math.cos(t * .3 + k * 1.9) > 0 ? 0 : 3.14) }; }
+  function drawFolk(L, t) { (st.folk || []).forEach(function (f, i) { var p = folkAt(i, t), y = .02 + (f.ask ? Math.abs(Math.sin(t * 3 + i)) * .14 : 0), g = G(null, p.x, y, p.z, p.ry, 0, 0, .92); A.human(L, g, f.o, f.ask ? { r: 2.7 + Math.sin(t * 7 + i) * .4, l: 0, o: .2, joy: 1, t: t } : { walk: Math.sin(t * 8 + i) * .5, l: Math.sin(t * 8 + i) * .4, r: -Math.sin(t * 8 + i) * .4, joy: 1, t: t }); if (f.ask) { L.box(g, 0, 3.5, 0, .9, 1.1, .3, '#ffffff', .3); L.box(g, 0, 2.9, 0, .24, .24, .24, '#ffffff', .3, 0, 0, .78); L.box(g, 0, 3.62, .17, .17, .5, .08, '#ff3b5c', .3); L.box(g, 0, 3.2, .17, .17, .17, .08, '#ff3b5c', .3); } }); }
   function m3(c, q) { return [c[0] * q, c[1] * q, c[2] * q]; }
   function beam(a, b, w1, w2, c, al) {   // pita cahaya yang selalu menghadap kamera
     var eye = cam.e, d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [eye[0] - a[0], eye[1] - a[1], eye[2] - a[2]], n = [d[1] * v[2] - d[2] * v[1], d[2] * v[0] - d[0] * v[2], d[0] * v[1] - d[1] * v[0]], l = Math.hypot(n[0], n[1], n[2]) || 1;
@@ -118,21 +124,21 @@
     for (x = -84; x <= 84; x += 12) for (z = -84; z <= 84; z += 12) L.box(null, x, -2.3 + A.rnd(x + z * 5) * .14, z, 12, 1, 12, c[3]);
     for (x = -24; x <= 24; x += 2) for (z = -24; z <= 24; z += 2) { r = Math.hypot(x, z); if (r > 24) continue; var rd = r < 6.5, k = A.rnd(x * 3.3 + z); L.box(null, x, -.55 + (rd ? .1 : k * .1), z, 2, .9, 2, rd ? c[2] : k > .5 ? c[0] : c[1]); }
     for (i = 0; i < 12; i++) L.box(null, Math.cos(i * .524) * 2.4, .5, Math.sin(i * .524) * 2.4, 1.3, .6, .5, S0.frame, 0, -i * .524 + Math.PI / 2); L.box(null, 0, .4, 0, 4, .3, 4, '#5cc8f2', .2); L.box(null, 0, 1.2, 0, .8, 1.8, .8, S0.frame); L.box(null, 0, 2.2, 0, 1.8, .3, 1.8, S0.frame); L.box(null, 0, 2.7, 0, .5, .8, .5, S0.trim, S0.glow);
-    if (st.style !== 'neon') for (i = 0; i < n * 2; i++) { var a = (i + .5) * Math.PI / n + (i % 2 ? .14 : -.14); A.tree(L, Math.sin(a) * (i % 2 ? 19 : 21), Math.cos(a) * (i % 2 ? 19 : 21), .9 + A.rnd(i) * .4, st.style === 'toy' ? '#93ddc0' : '#39a845', st.style === 'toy' ? '#b5ead3' : '#4fc25a'); }
+    if (st.style !== 'neon') for (i = 0; i < n * 2; i++) { var a = ((i >> 1) * 2 + 1) * Math.PI / n + (i % 2 ? .15 : -.15); A.tree(L, Math.sin(a) * (i % 2 ? 19 : 21), Math.cos(a) * (i % 2 ? 19 : 21), .9 + A.rnd(i) * .4, st.style === 'toy' ? '#93ddc0' : '#39a845', st.style === 'toy' ? '#b5ead3' : '#4fc25a'); }
     st.town.forEach(function (o, i) { if (i !== town.sel) plot(L, E.gs, o, i, 0); }); st.gsN = E.gs.n; E.touch();
   }
   function plot(L, Q, o, i, t) {
-    var a = i * 2 * Math.PI / st.town.length, S0 = A.STYLE[st.style]; L.root = Q.root = G(null, Math.sin(a) * 14, .02, Math.cos(a) * 14, a, 0, 0, .56);
+    var a = i * 2 * Math.PI / st.town.length, S0 = styleOf(o.goal); L.root = Q.root = G(null, Math.sin(a) * 14, .02, Math.cos(a) * 14, a, 0, 0, .56);
     if (!o.n) sign(L, S0, o.goal); else { var T = [0], k; for (k = 1; k <= 6; k++) T.push(k <= o.n ? 999 : 0); o.goal.draw(L, Q, { T: T, V: o.V, t: t, tw: t, style: st.style, lv: o.n > 1 ? 6.95 : 1, town: true }, S0); if (o.deco) decoIn(L, o.goal, o.deco, S0, t); }
     L.root = Q.root = null;
   }
   function paint() {
-    var g = st.goal, S0 = A.STYLE[st.style], L = E.dy, Q = E.gs, T = st.T, t = st.t, i, dk = 0, lamp = 0, o;
+    var g = st.goal, S0 = st.town ? A.STYLE[st.style] : styleOf(g), L = E.dy, Q = E.gs, T = st.T, t = st.t, i, dk = 0, lamp = 0, o;
     var key = st.town ? 'town' + st.style + town.sel + st.townV : (g && g.envKey ? g.envKey(T) : '') + '/' + st.style;
     if (key !== envKey) { envKey = key; if (st.town) buildTown(); else if (g && g.buildEnv && g.envKey(T)) g.buildEnv(E, st.style); else A.build(E, st.style); }
     L.n = 0; Q.n = st.town ? st.gsN : 0; var space = !st.town && g && g.space ? g.space(T) : 0;
     if (space < 1) A.sky(L, st.style, t);
-    if (st.town) { plot(L, Q, st.town[town.sel], town.sel, t); }
+    if (st.town) { plot(L, Q, st.town[town.sel], town.sel, t); drawFolk(L, t); }
     else if (g) {
       st.guests = view.n === 'idle' || !!act; if (!T[1] && !g.bare) sign(L, S0, g); g.draw(L, Q, st, S0, C); if (!act || act === 6 || g.tank) decoIn(L, g, st.deco, S0, t);   // hiasan tidak boleh menutupi adegan
       if (g.beams) g.beams(beam, st, S0, act);
@@ -140,6 +146,7 @@
       if (T[6] > 3.6) { dk = Math.max(dk, (st.style === 'blok' ? .74 : .4) * ez(3.6, 4.6, T[6]) * (view.n === 'place' ? .3 : 1)); if (!space) for (i = 0; i < 4; i++) { var a = Math.sin(t * (.7 + i * .13) + i * 2) * .5, x = [-13, -10, 10, 13][i]; beam([x, .4, -5], [x + Math.sin(a) * 26, 26, -8 + Math.cos(i + t * .4) * 4], .3, 3, S0.fire[i], .26 * ez(3.8, 4.8, T[6])); } }
     }
     if (view.n === 'show' && view.draw) { L.box(null, 0, .3, 11, 3.4, .5, 3.4, S0.frame); L.box(null, 0, .62, 11, 3, .16, 3, S0.trim, S0.glow); view.draw(L, G(null, 0, .7, 11, t * .7, 0, 0, view.s || 1), S0, t); if (Math.random() < .12) P({ x: R(-1.6, 1.6), y: R(.8, 3.4), z: 11 + R(-1.2, 1.2), vy: .4, s: R(.2, .5), l: .8, c: '#fff2b8', k: 3 }); }
+    if (view.n === 'meja' && view.draw) view.draw(L, Q, G(null, 0, 0, 11), S0, t);
     if (view.n === 'place' && view.ghost) { o = view.ghost; var it = g.deco.filter(function (q) { return q.id === o.id; })[0]; L.box(null, o.x, g.zone.y + .03, o.z, 1.5, .06, 1.5, '#ffe14d', .9); it.draw(L, G(null, o.x, g.zone.y + .12 + Math.sin(t * 5) * .06, o.z, o.r, 0, 0, o.s || 1), S0, t); }
     if (!st.town && view.n !== 'show' && view.n !== 'place') drawHero(L, t);
     if (view.n === 'job' && st.hero) { for (i = 0; i < st.crates; i++) { var ky = i === st.crates - 1 ? Math.pow(1 - cl(st.crateT / .4), 2) * 6 : 0, cx = st.hero.x + 1.7 + (i % 3) * .86 - (i > 2 ? -.43 : 0), cy = .5 + (i > 2 ? .84 : 0); L.box(null, cx, cy + ky, st.hero.z - .5, .8, .8, .8, S0.wood); L.box(null, cx, cy + ky, st.hero.z - .5, .84, .16, .84, S0.trim, S0.glow); } if (view.client) A.human(L, G(null, st.hero.x + 2.9, .14, st.hero.z - .5, -.75, 0, 0, 1), view.client, { r: 1.2 + Math.sin(t * 3) * .3, l: 0, joy: 1 }); }
@@ -182,7 +189,7 @@
       taps++; S.fx('tap', 0, taps); if (onTap) onTap(taps); var r = ray(e.clientX, e.clientY), q = Math.min(3.5, r.l * .5); burst(taps >= 30 ? 34 : 18, cam.e[0] + r.d[0] * q, cam.e[1] + r.d[1] * q, cam.e[2] + r.d[2] * q, 2.4, A.STYLE[st.style].fire[taps % 4], { dr: 2, s: .2, l: .7, k: taps % 2 ? 3 : 0 });
     });
     addEventListener('pointermove', function (e) { if (!dr || act) return; if (view.n === 'place') return move(e.clientX, e.clientY); orb.a = dr.a - (e.clientX - dr.x) * .006; if (view.n === 'idle' || view.n === 'town') orb.h = Math.max(-3.4, Math.min(8, dr.h + (e.clientY - dr.y) * .03)); });
-    addEventListener('pointerup', function (e) { if (dr && view.n === 'town' && Math.abs(e.clientX - dr.x) > 60 && M.onSwipe) { M.onSwipe(e.clientX < dr.x ? 1 : -1); } if (view.n === 'town') orb.a = 0; dr = null; }); addEventListener('pointercancel', function () { dr = null; });
+    addEventListener('pointerup', function (e) { if (dr && view.n === 'town' && Math.abs(e.clientX - dr.x) > 60 && M.onSwipe) { M.onSwipe(e.clientX < dr.x ? 1 : -1); } else if (dr && view.n === 'town' && Math.hypot(e.clientX - dr.x, e.clientY - dr.y) < 12 && M.onFolk && st.folk) { var q = floorAt(e.clientX, e.clientY, 1.4), hit = q ? st.folk.findIndex(function (f, i) { var p = folkAt(i, st.t); return f.ask && Math.hypot(p.x - q[0], p.z - q[1]) < 2.4; }) : -1; if (hit >= 0) M.onFolk(st.folk[hit]); } if (view.n === 'town') orb.a = 0; dr = null; }); addEventListener('pointercancel', function () { dr = null; });
   }
 
   var M = window.DBPanggung = {
@@ -195,6 +202,7 @@
     view: function (n, o) { view = Object.assign({ n: n }, o || {}); if (n !== 'idle') orb.a = orb.h = 0; }, get now() { return view; }, cut: function () { cam = null; },
     shift: function (x, y) { sh.tx = x; sh.ty = y; }, home: home, hero: hero,
     crate: function (n) { st.crates = n; st.crateT = 0; },
+    photo: function () { var v = view; view = { n: 'idle' }; sh.x = sh.y = 0; cam = null; sim(.001); paint(); view = v; return cv; },   // gambar harus disalin langsung, sebelum layar berikutnya
     film: film, skip: function () { if (act) end(); }, get acting() { return act; }, onTap: function (f) { onTap = f; },
     // alat uji
     freeze: function (v) { freeze = v; }, run: function (dt) { sim(dt); paint(); return act; }, step: function (s) { freeze = true; for (var x = 0; x < s; x += 1 / 40) sim(1 / 40); paint(); return M.count(); },

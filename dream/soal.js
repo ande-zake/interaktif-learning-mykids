@@ -67,7 +67,13 @@
     });
     return shuffle(res);
   }
+  // soal pilihan ganda pendek dari bank; yang pernah salah didahulukan (dipakai Oops, Discovery Book, dan warga)
+  function short(sub, n) {
+    var miss = {}, done = {}, a = [], b = []; SRC[sub].forEach(function (s) { if (!done[s.topic]) { done[s.topic] = 1; wrongOf(s.topic).forEach(function (k) { miss[s.topic + k] = 1; }); } });
+    SRC[sub].forEach(function (s) { var q = s.q; if (!q || q.type !== 'mcq' || q.passage || q.listen || q.visual || q.options.length < 3 || /<svg|<img|above|picture|diagram|table/i.test(q.q + q.options.join('')) || q.q.replace(/<[^>]*>/g, '').length > 120 || q.options.some(function (o) { return o.replace(/<[^>]*>/g, '').length > 34; })) return; (miss[s.topic + s.key] ? a : b).push(s); });
+    return shuffle(a).slice(0, n).concat(shuffle(b)).slice(0, n).map(function (s) { var q = Object.assign({}, s.q); q._sub = sub; q._key = s.key; q._topic = s.topic; q._old = !!miss[s.topic + s.key]; return q; });
+  }
   function note(q, ok) { if (!q._themed) PASoal.note(q, ok); }
 
-  window.DBSoal = { load: load, round: round, task: task, themed: themed, note: note, m: m, n: n, near: near, ri: ri, pick: pick, shuffle: shuffle, src: SRC, bad: bad, ID: ID };
+  window.DBSoal = { load: load, round: round, task: task, themed: themed, note: note, short: short, m: m, n: n, near: near, ri: ri, pick: pick, shuffle: shuffle, src: SRC, bad: bad, ID: ID };
 })();

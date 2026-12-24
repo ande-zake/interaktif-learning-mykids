@@ -130,6 +130,7 @@
 
   /* ---------- huruf balok untuk papan nama ---------- */
   var FONT = {}; ('1:00100 01100 00100 00100 00100 00100 01110|2:01110 10001 00001 00110 01000 10000 11111|3:01110 10001 00001 00110 00001 10001 01110|G:01111 10000 10000 10011 10001 10001 01111|Y:10001 10001 01010 00100 00100 00100 00100|V:10001 10001 10001 10001 10001 01010 00100|W:10001 10001 10001 10101 10101 11011 10001|A:01110 10001 10001 11111 10001 10001 10001|B:11110 10001 10001 11110 10001 10001 11110|C:01111 10000 10000 10000 10000 10000 01111|D:11110 10001 10001 10001 10001 10001 11110|E:11111 10000 10000 11110 10000 10000 11111|F:11111 10000 10000 11110 10000 10000 10000|H:10001 10001 10001 11111 10001 10001 10001|I:1 1 1 1 1 1 1|K:10001 10010 10100 11000 10100 10010 10001|L:10000 10000 10000 10000 10000 10000 11111|M:10001 11011 10101 10101 10001 10001 10001|N:10001 11001 10101 10011 10001 10001 10001|O:01110 10001 10001 10001 10001 10001 01110|P:11110 10001 10001 11110 10000 10000 10000|Q:01110 10001 10001 10001 10101 10010 01101|R:11110 10001 10001 11110 10100 10010 10001|S:01111 10000 10000 01110 00001 00001 11110|T:11111 00100 00100 00100 00100 00100 00100|U:10001 10001 10001 10001 10001 10001 01110|X:10001 10001 01010 00100 01010 10001 10001').split('|').forEach(function (r) { FONT[r[0]] = r.slice(2).split(' '); });
+  ('J:00111 00010 00010 00010 00010 10010 01100|Z:11111 00001 00010 00100 01000 10000 11111|0:01110 10001 10011 10101 11001 10001 01110|4:00010 00110 01010 10010 11111 00010 00010|5:11111 10000 11110 00001 00001 10001 01110|6:00110 01000 10000 11110 10001 10001 01110|7:11111 00001 00010 00100 01000 01000 01000|8:01110 10001 10001 01110 10001 10001 01110|9:01110 10001 10001 01111 00001 00010 01100|Q:01110 10001 10001 10001 10101 10010 01101|X:10001 10001 01010 00100 01010 10001 10001|!:1 1 1 1 1 0 1').split('|').forEach(function (r) { r = [r[0], r.slice(2)]; if (!FONT[r[0]]) FONT[r[0]] = r[1].split(' '); });
   function textW(s) { return s.split('').reduce(function (n, c) { return n + (FONT[c] ? FONT[c][0].length + 1 : 3); }, -1); }
   // tulisan balok di x tengah; q(n) = kemajuan jatuh huruf ke-n (0..1)
   function text(L, P, str, x, y, z, u, c, e, q, glow) {
@@ -143,10 +144,10 @@
   /* ---------- pembukaan: papan nama, pita, pengunjung (dipakai semua goal). o: {t tulisan, y, z, u, w, rz pita, rw lebar pita, vz baris pengunjung} ---------- */
   var HIT_SIGN = function (i) { return 2.9 + i * .17; };
   function opening(L, S, T, t, o) {
-    if (T <= .4) return; var k = ez(.4, 1.3, T), y = 12 * (1 - k), u = o.u || .268, W = Math.max(o.w || 0, textW(o.t) * u + 3), z = o.z, i;
+    if (T <= .4) return; var k = ez(.4, 1.3, T), y = 12 * (1 - k), nm = window.DBAlat.nama || o.t, u = Math.min(o.u || .268, ((o.w || 15) - .6) / textW(nm)), W = Math.max(o.w || 0, textW(nm) * u + 3), z = o.z, i;   // nama: pilihan anak di My Creation
     if (o.post !== false) [-1, 1].forEach(function (d) { L.box(null, d * (W / 2 - .2), (o.y + 1.2) / 2 + y, z, .5, o.y + 1.2, .5, S.frame); });
     L.box(null, 0, o.y + y, z, W, 10 * u, .3, S.board); L.box(null, 0, o.y + 5.3 * u + y, z + .05, W + .4, .2, .5, S.trim, S.glow); L.box(null, 0, o.y - 5.3 * u + y, z + .05, W + .4, .2, .5, S.trim, S.glow);
-    var done = T > 900; text(L, null, o.t, 0, o.y, z + .3, u, S.sign, S.signE, function (n) { return done ? 1 : T > HIT_SIGN(n) - .45 ? fall(HIT_SIGN(n), .45, T) : 0; }, function (x) { return Math.max(0, Math.sin(t * 2.4 - x * .5) - .7) * .9; });
+    var done = T > 900; text(L, null, nm, 0, o.y, z + .3, u, S.sign, S.signE, function (n) { return done ? 1 : T > HIT_SIGN(n) - .45 ? fall(HIT_SIGN(n), .45, T) : 0; }, function (x) { return Math.max(0, Math.sin(t * 2.4 - x * .5) - .7) * .9; });
     var rz = o.rz, rw = o.rw || 7.4; if (T < 4) { var sn = cl((T - 1.7) / .9); [-1, 1].forEach(function (d) { var g = G(null, d * rw, 2.3, rz, d * sn * 1.3, 0, d * sn * .5); if (sn < 1) L.box(g, -d * rw / 2, -sn * 1.2, 0, rw, .34, .08, '#ff3b5c', .15); L.box(null, d * rw, 1.3, rz, .28, 2.6, .28, S.frame); L.box(null, d * rw, 2.7, rz, .42, .3, .42, '#ffd34d', .3); }); if (sn <= 0) { [-1, 1].forEach(function (d) { L.box(null, d * .35, 2.3, rz + .1, .6, .55, .14, '#ff3b5c', .15, 0, 0, -d * .4); }); L.box(null, 0, 2.3, rz + .14, .24, .24, .2, '#ffd34d', .3); } }
     if (o.guests !== false) for (i = 0; i < 16; i++) {
       var ar = 2.4 + (i % 8) * .14, w2 = ez(ar, ar + 1.6, T), row = i >> 3, vx = -8.4 + (i % 8) * 2.4 + row * 1.1, vz = o.vz + row * 2.1 + rnd(i) * .5 + (1 - w2) * 14; if (w2 <= 0) continue;
@@ -155,11 +156,11 @@
   }
   // acara pembukaan yang sama untuk semua goal: kamera + kejadian
   function openFilm(o, fact) {
-    var n = o.t.replace(/ /g, '').length, r = o.r || 1, y = o.y, z = o.z, rz = o.rz;
+    var r = o.r || 1, y = o.y, z = o.z, rz = o.rz;
     return { n: 'Grand Opening', id: 'Pembukaan', fact: fact, d: 13.5, at: 4.95,
       cam: [[0, -3, 3, rz + 7.4, 0, 2.3, rz, 40], [1.75, 1.4, 2.6, rz + 3.8, 0, 2.3, rz, 38], [2.3, 3, 4, rz + 10.4, 0, 5, 0, 46], [2.7, -8, y - 2.7, z + 11.4, -2, y - .5, z, 50, 'cut'], [4.4, 5.6, y - 1.4, z + 12.6, 2, y - .7, z, 46], [4.6, 0, 3.4, 23 * r, 0, 6.4, 0, 46, 'cut'], [8.4, 7, 6, 23 * r, 0, 6.2, 0, 46], [13.5, 0, 8.6, 27 * r, 0, 5.6, 0, 44]],
       ev: function (C) {
-        var S = C.S(), e = [[0, function () { C.hero(-.9, rz + 1.2, 2.7, 'point'); C.fx('riser', 0, 1.6); }], [1.7, function () { C.fx('snip'); C.burst(40, 0, 2.3, rz + .2, 5, '#ff3b5c', { g: 6, s: .26, l: 1 }); C.flash(.12); C.hero(0, rz + 2, 0, 'cheer'); }], [2.1, function () { C.fx('crowd', 0, 5); }], [4.75, function () { C.fx('fanfare'); C.flash(.25); C.hit(.7); C.confetti(230); C.hero(-3, rz + 2, 0, 'cheer'); }], [7.4, function () { C.fx('crowd', 0, 5); C.confetti(90); }]], i;
+        var n = (window.DBAlat.nama || o.t).replace(/ /g, '').length, S = C.S(), e = [[0, function () { C.hero(-.9, rz + 1.2, 2.7, 'point'); C.fx('riser', 0, 1.6); }], [1.7, function () { C.fx('snip'); C.burst(40, 0, 2.3, rz + .2, 5, '#ff3b5c', { g: 6, s: .26, l: 1 }); C.flash(.12); C.hero(0, rz + 2, 0, 'cheer'); }], [2.1, function () { C.fx('crowd', 0, 5); }], [4.75, function () { C.fx('fanfare'); C.flash(.25); C.hit(.7); C.confetti(230); C.hero(-3, rz + 2, 0, 'cheer'); }], [7.4, function () { C.fx('crowd', 0, 5); C.confetti(90); }]], i;
         for (i = 0; i < n; i++) (function (i) { e.push([HIT_SIGN(i), function () { C.fx('slam', 0, i); C.hit(.32); C.burst(16, (i - (n - 1) / 2) * 11 / n, y - .4, z + .6, 4, S.sign, { s: .3, l: .6 }); }]); })(i);
         [[4.7, -13, 13], [5.3, 12, 15], [5.9, -6, 17], [6.6, 8, 14], [7.3, -15, 15], [7.9, 2, 18], [8.6, 14, 13], [9.2, -9, 16], [10, 5, 17], [10.7, -13, 14], [11.4, 10, 16]].forEach(function (f, i) { e.push([f[0] - .5, function () { C.firework(f[1], f[2], z - 8, i); }]); });
         return e;
