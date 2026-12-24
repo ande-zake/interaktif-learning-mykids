@@ -23,7 +23,7 @@
   /* ================= CERITA =================
    * teks: [tanpa angka, dengan angka, arti tanpa angka, arti dengan angka] · tanya: jawaban benar di urutan pertama
    * sama: bagiannya sama besar? · slot: [total, bagian 1, bagian 2] atau [total, isi satu bagian, banyak bagian]; v = angkanya, '?' = yang dicari
-   * aneh: hasil kalau rumusnya salah · langkah: hitungan kecil {q, a, h petunjuk, b: baris balok} · pecahDua: a + b dihitung di papan ratusan, puluhan, satuan
+   * aneh: hasil kalau rumusnya salah · langkah: hitungan kecil {q, a, h petunjuk, b: baris balok} · pecahDua: a + b atau a − b dihitung di papan ratusan, puluhan, satuan
    */
   var CERITA = [
     { t: 'Egg Farm', d: 'Telur pagi dan sore', aktor: 'telur', a: 456, b: 85, op: '+', hasil: 541, satuan: 'telur',
@@ -39,8 +39,7 @@
       sama: false, bagian: 'air yang dipakai dan air yang tersisa', bukan: 'Ceritanya tidak bilang air yang dipakai dan yang tersisa itu sama banyak.',
       slot: [{ c: 'Isi tangki', v: 850, i: 'semua air di tangki' }, { c: 'Dipakai', v: 375, i: 'air yang dipakai menyiram' }, { c: 'Tersisa', v: '?' }], cari: 'air yang tersisa',
       aneh: { '+': [1225, '<b>1.225</b> liter? Airnya <b>dipakai</b>, kok malah tambah banyak!'], '×': [318750, '<b>318.750</b> liter! Kebunnya kebanjiran.'], '÷': [0, 'Mesinnya macet. Airnya tidak dibagi sama rata.'] },
-      buka: 'Tidak usah meminjam. <b>Maju</b> dari 375 sampai 850!', langkah: [{ q: '375 → 400: maju berapa?', a: 25, h: '375 + 5 = 380, lalu tambah 20 lagi menjadi 400.', b: [[['375', 375, 'n2'], ['25', 100, 'x', 'ke 400'], ['?', 375, 'x', 'ke 850']]] }, { q: '400 → 850: maju berapa?', a: 450, h: '400 + 400 = 800, lalu tambah 50.', b: [[['375', 375, 'n2'], ['25', 100, 'x', 'ke 400'], ['450', 375, 'x', 'ke 850']]] }, { q: '25 + 450', a: 475, h: '5 puluhan + 2 puluhan = 7 puluhan, jadi 470. Lalu tambah 5.', b: [[['375', 375, 'n2'], ['475', 475, 'x']]] }],
-      pecah: [[['375', 375, 'n2'], ['?', 100, 'x', 'ke 400'], ['?', 375, 'x', 'ke 850']]], akhir: 'There are 475 litres left in the tank.' },
+      pecahDua: true, akhir: 'There are 475 litres left in the tank.' },
     { t: 'Busy Bakery', d: 'Roti setiap hari', aktor: 'roti', a: 85, b: 7, op: '×', hasil: 595, satuan: 'roti',
       teks: [['A baker bakes the same number of loaves every day.', 'A baker bakes {a} loaves of bread every day.', 'Tukang roti membuat roti yang sama banyak setiap hari.', 'Tukang roti membuat {a} roti setiap hari.'], ['The baker does this for some days.', 'The baker does this for {b} days.', 'Tukang roti melakukannya selama beberapa hari.', 'Tukang roti melakukannya selama {b} hari.'], ['<q>How many loaves does the baker bake?</q>', 0, '<q>Berapa roti yang dibuat tukang roti itu?</q>', 0]],
       tanya: ['Semua roti dari hari pertama sampai terakhir', 'Banyak roti dalam satu hari', 'Banyak hari'],
@@ -160,12 +159,12 @@
       }); }));
     }
     // 6. hitung dengan angka yang dipecah
-    function hitung() { if (c.pecahDua) return papanNilai(c.a, c.b, menang); balok(pecahBalok(c.pecah), false, true); S.fx('snip'); Object.keys(B).forEach(hop); misi({ tugas: c.buka }); kalkulator(c.langkah, function () { if (c.sisa) sisa(); else menang(); }); }
+    function hitung() { if (c.pecahDua) return (c.op === '−' ? papanKurang : papanNilai)(c.a, c.b, menang); balok(pecahBalok(c.pecah), false, true); S.fx('snip'); Object.keys(B).forEach(hop); misi({ tugas: c.buka }); kalkulator(c.langkah, function () { if (c.sisa) sisa(); else menang(); }); }
     function sisa() { D.view('main'); misi(Object.assign({}, penuh, { tugas: c.sisa[0] })); pilih(c.sisa[1][0], c.sisa[1].slice(1), menang, function () { salah('cerita'); tugas(c.sisa[2], 'salah'); }, 'jawab lebar'); }
     // 7. cerita berjalan dengan jawabannya
     function menang() {
       aksi(); D.view('main'); isi[c.slot[0].v === '?' ? 0 : 2] = c.hasil; var s = slotBalok(c, isi, true); balok(s); s.forEach(function (r) { hop(r[0].id); }); D.mode('win'); S.fx('fanfare'); S.fx('crowd', .3, 4); D.st.me.act = 'cheer'; D.flash(.15); D.confetti(90);
-      misi({ en: c.akhir, id: 'Jawabannya ' + c.hasil + ' ' + c.satuan + '.', besar: 1, cls: 'benar', tugas: '<b class="rumus">' + fmt(c.a) + ' ' + c.op + ' ' + c.b + (c.sisa ? ' = 8 sisa 6' : ' = ' + fmt(c.hasil)) + '</b>' }); after(.8, function () { say(c.akhir); }); after(5, function () { D.st.me.act = 'idle'; var l = [['Cerita berikutnya ▶', selesai, 'utama']]; if (c.pecahDua) l.unshift(['Latihan pecah angka', function () { save.done[scene] = 1; store(); latihan(); }, 'jawab']); aksi(l); });
+      misi({ en: c.akhir, id: 'Jawabannya ' + c.hasil + ' ' + c.satuan + '.', besar: 1, cls: 'benar', tugas: '<b class="rumus">' + fmt(c.a) + ' ' + c.op + ' ' + c.b + (c.sisa ? ' = 8 sisa 6' : ' = ' + fmt(c.hasil)) + '</b>' }); after(.8, function () { say(c.akhir); }); after(5, function () { D.st.me.act = 'idle'; var l = [['Cerita berikutnya ▶', selesai, 'utama']]; if (c.pecahDua) l.unshift([LATIH[c.op].nama, function () { save.done[scene] = 1; store(); latihan(c.op); }, 'jawab']); aksi(l); });
     }
     D.actors([[c.aktor, {}, 'b0']]); D.view('main'); balok([]); babak(0);
   }
@@ -210,6 +209,8 @@
    */
   var NT = null, NAMA = ['ratusan', 'puluhan', 'satuan'], NILAI = [100, 10, 1];
   function digit(n, j) { return Math.floor(n / NILAI[j]) % 10; }
+  function soalPecah(v, j, w) { return 'Pecah <b class="' + w + '">' + String(v).split('').map(function (x, k, l) { return l.length - 1 - k === 2 - j ? '<u>' + x + '</u>' : x; }).join('') + '</b>. Angka <b>' + digit(v, j) + '</b> di tempat <b>' + NAMA[j] + '</b>. Nilainya berapa?'; }
+  function bantuPecah(v, j, x) { var d = digit(v, j); return j === 2 ? 'Satuan nilainya tetap. Lihat angka paling belakang.' : (x === d ? 'Bukan ' + d + ' saja. ' : '') + d + ' ' + NAMA[j] + ' = ' + d + ' × ' + NILAI[j] + '. Tulis dengan ' + (j ? 'satu nol' : 'dua nol') + '.'; }
   function papanNilai(a, b, selesai) {
     var kol = a > 99 || b > 99 ? [0, 1, 2] : [1, 2], h = $('hitung'), AB = [a, b], sel = [{}, {}], J = {}, langkah = [], lama = [], n = -1, isi = '', gagal = 0, macet = false, tukar = false, total = 0;
     balok([]); D.view('main'); D.lift(.55); aksi(); NT = { bl: [], kol: kol, gab: {}, hitung: false, sorot: -1, siap: -1 }; h.hidden = false; h.className = 'nt'; document.body.classList.add('menghitung');
@@ -219,12 +220,12 @@
     function banyak(j) { return NT.bl.filter(function (o) { return o.j === j; }).length; }
     function warna(i) { return i ? 'n2' : 'n1'; }
     function soal(s) {
-      if (s.t === 'pecah') return 'Pecah <b class="' + warna(s.i) + '">' + String(AB[s.i]).split('').map(function (x, k, l) { return l.length - 1 - k === 2 - s.j ? '<u>' + x + '</u>' : x; }).join('') + '</b>. Angka <b>' + digit(AB[s.i], s.j) + '</b> di tempat <b>' + NAMA[s.j] + '</b>. Nilainya berapa?';
+      if (s.t === 'pecah') return soalPecah(AB[s.i], s.j, warna(s.i));
       if (s.t === 'jumlah') return 'Gabungkan yang sejenis: <b>' + NAMA[s.j] + '</b> dengan ' + NAMA[s.j] + '. <b class="rumus">' + sel[0][s.j] + ' + ' + sel[1][s.j] + '</b>';
       return tukar ? 'Ada <b>' + banyak(s.j) + ' ' + NAMA[s.j] + '</b>. Tukar <b>10 ' + NAMA[s.j] + '</b> menjadi <b>1 ' + NAMA[s.j - 1] + '</b>!' : 'Sekarang gabungkan: <b class="rumus">' + s.x + ' + ' + s.y + '</b>';
     }
     function bantu(s, x) {
-      if (s.t === 'pecah') { var d = digit(AB[s.i], s.j); return s.j === 2 ? 'Satuan nilainya tetap. Lihat angka paling belakang.' : (x === d ? 'Bukan ' + d + ' saja. ' : '') + d + ' ' + NAMA[s.j] + ' = ' + d + ' × ' + NILAI[s.j] + '. Tulis dengan ' + (s.j ? 'satu nol' : 'dua nol') + '.'; }
+      if (s.t === 'pecah') return bantuPecah(AB[s.i], s.j, x);
       if (s.t === 'jumlah') { var p = digit(a, s.j), q = digit(b, s.j); if (s.j < 2) return p + ' ' + NAMA[s.j] + ' + ' + q + ' ' + NAMA[s.j] + ' = ' + (p + q) + ' ' + NAMA[s.j] + '. Jadi nilainya berapa?'; return p + q > 10 && p < 10 ? p + ' + ' + (10 - p) + ' = 10, lalu tambah ' + (q - 10 + p) + ' lagi.' : 'Hitung kubus kecilnya satu per satu.'; }
       return 'Baca baloknya: ' + kol.filter(banyak).map(function (j) { return banyak(j) + ' ' + NAMA[j]; }).join(', ') + '.';
     }
@@ -257,6 +258,54 @@
     }
     tulisAngka = tekan; berikut();
   }
+  /* papanKurang(a, b, selesai): balok hanya untuk a. Mulai dari satuan: cukup diambil? Kalau tidak, 1 yang lebih besar ditukar menjadi 10. Baris bawah (merah muda) = yang diambil.
+   * Syarat angka: kalau perlu menukar, tempat di kirinya tidak boleh nol. */
+  function papanKurang(a, b, selesai) {
+    var kol = a > 99 ? [0, 1, 2] : [1, 2], h = $('hitung'), AB = [a, b], sel = [{}, {}], ada = {}, coret = {}, sisa = {}, langkah = [], n = -1, isi = '', gagal = 0, macet = false;
+    balok([]); D.view('main'); D.lift(.55); aksi(); NT = { bl: [], kol: kol, gab: {}, hitung: false, sorot: -1, siap: -1 }; h.hidden = false; h.className = 'nt'; document.body.classList.add('menghitung');
+    kol.forEach(function (j) { NT.gab[j] = 1; ada[j] = digit(a, j); });
+    AB.forEach(function (v, i) { kol.forEach(function (j) { if (digit(v, j)) langkah.push({ t: 'pecah', i: i, j: j, a: digit(v, j) * NILAI[j] }); else sel[i][j] = v < NILAI[j] ? '–' : 0; }); });
+    (function () { var d = {}; kol.forEach(function (j) { d[j] = digit(a, j); }); kol.slice().reverse().forEach(function (j) { var k = digit(b, j), kurang = d[j] < k; if (!k) { langkah.push({ t: 'tetap', j: j }); return; } if (j !== kol[0]) langkah.push({ t: 'cukup', j: j, k: k, ya: !kurang }); if (kurang) { langkah.push({ t: 'tukar', j: j, k: k }); d[j - 1]--; d[j] += 10; } langkah.push({ t: 'ambil', j: j, k: k, a: (d[j] - k) * NILAI[j] }); }); })(); langkah.push({ t: 'gabung', a: a - b });
+    function nama(k, j) { return '<b>' + k + ' ' + NAMA[j] + '</b>'; }
+    function soal(s) {
+      if (s.t === 'pecah') return soalPecah(AB[s.i], s.j, s.i ? 'n2' : 'n1'); if (s.t === 'cukup') return (s.j === 2 ? 'Mulai dari satuan. ' : 'Sekarang ' + NAMA[s.j] + '. ') + 'Ada ' + nama(ada[s.j], s.j) + ', mau diambil ' + nama(s.k, s.j) + '. Cukup?';
+      if (s.t === 'tukar') return ada[s.j] + ' ' + NAMA[s.j] + ' tidak cukup. Tukar ' + nama(1, s.j - 1) + ' menjadi ' + nama(10, s.j) + '!'; if (s.t === 'ambil') return 'Ada ' + nama(ada[s.j], s.j) + ', ambil ' + nama(s.k, s.j) + '. <b class="rumus">' + ada[s.j] * NILAI[s.j] + ' − ' + s.k * NILAI[s.j] + '</b>';
+      return 'Baca sisanya, lalu gabungkan.';
+    }
+    function bantu(s, x) {
+      if (s.t === 'pecah') return bantuPecah(AB[s.i], s.j, x); if (s.t === 'gabung') return 'Baca baloknya: ' + kol.filter(function (j) { return sisa[j]; }).map(function (j) { return sisa[j] / NILAI[j] + ' ' + NAMA[j]; }).join(', ') + '.';
+      return s.j < 2 && x * NILAI[s.j] === s.a && x ? 'Ya, sisanya ' + x + ' ' + NAMA[s.j] + '. Jadi nilainya berapa?' : 'Yang merah muda diambil. Hitung ' + ['papan', 'batang', 'kubus'][s.j] + ' yang tersisa di baris atas.';
+    }
+    function gambar() {
+      var s = langkah[n], kini = '<b class="kotak">' + (isi || '&nbsp;') + '</b>', kiri = el('div', 'kiri'), w; h.innerHTML = '';
+      function baris(nm, cls, f) { return '<tr class="' + cls + '"><th>' + nm + '</th>' + kol.map(function (j) { var x = f(j); return '<td class="' + (x === kini ? 'kini' : s && NT.sorot === j ? 'lajur' : '') + '">' + (x == null ? '' : x) + '</td>'; }).join('') + '</tr>'; }
+      var t = '<table class="nilai"><tr><th></th>' + kol.map(function (j) { return '<th' + (s && NT.sorot === j ? ' class="lajur"' : '') + '>' + NAMA[j] + '</th>'; }).join('') + '</tr>';
+      [0, 1].forEach(function (i) { t += baris((i ? '− ' : '') + AB[i], i ? 'n2' : 'n1', function (j) { return s && s.t === 'pecah' && s.i === i && s.j === j ? kini : !i && coret[j] ? '<s>' + coret[j] + '</s> ' + ada[j] * NILAI[j] : sel[i][j]; }); });
+      t += baris('Sisa', 'jumlah', function (j) { return s && s.t === 'ambil' && s.j === j ? kini : sisa[j]; }) + '</table>'; kiri.innerHTML = t;
+      if (!s || s.t === 'gabung') { var l = el('ol', 'langkah'); l.appendChild(el('li', s ? 'kini' : 'beres', kol.filter(function (j) { return sisa[j]; }).map(function (j) { return sisa[j]; }).join(' + ') + ' = ' + (s ? kini : a - b))); kiri.appendChild(l); }
+      h.appendChild(kiri); if (!s || (s.t !== 'cukup' && s.t !== 'tukar')) { h.appendChild(tombolAngka(tekan)); return; } w = el('div', 'tukar' + (s.t === 'cukup' ? ' dua' : ''));
+      if (s.t === 'tukar') w.appendChild(btn('🔄 Tukar!', 'tb utama', function (b) { if (macet) return; b.disabled = true; tukar(s); })); else [['Cukup', true], ['Tidak cukup', false]].forEach(function (x) { w.appendChild(btn(x[0], 'tb jawab', function (b) { if (macet) return; if (x[1] === s.ya) { macet = true; S.fx('right'); after(.3, berikut); } else { b.disabled = true; salah('tukar'); misi({ tugas: s.ya ? 'Ada ' + ada[s.j] + ', diambil ' + s.k + '. Masih cukup.' : 'Hanya ada ' + nama(ada[s.j], s.j) + ', tetapi mau diambil ' + nama(s.k, s.j) + '. Itu kurang.', cls: 'salah' }); } })); }); h.appendChild(w);
+    }
+    function berikut() {
+      n++; isi = ''; gagal = 0; macet = false; var s = langkah[n]; NT.sorot = s && s.j != null ? s.j : -1; if (s && s.t !== 'pecah') NT.hitung = true;
+      if (!s) { macet = true; gambar(); misi({ tugas: '✅ <b class="rumus">' + a + ' − ' + b + ' = ' + (a - b) + '</b>', cls: 'benar' }); D.confetti(30); S.fx('fanfare'); after(2.2, function () { tutupHitung(); selesai(); }); return; }
+      if (s.t === 'tetap') { sisa[s.j] = ada[s.j] * NILAI[s.j]; return berikut(); }
+      if (s.t === 'ambil') { NT.gab[s.j] = 0; NT.bl.filter(function (o) { return o.j === s.j; }).slice(-s.k).forEach(function (o) { o.asal = 1; }); S.fx('whoosh', 0, .4); } misi({ tugas: (s.t === 'ambil' && s.lalu ? '✨ ' : '') + soal(s) }); gambar();
+    }
+    function tukar(s) {
+      macet = true; var k = s.j - 1, l = NT.bl.filter(function (o) { return o.j === k; }), p = l[l.length - 1], u = NT.u, i; NT.bl.splice(NT.bl.indexOf(p), 1); for (i = 0; i < 10; i++) NT.bl.push({ j: s.j, asal: 2, x: p.x + (k === 0 ? (i - 4.5) * u : 0), y: p.y + (k === 0 ? 0 : (4.5 - i) * u), z: p.z + .1, s: 1, tunda: .35 + i * .05 });
+      [k, s.j].forEach(function (j) { if (coret[j] == null) coret[j] = String(ada[j] * NILAI[j]); }); ada[k]--; ada[s.j] += 10; S.fx('snip'); S.fx('glint', .1); D.hit(.35); D.burst(40, p.x, p.y, D.WZ + .5, 5, ['#c4b5fd', '#ffffff', '#ffd34d'], { s: .24 }); misi({ tugas: '✨ 1 ' + NAMA[k] + ' = 10 ' + NAMA[s.j] + '. Sekarang ada ' + nama(ada[s.j], s.j) + '.' }); gambar(); h.querySelector('.tukar button').disabled = true; langkah[n + 1].lalu = 1; after(2, berikut);
+    }
+    function tekan(k) {
+      var s = langkah[n]; if (macet || !NT || !s || s.a == null) return; if (k === '⌫') isi = isi.slice(0, -1); else if (k !== '✓') { if (isi.length < 4) isi += k; S.fx('tap', 0, +k); } else {
+        if (!isi) return; if (+isi !== s.a) { gagal++; salah(s.t === 'pecah' ? 'pecah' : 'hitung'); var x = +isi; isi = ''; misi({ tugas: bantu(s, x) + (gagal > 1 ? ' Jawabannya <b>' + s.a + '</b>, coba tulis.' : ''), cls: 'salah' }); gambar(); return; }
+        macet = true; S.fx('right'); if (s.t === 'pecah') { sel[s.i][s.j] = s.a; if (!s.i) { for (var i = 0; i < digit(a, s.j); i++) NT.bl.push({ j: s.j, asal: 0, s: .01, tunda: i * .07 }); S.fx('brick', .1); } }
+        else if (s.t === 'ambil') { sisa[s.j] = s.a; NT.bl.forEach(function (o) { if (o.j === s.j && o.asal === 1) o.pergi = 1; }); S.fx('whoosh'); after(.6, function () { if (NT) { NT.bl = NT.bl.filter(function (o) { return !o.pergi; }); NT.gab[s.j] = 1; } }); } else NT.bl.forEach(function (o) { o.hop = 1; });
+        after(s.t === 'pecah' ? .35 : .8, berikut); return;
+      } var k0 = h.querySelector('.kini .kotak'); if (k0) k0.innerHTML = isi || '&nbsp;';
+    }
+    tulisAngka = tekan; berikut();
+  }
   // tempat setiap balok dihitung ulang di setiap gambar, supaya selalu muat di antara tugas dan papan tombol
   function ntSusun(dt) {
     var tegak = D.aspect() < 1, W = D.rowW() * (tegak ? .97 : .92), kol = NT.kol, bag = kol.length === 3 ? tegak ? [.4, .4, .2] : [.42, .36, .22] : [0, .58, .42], atas = D.at(innerWidth / 2, $('misi').getBoundingClientRect().bottom + 8, D.WZ)[1], bawah = D.at(innerWidth / 2, $('hitung').getBoundingClientRect().top - 8, D.WZ)[1], tinggi = Math.max(1, atas - .42 - bawah), u, x = -W / 2, e = Math.min(1, dt * 8);
@@ -268,9 +317,9 @@
     }
     kol.forEach(function (j) {
       var gab = NT.gab[j], semua = NT.bl.filter(function (o) { return o.j === j && o.tk == null; }), tambah = NT.bl.some(function (o) { return o.tk != null && o.j === j + 1; }) ? 1 : 0;
-      (gab ? [null] : [0, 1]).forEach(function (asal) { var l = semua.filter(function (o) { return asal == null || o.asal === asal; }), y = gab ? NT.C : NT.C + (asal ? -5.5 : 5.5) * u, n = l.length + tambah; l.forEach(function (o, i) { o.t = tempat(j, i, n, y); }); if (tambah) { var p = tempat(j, l.length, n, y); NT.bl.forEach(function (o) { if (o.tk != null) o.t = o.j === 1 ? [p[0] + (o.tk - 4.5) * u, p[1], p[2] + .3] : [p[0], p[1] + (o.tk - 4.5) * u, p[2] + .3]; }); } });
+      (gab ? [null] : [0, 1]).forEach(function (asal) { var l = semua.filter(function (o) { return asal == null || (o.asal === 1 ? 1 : 0) === asal; }), y = gab ? NT.C : NT.C + (asal ? -5.5 : 5.5) * u, n = l.length + tambah; l.forEach(function (o, i) { o.t = tempat(j, i, n, y); }); if (tambah) { var p = tempat(j, l.length, n, y); NT.bl.forEach(function (o) { if (o.tk != null) o.t = o.j === 1 ? [p[0] + (o.tk - 4.5) * u, p[1], p[2] + .3] : [p[0], p[1] + (o.tk - 4.5) * u, p[2] + .3]; }); } });
     });
-    NT.bl.forEach(function (o) { if (o.x == null) { o.x = o.t[0]; o.y = o.t[1] + 2.5; o.z = o.t[2]; } if (o.tunda > 0) { o.tunda -= dt; return; } o.x += (o.t[0] - o.x) * e; o.y += (o.t[1] - o.y) * e; o.z += (o.t[2] - o.z) * e; o.s = Math.min(1, o.s + dt * 7); o.hop = Math.max(0, (o.hop || 0) - dt * 2.2); });
+    NT.bl.forEach(function (o) { if (o.x == null) { o.x = o.t[0]; o.y = o.t[1] + 2.5; o.z = o.t[2]; } if (o.pergi) { o.y += dt * 7; o.s = Math.max(.01, o.s - dt * 1.8); return; } if (o.tunda > 0) { o.tunda -= dt; return; } o.x += (o.t[0] - o.x) * e; o.y += (o.t[1] - o.y) * e; o.z += (o.t[2] - o.z) * e; o.s = Math.min(1, o.s + dt * 7); o.hop = Math.max(0, (o.hop || 0) - dt * 2.2); });
   }
   function ntLukis(L, t) {
     if (!NT.K) return; var u = NT.u, WR = [['#f08c00', '#8a4d00'], ['#db2777', '#7a103f'], ['#7c3aed', '#3f1685']], urut = {};
@@ -284,17 +333,23 @@
   }
   function ntLabel() { return NT.K ? NT.kol.map(function (j) { var n = NT.bl.filter(function (o) { return o.j === j && o.tk == null; }).length; return [NT.K[j].x, NT.atas - .2, D.WZ, (NT.hitung ? n + ' ' : '') + NAMA[j], 'tempat']; }) : []; }
 
-  /* ---------- latihan bertahap: tanpa tukar, tukar satuan, tukar dua kali ---------- */
-  var TINGKAT = [
-    function () { var p = ri(2, 5), q = ri(1, 4), s = ri(2, 5), r = ri(1, 4); return [p * 10 + s, q * 10 + r]; },
-    function () { var p = ri(2, 4), q = ri(1, 4), s = ri(5, 9), r = ri(11 - s, 9); return [p * 10 + s, q * 10 + r]; },
-    function () { var h = ri(2, 7), p = ri(4, 8), q = ri(11 - p, 9), s = ri(5, 9), r = ri(11 - s, 9); if (p + q > 17) q = 8; return [h * 100 + p * 10 + s, q * 10 + r]; }
-  ], PERTAMA = [[45, 23], [45, 28], [545, 85]];
-  function latihan() {
-    bersihkan(); $('awal').hidden = true; document.body.classList.remove('awal'); document.body.classList.add('jalan'); scene = -1; titik(); D.actors([['mesin', {}, 'siap']]); D.view('main'); S.layers = 3; S.music('pop'); S.vol(.4); var n = 0;
-    function soal() { var x = save.pecah ? TINGKAT[n]() : PERTAMA[n]; cur = { latihan: x }; D.mode('siap'); D.st.me.act = 'idle'; papanNilai(x[0], x[1], function () { n++; aktor().op = '+'; D.mode('win'); D.st.me.act = 'cheer'; misi({ tugas: '✅ <b class="rumus">' + x[0] + ' + ' + x[1] + ' = ' + (x[0] + x[1]) + '</b><br>' + (n < 3 ? 'Soal ' + n + ' dari 3 selesai.' : 'Tiga soal selesai. Kamu sudah bisa memecah angka!'), cls: 'benar' }); if (n < 3) return lanjut(soal, 'Soal berikutnya ▶'); save.pecah = (save.pecah || 0) + 1; store(); S.fx('epic'); D.confetti(110); var k = belum(); aksi([['Latihan lagi', latihan, 'jawab'], [k < 0 ? 'Speed Machine ▶' : 'Ke ' + ADEGAN[k] + ' ▶', function () { go(k < 0 ? 4 : k); }, 'utama']]); }); }
-    judul('Block Lab', 'Pecah angka, lalu gabungkan', soal);
+  /* ---------- latihan bertahap: tanpa tukar, tukar sekali, tukar dua kali ---------- */
+  var LATIH = {
+    '+': { nama: 'Latihan pecah angka', judul: 'Block Lab', ket: 'Pecah angka, lalu gabungkan', simpan: 'pecah', papan: papanNilai, hasil: 'Kamu sudah bisa memecah angka!', pertama: [[45, 23], [45, 28], [545, 85]], tingkat: [
+      function () { var p = ri(2, 5), q = ri(1, 4), s = ri(2, 5), r = ri(1, 4); return [p * 10 + s, q * 10 + r]; },
+      function () { var p = ri(2, 4), q = ri(1, 4), s = ri(5, 9), r = ri(11 - s, 9); return [p * 10 + s, q * 10 + r]; },
+      function () { var h = ri(2, 7), p = ri(4, 8), q = ri(11 - p, 9), s = ri(5, 9), r = ri(11 - s, 9); if (p + q > 17) q = 8; return [h * 100 + p * 10 + s, q * 10 + r]; }] },
+    '−': { nama: 'Latihan tukar', judul: 'Swap Lab', ket: 'Tidak cukup? Tukar dulu!', simpan: 'tukar', papan: papanKurang, hasil: 'Kamu sudah tahu kapan harus menukar!', pertama: [[68, 23], [52, 27], [542, 85]], tingkat: [
+      function () { var q = ri(1, 4), r = ri(1, 4); return [(q + ri(1, 4)) * 10 + r + ri(1, 5), q * 10 + r]; },
+      function () { var q = ri(1, 4), r = ri(4, 9); return [(q + ri(2, 5)) * 10 + ri(1, r - 1), q * 10 + r]; },
+      function () { var q = ri(4, 9), r = ri(4, 9); return [ri(2, 7) * 100 + ri(1, q - 1) * 10 + ri(1, r - 1), q * 10 + r]; }] }
+  };
+  function latihan(op) {
+    var L = LATIH[op]; bersihkan(); $('awal').hidden = true; document.body.classList.remove('awal'); document.body.classList.add('jalan'); scene = -1; titik(); D.actors([['mesin', {}, 'siap']]); D.view('main'); S.layers = 3; S.music('pop'); S.vol(.4); var n = 0;
+    function soal() { var x = save[L.simpan] ? L.tingkat[n]() : L.pertama[n], h = op === '+' ? x[0] + x[1] : x[0] - x[1]; cur = { latihan: x }; D.mode('siap'); D.st.me.act = 'idle'; L.papan(x[0], x[1], function () { n++; aktor().op = op; D.mode('win'); D.st.me.act = 'cheer'; misi({ tugas: '✅ <b class="rumus">' + x[0] + ' ' + op + ' ' + x[1] + ' = ' + h + '</b><br>' + (n < 3 ? 'Soal ' + n + ' dari 3 selesai.' : 'Tiga soal selesai. ' + L.hasil), cls: 'benar' }); if (n < 3) return lanjut(soal, 'Soal berikutnya ▶'); save[L.simpan] = (save[L.simpan] || 0) + 1; store(); S.fx('epic'); D.confetti(110); var k = belum(); aksi([['Latihan lagi', function () { latihan(op); }, 'jawab'], [k < 0 ? 'Speed Machine ▶' : 'Ke ' + ADEGAN[k] + ' ▶', function () { go(k < 0 ? 4 : k); }, 'utama']]); }); }
+    judul(L.judul, L.ket, soal);
   }
+  function tombolLatih(cls) { return ['+', '−'].map(function (o) { return btn(LATIH[o].nama + ' (' + o + ')', cls, function () { latihan(o); }); }); }
   function belum() { return ADEGAN.findIndex(function (s, i) { return !save.done[i]; }); }
 
   /* ================= MESIN CEPAT ================= */
@@ -312,10 +367,10 @@
   }
 
   /* ================= CATATAN ORANG TUA ================= */
-  var TAHAP = { cerita: ['Memahami cerita', 'Ceritakan ulang soal dengan kata-kata anak sendiri, tanpa angka. Coba juga dalam bahasa Indonesia.'], bentuk: ['Melihat bentuk balok', 'Gambar baloknya di kertas, lalu tanyakan: bagiannya sama besar? Totalnya sudah tahu?'], angka: ['Menaruh angka', 'Tunjuk setiap angka di soal dan tanyakan: “Ini angka apa?”'], rumus: ['Memilih + − × ÷', 'Setelah memilih, tanyakan: “Hasilnya jadi lebih banyak atau lebih sedikit? Masuk akal?”'], pecah: ['Memecah angka', 'Sebut angkanya lalu pecah bersama, misalnya 545 = 500 + 40 + 5. Latihannya ada di tombol “Latihan pecah angka”.'], hitung: ['Menghitung', 'Gabungkan yang sejenis dulu: ratusan, puluhan, satuan. Benda nyata membantu, misalnya 10 lidi diikat menjadi 1 puluhan.'] };
+  var TAHAP = { cerita: ['Memahami cerita', 'Ceritakan ulang soal dengan kata-kata anak sendiri, tanpa angka. Coba juga dalam bahasa Indonesia.'], bentuk: ['Melihat bentuk balok', 'Gambar baloknya di kertas, lalu tanyakan: bagiannya sama besar? Totalnya sudah tahu?'], angka: ['Menaruh angka', 'Tunjuk setiap angka di soal dan tanyakan: “Ini angka apa?”'], rumus: ['Memilih + − × ÷', 'Setelah memilih, tanyakan: “Hasilnya jadi lebih banyak atau lebih sedikit? Masuk akal?”'], pecah: ['Memecah angka', 'Sebut angkanya lalu pecah bersama, misalnya 545 = 500 + 40 + 5. Latihannya ada di tombol “Latihan pecah angka”.'], tukar: ['Tahu kapan menukar', 'Sebelum mengurangi, tanyakan: “Cukup tidak?” Pakai lidi: buka 1 ikat puluhan menjadi 10 satuan.'], hitung: ['Menghitung', 'Gabungkan yang sejenis dulu: ratusan, puluhan, satuan. Benda nyata membantu, misalnya 10 lidi diikat menjadi 1 puluhan.'] };
   function catatan() {
     var s = save.salah, ks = Object.keys(TAHAP), max = ks.reduce(function (a, k) { return Math.max(a, s[k] || 0); }, 0), top = ks.filter(function (k) { return max && s[k] === max; })[0];
-    return '<details class="ortu"><summary>Catatan untuk orang tua</summary><p>Berapa kali salah di setiap langkah, sejak pertama bermain:</p><ul>' + ks.map(function (k) { var n = s[k] || 0; return '<li><span>' + TAHAP[k][0] + '</span><i style="--p:' + (max ? n / max * 100 : 0) + '%"></i><b>' + n + '</b></li>'; }).join('') + '</ul><p>Tombol “Arti” dibuka <b>' + save.arti + ' kali</b>.' + (save.cepatAkhir != null ? ' Mesin Cepat terakhir: <b>' + save.cepatAkhir + ' dari 6</b> benar pada pilihan pertama.' : '') + (save.pecah ? ' Latihan pecah angka selesai <b>' + save.pecah + ' kali</b>.' : '') + '</p>' + (top ? '<p>Paling sering salah di <b>' + TAHAP[top][0].toLowerCase() + '</b>. ' + TAHAP[top][1] + '</p>' : '<p>Belum ada kesalahan.</p>') + '</details>';
+    return '<details class="ortu"><summary>Catatan untuk orang tua</summary><p>Berapa kali salah di setiap langkah, sejak pertama bermain:</p><ul>' + ks.map(function (k) { var n = s[k] || 0; return '<li><span>' + TAHAP[k][0] + '</span><i style="--p:' + (max ? n / max * 100 : 0) + '%"></i><b>' + n + '</b></li>'; }).join('') + '</ul><p>Tombol “Arti” dibuka <b>' + save.arti + ' kali</b>.' + (save.cepatAkhir != null ? ' Mesin Cepat terakhir: <b>' + save.cepatAkhir + ' dari 6</b> benar pada pilihan pertama.' : '') + (save.pecah ? ' Latihan pecah angka selesai <b>' + save.pecah + ' kali</b>.' : '') + (save.tukar ? ' Latihan tukar selesai <b>' + save.tukar + ' kali</b>.' : '') + '</p>' + (top ? '<p>Paling sering salah di <b>' + TAHAP[top][0].toLowerCase() + '</b>. ' + TAHAP[top][1] + '</p>' : '<p>Belum ada kesalahan.</p>') + '</details>';
   }
 
   /* ================= JALANNYA PERMAINAN ================= */
@@ -327,7 +382,7 @@
   }
   function tamat() {
     bersihkan(); titik(); D.actors([['mesin', {}, 'win']]); D.view('main'); D.st.me.act = 'cheer'; S.fx('epic'); S.fx('crowd', .5, 4); D.confetti(160); for (var i = 0; i < 7; i++) (function (i) { after(.4 + i * .8, function () { D.firework(i); }); })(i);
-    var n = save.cepatAkhir || 0, p = $('akhir'); p.innerHTML = '<h2>' + (n >= 5 ? 'Story Master!' : 'Machine fixed!') + '</h2><p class="nilai"><b>' + n + ' dari 6</b> benar pada pilihan pertama</p>' + peta() + catatan(); var r = el('div', 'baris'); r.appendChild(btn('Mesin Cepat lagi', 'tb utama', function () { go(4); })); r.appendChild(btn('Latihan pecah angka', 'tb', latihan)); r.appendChild(btn('Dari awal', 'tb', function () { go(0); })); var a = el('a', 'tb', 'Menu Math'); a.href = 'index.html'; r.appendChild(a); p.appendChild(r); after(1, function () { p.hidden = false; });
+    var n = save.cepatAkhir || 0, p = $('akhir'); p.innerHTML = '<h2>' + (n >= 5 ? 'Story Master!' : 'Machine fixed!') + '</h2><p class="nilai"><b>' + n + ' dari 6</b> benar pada pilihan pertama</p>' + peta() + catatan(); var r = el('div', 'baris'); r.appendChild(btn('Mesin Cepat lagi', 'tb utama', function () { go(4); })); tombolLatih('tb').forEach(function (b) { r.appendChild(b); }); r.appendChild(btn('Dari awal', 'tb', function () { go(0); })); var a = el('a', 'tb', 'Menu Math'); a.href = 'index.html'; r.appendChild(a); p.appendChild(r); after(1, function () { p.hidden = false; });
   }
 
   /* ================= SETIAP GAMBAR ================= */
@@ -354,12 +409,12 @@
   document.body.classList.add('awal'); D.on(detak, lukis); S.on = save.sound; setSuara(); D.view('intro'); D.actors([['mesin', {}, 'siap']]);
   var mulai = belum(); if (mulai < 0) mulai = 0; $('mulai').textContent = mulai ? 'Lanjut ke ' + ADEGAN[mulai] : 'Mulai';
   $('mulai').addEventListener('click', function () { $('awal').hidden = true; document.body.classList.remove('awal'); document.body.classList.add('jalan'); go(mulai); });
-  var pil = el('div', 'pilihan'); pil.appendChild(btn('Latihan pecah angka', 'tb tipis', latihan)); $('awal').appendChild(pil);
+  var pil = el('div', 'pilihan'); tombolLatih('tb tipis').forEach(function (b) { pil.appendChild(b); }); $('awal').appendChild(pil);
   if (Object.keys(save.salah).length || save.cepatAkhir != null) pil.appendChild(btn('Catatan orang tua', 'tb tipis', function () { kartu(catatan().replace('<details', '<details open'), function () {}, 'Tutup'); }));
   $('suara').addEventListener('click', function () { save.sound = S.toggle(); if (!save.sound) hush(); store(); setSuara(); });
   addEventListener('resize', function () { if (BAR.length) balok(BAR, true, BAR.naik); });
   document.addEventListener('visibilitychange', function () { if (document.hidden) hush(); var c = S.ctx && S.ctx(); if (c) { if (document.hidden) c.suspend(); else if (S.on) c.resume(); } });
   // alat uji
-  window.SMUji = { D: D, B: B, CERITA: CERITA, CEPAT: CEPAT, get cur() { return cur; }, go: go, tamat: tamat, latihan: latihan, papanNilai: papanNilai, TINGKAT: TINGKAT, get NT() { return NT; }, tekan: function (k) { tulisAngka && tulisAngka(k); }, save: save };
+  window.SMUji = { D: D, B: B, CERITA: CERITA, CEPAT: CEPAT, get cur() { return cur; }, go: go, tamat: tamat, latihan: latihan, LATIH: LATIH, get NT() { return NT; }, tekan: function (k) { tulisAngka && tulisAngka(k); }, save: save };
   $('mulai').disabled = false;
 })();
