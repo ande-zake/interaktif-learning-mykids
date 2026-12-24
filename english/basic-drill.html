@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drill 12 Gembok - English Adventure</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/topic.css">
+  <link rel="stylesheet" href="../shared/english.css">
+  <link rel="stylesheet" href="../shared/grammar.css">
+  <script src="../shared/gate.js"></script>
+  <style>
+    .kelompok { margin: 18px 0 8px; font-size: 18px; color: var(--accent-dark); }
+    .kelompok a { font-size: 15px; font-weight: normal; margin-left: 8px; }
+    .gembok { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+    .lok { font: inherit; text-align: left; display: flex; gap: 12px; align-items: center; min-height: 84px; padding: 12px 14px; border-radius: 18px; border: 3px solid var(--line); background: #FFFFFF; color: var(--ink); cursor: pointer; touch-action: manipulation; }
+    .lok .i { font-size: 34px; }
+    .lok b { display: block; font-size: 17px; }
+    .lok small { font-size: 14px; color: var(--ink-soft); }
+    .lok.next { border-color: var(--accent); background: var(--accent-soft); }
+    .lok.perak { border-color: #94A3B8; background: #F1F5F9; }
+    .lok.emas { border-color: #F59E0B; background: #FEF3C7; }
+    .lok:focus-visible { outline: 4px solid #F59E0B; outline-offset: 2px; }
+    .gigi { display: flex; align-items: center; justify-content: center; margin: 4px 0 8px; }
+    .gigi .kep { width: 44px; height: 44px; border-radius: 50%; border: 9px solid #F59E0B; }
+    .gigi i { width: 44px; height: 14px; background: #E2E8F0; position: relative; }
+    .gigi i.on { background: #F59E0B; }
+    .gigi i.on::after { content: ''; position: absolute; left: 14px; top: 14px; width: 16px; height: 14px; background: #F59E0B; border-radius: 0 0 4px 4px; }
+    .soal-d { font-size: 24px; font-weight: bold; text-align: center; line-height: 1.5; margin: 14px 0 4px; }
+    .arti-d { text-align: center; color: var(--ink-soft); font-size: 16px; margin-bottom: 14px; }
+    .kepala-d { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .kepala-d b { font-size: 18px; color: var(--accent-dark); }
+    .umpan-d { margin-top: 14px; }
+    .tengah { text-align: center; }
+    .result-actions { margin-top: 14px; }
+    .buka { font-size: 84px; animation: g-pop .6s ease; }
+    .tabel-d { width: 100%; border-collapse: collapse; font-size: 16px; margin-top: 8px; }
+    .tabel-d td, .tabel-d th { text-align: left; padding: 8px 6px; border-bottom: 2px solid var(--line); }
+    @media (max-width: 600px) { .soal-d { font-size: 21px; } .gigi i { width: 34px; } .gigi i.on::after { left: 9px; } .gembok { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="english" data-root="../">
+
+  <div class="page">
+    <nav class="top-nav">
+      <a href="index.html" class="nav-btn">⬅️ Menu English</a>
+      <div class="star-pill small">⭐ <span id="topic-stars">0 / 3</span></div>
+    </nav>
+
+    <header class="topic-header">
+      <div class="big-emoji">🔐</div>
+      <div>
+        <h1>Drill 12 Gembok</h1>
+        <p>Satu gembok, satu aturan. Jawab 5 kali benar untuk membukanya.</p>
+      </div>
+    </header>
+
+    <main id="drill"></main>
+
+    <p class="footer-note">Basic Grammar · Drill. Soalnya selalu berganti dan tidak ada batas waktu.</p>
+  </div>
+
+  <script src="../shared/progress.js"></script>
+  <script src="../shared/topic.js"></script>
+  <script src="../shared/grammar-widgets.js"></script>
+  <script src="basic.gen.js"></script>
+  <script src="basic-drill.js"></script>
+</body>
+</html>

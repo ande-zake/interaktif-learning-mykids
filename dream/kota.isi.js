@@ -61,6 +61,10 @@
   ];
   // [kalimat, kata salah ke- (dari 0), benar, pengecoh, penjelasan, arti]
   D.ENGLISH = [
+    ['She does not has a pet', 3, 'have', ['having', 'haves'], 'S sudah ada di does, jadi has kembali menjadi have.', 'Dia tidak punya hewan peliharaan'],
+    ['My mother do not drink coffee', 2, 'does', ['is', 'has'], 'My mother = she. S pindah ke do menjadi does.', 'Ibuku tidak minum kopi'],
+    ['They does not like loud music', 1, 'do', ['are', 'have'], 'They tidak memakai S, jadi do tetap do.', 'Mereka tidak suka musik keras'],
+    ['Does he plays the guitar', 2, 'play', ['playing', 'played'], 'S sudah ada di Does, jadi kata kerjanya polos: play.', 'Apakah dia bermain gitar?'],
     ['She go to school every day', 1, 'goes', ['going', 'gone'], 'He/She/It memakai kata kerja + s/es: goes.', 'Dia pergi ke sekolah setiap hari'],
     ['Yesterday we visit the zoo', 2, 'visited', ['visits', 'visiting'], 'Yesterday = kemarin, jadi memakai bentuk lampau: visited.', 'Kemarin kami mengunjungi kebun binatang'],
     ['There are a dog in the garden', 1, 'is', ['am', 'be'], 'Hanya satu anjing (a dog), jadi There is.', 'Ada seekor anjing di kebun'],

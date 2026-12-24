@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rahasia Huruf S - English Adventure</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/topic.css">
+  <link rel="stylesheet" href="../shared/english.css">
+  <link rel="stylesheet" href="../shared/grammar.css">
+  <script src="../shared/gate.js"></script>
+</head>
+<body class="english" data-root="../">
+
+  <div class="page">
+    <nav class="top-nav">
+      <a href="index.html" class="nav-btn">⬅️ Menu English</a>
+      <div class="star-pill small">⭐ <span id="topic-stars">0 / 3</span></div>
+    </nav>
+
+    <header class="topic-header">
+      <div class="big-emoji">🔎</div>
+      <div>
+        <h1>Rahasia Huruf S</h1>
+        <p>He, she, it memakai S pada kata kerjanya</p>
+      </div>
+    </header>
+
+    <div class="topic-tabs">
+      <button class="topic-tab active" data-tab="learn">📖 Penjelasan</button>
+      <button class="topic-tab" data-tab="practice">✏️ Latihan</button>
+    </div>
+
+    <section id="tab-learn">
+      <div class="steps">
+
+        <article class="step" data-title="Dua tim">
+          <h2>1. Ada dua tim</h2>
+          <span class="ex">I play. You play. We play. They play.</span>
+          <span class="ex">He play<i class="g-s">s</i>. She play<i class="g-s">s</i>. It play<i class="g-s">s</i>.</span>
+          <p>Kata kuncinya: <b>he, she, it</b> memakai <b>S</b> pada kata kerjanya. Yang lain tidak.</p>
+          <p>Masukkan setiap subjek ke timnya. Ingat triknya: ganti dulu namanya.</p>
+          <div data-widget="basic-team" data-gate></div>
+        </article>
+
+        <article class="step" data-title="S menempel">
+          <h2>2. Pakai S atau tidak?</h2>
+          <p>Tanya dirimu: <b>"Bisa diganti he, she, atau it?"</b> Bisa: pakai S. Tidak bisa: tanpa S.</p>
+          <div data-widget="g-slot" data-gate id="w-s"></div>
+        </article>
+
+        <article class="step" data-title="Have dan has">
+          <h2>3. Has = have yang memakai S</h2>
+          <p>Kata <b>have</b> (punya) sering dipakai, jadi orang memendekkannya. Bukan "haves", tetapi <b>ha<i class="g-s">s</i></b>.</p>
+          <span class="ex">I have money. She ha<i class="g-s">s</i> money.</span>
+          <p>Jadi kalau melihat <b>has</b>, ingat: <b>ada S di dalamnya</b>.</p>
+          <div data-widget="g-slot" data-gate id="w-has"></div>
+        </article>
+
+        <article class="step" data-title="Ejaan S">
+          <h2>4. Kadang S membawa teman</h2>
+          <table class="rule-table">
+            <tr><th>Kata kerja</th><th>Tambahannya</th><th>Alasannya</th></tr>
+            <tr><td>kebanyakan</td><td>play<i class="g-s">s</i></td><td>langsung tambah s</td></tr>
+            <tr><td>berakhir sh, ch, s, x</td><td>watch<i class="g-s">es</i></td><td>"watchs" sulit diucapkan, jadi butuh e</td></tr>
+            <tr><td>berakhir o</td><td>go<i class="g-s">es</i>, do<i class="g-s">es</i></td><td>supaya enak dibaca</td></tr>
+            <tr><td>huruf mati + y</td><td>stud<i class="g-s">ies</i></td><td>y berubah menjadi i, lalu + es</td></tr>
+          </table>
+          <div data-widget="basic-spell" data-gate></div>
+        </article>
+
+        <article class="step" data-title="S cuma satu">
+          <h2>5. S cuma ada satu</h2>
+          <p>Ada dua macam S. S pada <b>benda</b> berarti banyak. S pada <b>kata kerja</b> berarti pelakunya he, she, atau it.</p>
+          <span class="ex">The cat sleep<i class="g-s">s</i>. (satu kucing)</span>
+          <span class="ex">The cat<i class="g-s">s</i> sleep. (banyak kucing)</span>
+          <p>Lihat, S-nya hanya di <b>salah satu</b> tempat.</p>
+          <div data-widget="g-slot" data-gate id="w-one"></div>
+        </article>
+
+        <article class="step" data-title="Kapan dipakai">
+          <h2>6. Kata kunci waktunya</h2>
+          <p>Kalimat dengan S ini dipakai untuk <b>kebiasaan</b> dan hal yang <b>selalu benar</b>. Cari kata kuncinya:</p>
+          <div class="kunci">
+            <div><b class="k">every day</b>setiap hari</div>
+            <div><b class="k">always, usually</b>selalu, biasanya</div>
+            <div><b class="k">sometimes, never</b>kadang-kadang, tidak pernah</div>
+          </div>
+          <div class="check" data-gate>
+            <p class="check-q">Mana yang benar? "Ana usually ___ to school."</p>
+            <button class="check-opt" data-hint="Ana = she. Berarti ada S.">walk</button>
+            <button class="check-opt" data-correct>walks</button>
+            <button class="check-opt" data-hint="Usually = biasanya. Ini kebiasaan, bukan sedang terjadi.">walking</button>
+            <p class="check-fb" data-yes="Betul! Usually = kebiasaan, dan Ana = she, jadi walks."></p>
+          </div>
+        </article>
+
+        <article class="step" data-title="Ringkasan">
+          <h2>7. Ringkasan</h2>
+          <div class="key-box">
+            <b>Tanya:</b> bisa diganti he, she, atau it?<br>
+            <b>Bisa:</b> pakai S. She play<i class="g-s">s</i>. He go<i class="g-s">es</i>. It ha<i class="g-s">s</i>.<br>
+            <b>Tidak bisa:</b> tanpa S. They play. We go. I have.<br>
+            <b>S cuma satu.</b>
+          </div>
+          <p>Berikutnya: apa yang terjadi pada S kalau kalimatnya menjadi "tidak"? S pindah rumah!</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="tab-practice" hidden>
+      <div id="quiz"></div>
+    </section>
+
+    <p class="footer-note">Basic Grammar · Bagian 2</p>
+  </div>
+
+  <script src="../shared/progress.js"></script>
+  <script src="../shared/topic.js"></script>
+  <script src="../shared/english-widgets.js"></script>
+  <script src="../shared/grammar-widgets.js"></script>
+  <script src="basic.data.js"></script>
+  <script src="basic.gen.js"></script>
+  <script>
+    function setP(id, obj) { document.getElementById(id).setAttribute('data-params', JSON.stringify(obj)); }
+    setP('w-s', { items: BASIC.s, gate: true, ask: 'Pakai S atau tidak?' });
+    setP('w-has', { items: BASIC.has, gate: true });
+    setP('w-one', { items: BASIC.one, gate: true, doneText: 'S cuma satu. Kamu sudah paham!' });
+    TamanTopic.init({ id: 'english/basic-s', questions: window.TOPIC_QUESTIONS['english/basic-s'], quizLength: 10 });
+  </script>
+</body>
+</html>

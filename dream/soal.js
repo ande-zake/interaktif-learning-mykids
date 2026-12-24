@@ -11,9 +11,9 @@
 (function () {
   'use strict';
   var P = window.TamanProgress, VER = (document.currentScript.src.match(/\?.*$/) || [''])[0], SRC = { math: [], science: [], english: [] }, bad = [], ID = 'dream/dream-builders';
-  // Science dan English: tambahkan file bank baru di sini kalau ada bahasan baru
+  // Science dan English: tambahkan file bank baru di sini kalau ada bahasan baru. Soal acak (tpl) dicatat per jenisnya.
   var BANK = ['science/living-things.data.js', 'science/living-things.id.js', 'science/energy.data.js', 'science/energy.id.js', 'science/materials.data.js', 'science/materials.id.js', 'science/worksheet-2.js', 'science/bank-extra.js',
-    'shared/english-widgets.js', 'english/u1-grammar.data.js', 'english/u2-grammar.data.js', 'english/u3-grammar.data.js', 'english/u4-grammar.data.js', 'english/u5-grammar.data.js', 'english/vocabulary.data.js', 'english/reading.data.js', 'english/listening.data.js', 'english/writing.data.js', 'english/bank-extra.js'];
+    'shared/english-widgets.js', 'english/u1-grammar.data.js', 'english/u2-grammar.data.js', 'english/u3-grammar.data.js', 'english/u4-grammar.data.js', 'english/u5-grammar.data.js', 'english/vocabulary.data.js', 'english/reading.data.js', 'english/listening.data.js', 'english/writing.data.js', 'english/bank-extra.js', 'shared/grammar-widgets.js', 'english/basic.gen.js'];
 
   function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
   function pick(a) { return a[ri(0, a.length - 1)]; }
@@ -32,7 +32,7 @@
     var QB = window.TOPIC_QUESTIONS || {};
     Object.keys(QB).forEach(function (t) {
       var sub = t.split('/')[0]; if (sub === 'math' || !SRC[sub]) return;
-      QB[t].forEach(function (q) { var why = PASoal.check(q); if (why) { if (why !== 'essay') bad.push({ id: q.id, why: why }); return; } SRC[sub].push({ key: q.id, topic: t, lv: q.level || 2, q: q }); });
+      QB[t].forEach(function (q) { var why = PASoal.check(q); if (why) { if (why !== 'essay') bad.push({ id: q.id, why: why }); return; } SRC[sub].push({ key: q.tpl || q.id, topic: t, lv: q.level || 2, q: q }); });
     });
   }
 

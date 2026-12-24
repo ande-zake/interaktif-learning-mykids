@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S Pindah Rumah - English Adventure</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/topic.css">
+  <link rel="stylesheet" href="../shared/english.css">
+  <link rel="stylesheet" href="../shared/grammar.css">
+  <script src="../shared/gate.js"></script>
+</head>
+<body class="english" data-root="../">
+
+  <div class="page">
+    <nav class="top-nav">
+      <a href="index.html" class="nav-btn">⬅️ Menu English</a>
+      <div class="star-pill small">⭐ <span id="topic-stars">0 / 3</span></div>
+    </nav>
+
+    <header class="topic-header">
+      <div class="big-emoji">🏠</div>
+      <div>
+        <h1>S Pindah Rumah</h1>
+        <p>Do, does, not, dan cara bertanya</p>
+      </div>
+    </header>
+
+    <div class="topic-tabs">
+      <button class="topic-tab active" data-tab="learn">📖 Penjelasan</button>
+      <button class="topic-tab" data-tab="practice">✏️ Latihan</button>
+    </div>
+
+    <section id="tab-learn">
+      <div class="steps">
+
+        <article class="step" data-title="Pembantu tersembunyi">
+          <h2>1. DO bersembunyi di dalam kata kerja</h2>
+          <p>Setiap kata kerja biasa punya <b>pembantu</b> bernama <b>DO</b>. Biasanya ia bersembunyi, jadi tidak terlihat.</p>
+          <div data-widget="g-hidden" data-gate id="w-hid"></div>
+          <p>Kapan DO keluar? Hanya kalau ada <b>not</b>, atau kalau kita <b>bertanya</b>.</p>
+        </article>
+
+        <article class="step" data-title="Kalimat tidak">
+          <h2>2. Ada NOT: DO keluar, S ikut</h2>
+          <p>Lihat apa yang terjadi. S tidak hilang, ia <b>pindah</b>:</p>
+          <span class="ex">She ha<i class="g-s">s</i> money.</span>
+          <span class="ex">She do<i class="g-s">es</i> not have money.</span>
+          <p>S cuma satu. Kalau S sudah ada di <b>does</b>, kata kerjanya kembali polos: has menjadi <b>have</b>.</p>
+          <div data-widget="g-move" data-gate id="w-neg"></div>
+        </article>
+
+        <article class="step" data-title="Bertanya">
+          <h2>3. Bertanya: DO lompat ke depan</h2>
+          <p>Aturannya sama. Bedanya, DO melompat ke <b>depan kalimat</b>, dan S tetap ikut.</p>
+          <span class="ex">Do<i class="g-s">es</i> she have money?</span>
+          <div data-widget="g-move" data-gate id="w-ask"></div>
+        </article>
+
+        <article class="step" data-title="Hitung S">
+          <h2>4. Alat pemeriksa: hitung S-nya</h2>
+          <p>Ragu kalimatmu benar atau salah? <b>Hitung S</b> pada pembantu dan kata kerjanya.</p>
+          <div class="kunci">
+            <div><b class="k">he, she, it</b>S harus tepat <b>1</b></div>
+            <div><b class="k">I, you, we, they</b>S harus <b>0</b></div>
+          </div>
+          <div data-widget="g-count" data-gate id="w-count"></div>
+        </article>
+
+        <article class="step" data-title="Jawaban pendek">
+          <h2>5. Menjawab: pakai pembantu yang sama</h2>
+          <p>Dengarkan kata <b>pertama</b> pada pertanyaannya, lalu pakai lagi untuk menjawab.</p>
+          <span class="ex"><span class="hl">Does</span> she have money? Yes, she <span class="hl">does</span>. No, she <span class="hl">doesn’t</span>.</span>
+          <span class="ex"><span class="hl">Do</span> you like milk? Yes, I <span class="hl">do</span>. No, I <span class="hl">don’t</span>.</span>
+          <div data-widget="g-slot" data-gate id="w-reply"></div>
+        </article>
+
+        <article class="step" data-title="Is atau does">
+          <h2>6. Is atau does?</h2>
+          <p>Cari <b>kata kerjanya</b>. Ada kata kerja (like, have, play)? Panggil <b>DO</b>. Tidak ada, hanya sifat atau tempat? Pakai <b>am, is, are</b>.</p>
+          <div data-widget="g-slot" data-gate id="w-choose"></div>
+        </article>
+
+        <article class="step" data-title="Ringkasan">
+          <h2>7. Ringkasan</h2>
+          <div class="key-box">
+            <b>Biasa:</b> She ha<i class="g-s">s</i> money.<br>
+            <b>Tidak:</b> She do<i class="g-s">es</i> not have money.<br>
+            <b>Bertanya:</b> Do<i class="g-s">es</i> she have money?<br>
+            S selalu satu, hanya <b>pindah tempat</b>. Untuk I, you, we, they: tidak ada S, jadi cukup <b>do</b>.
+          </div>
+          <p>Setelah Latihan, coba <a href="basic-drill.html"><b>Drill 12 Gembok</b></a> di menu English.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="tab-practice" hidden>
+      <div id="quiz"></div>
+    </section>
+
+    <p class="footer-note">Basic Grammar · Bagian 3</p>
+  </div>
+
+  <script src="../shared/progress.js"></script>
+  <script src="../shared/topic.js"></script>
+  <script src="../shared/english-widgets.js"></script>
+  <script src="../shared/grammar-widgets.js"></script>
+  <script src="basic.data.js"></script>
+  <script src="basic.gen.js"></script>
+  <script>
+    function setP(id, obj) { document.getElementById(id).setAttribute('data-params', JSON.stringify(obj)); }
+    setP('w-hid', { items: BASIC.hidden, gate: true });
+    setP('w-neg', { items: BASIC.neg, gate: true, to: 'neg' });
+    setP('w-ask', { items: BASIC.ask, gate: true, to: 'q', doneText: 'Sekarang kamu bisa bertanya apa saja!' });
+    setP('w-count', { items: BASIC.count, gate: true });
+    setP('w-reply', { items: BASIC.reply, gate: true, ask: 'Jawab dengan pembantu yang sama.' });
+    setP('w-choose', { items: BASIC.choose, gate: true, doneText: 'Kamu bisa membedakan keduanya!' });
+    TamanTopic.init({ id: 'english/basic-does', questions: window.TOPIC_QUESTIONS['english/basic-does'], quizLength: 10 });
+  </script>
+</body>
+</html>

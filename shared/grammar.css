@@ -1,0 +1,70 @@
+/* Gaya widget grammar dasar (shared/grammar-widgets.js) */
+.g-box { background: #FFFFFF; border: 3px solid var(--accent-soft, #E0E7FF); border-radius: 18px; padding: 16px; color: #1E293B; }
+.g-goal { text-align: center; font-size: 18px; font-weight: bold; }
+.g-goal b { color: #C2410C; }
+.g-id { text-align: center; color: #64748B; font-size: 15px; margin-top: 2px; }
+.g-stage { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 8px; min-height: 92px; padding: 14px 4px; }
+.g-stage.small { min-height: 64px; padding: 6px 0; justify-content: flex-start; }
+.g-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; min-height: 58px; align-items: center; margin-top: 10px; }
+.g-say { text-align: center; font-size: 17px; line-height: 1.55; min-height: 54px; color: #334155; }
+.g-say.bad { color: #B91C1C; }
+.g-say small { font-size: 15px; color: #475569; }
+.g-final { display: block; font-size: 21px; font-weight: bold; color: #15803D; margin: 2px 0 4px; }
+.g-final s { color: #B91C1C; font-weight: normal; font-size: 17px; }
+
+/* blok kata: satu warna untuk satu tugas */
+.gk {
+  display: inline-flex; align-items: baseline; justify-content: center; white-space: nowrap;
+  font: inherit; font-size: 24px; font-weight: bold; line-height: 1.2; min-height: 52px; padding: 11px 15px;
+  border: 0; border-radius: 13px; color: #FFFFFF; background: #64748B; box-shadow: inset 0 -5px 0 rgba(0, 0, 0, .2);
+}
+.gk-subj { background: #3346C8; }
+.gk-verb { background: #15803D; }
+.gk-be { background: #7E22CE; }
+.gk-do { background: #B45309; }
+.gk-not { background: #1E293B; }
+.gk-rest { background: #E2E8F0; color: #1E293B; }
+.gk-end { background: transparent; color: #1E293B; box-shadow: none; padding: 11px 2px; }
+.gk-slot { background: #F8FAFC; color: #94A3B8; border: 3px dashed #94A3B8; box-shadow: none; min-width: 84px; }
+.gk-pick { background: #FFFFFF; color: #1E293B; border: 3px solid #94A3B8; box-shadow: 0 4px 0 #94A3B8; }
+button.gk { cursor: pointer; touch-action: manipulation; min-width: 60px; }
+button.gk:focus-visible { outline: 4px solid #F59E0B; outline-offset: 2px; }
+button.gk:disabled { opacity: .45; cursor: default; }
+.g-big { font-size: 26px; min-width: 84px; min-height: 60px; }
+
+/* huruf S selalu merah supaya mudah diikuti mata */
+.g-s { font-style: normal; font-weight: bold; background: #DC2626; color: #FFFFFF; border-radius: 6px; padding: 0 4px; margin-left: 2px; }
+.gk .g-s { background: #FFFFFF; color: #DC2626; }
+.g-tile { display: inline-flex; align-items: center; justify-content: center; width: 50px; height: 50px; border-radius: 50%; background: #DC2626; color: #FFFFFF; font-size: 28px; font-weight: bold; box-shadow: 0 6px 14px rgba(0, 0, 0, .3); }
+.g-fly { position: fixed; z-index: 999; margin: 0; pointer-events: none; transform: translate(-50%, -50%); }
+
+.g-hot { cursor: grab; touch-action: none; animation: g-hot 1.1s ease-in-out infinite; }
+button.g-hot { cursor: pointer; touch-action: manipulation; }
+.g-held { outline: 4px solid #F59E0B; outline-offset: 3px; animation: none; }
+.g-pop { animation: g-pop .45s ease; }
+.g-shake { animation: shake .4s; }
+.g-ok .gk-end { color: #15803D; }
+
+.g-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 14px; border-top: 2px solid #F1F5F9; padding: 6px 0; }
+.g-note { font-size: 17px; color: #94A3B8; }
+.g-note.on { color: #1E293B; }
+.g-sent { text-align: center; font-size: 25px; font-weight: bold; line-height: 1.5; padding: 14px 6px; }
+.g-sent.yes { color: #15803D; }
+.g-sent.no { color: #B91C1C; }
+
+/* kartu kata kunci di halaman penjelasan */
+.kunci { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 12px 0; }
+.kunci > div { background: #FFFFFF; border-radius: 16px; padding: 12px 14px; font-size: 16px; line-height: 1.5; box-shadow: 0 2px 0 var(--line, #E2E8F0); }
+.kunci b.k { display: block; font-size: 20px; color: var(--accent-dark, #3346C8); }
+
+@keyframes g-hot { 50% { transform: translateY(-5px); } }
+@keyframes g-pop { 40% { transform: scale(1.22) rotate(-3deg); } }
+@media (max-width: 600px) {
+  .g-box { padding: 12px 10px; }
+  .gk { font-size: 20px; padding: 10px 11px; min-height: 46px; }
+  .g-sent { font-size: 21px; }
+  .rule-table { font-size: 14px; border-spacing: 2px; }
+  .rule-table th, .rule-table td { padding: 6px; }
+  .g-stage { gap: 8px 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .g-hot, .g-pop, .g-shake { animation: none; } }

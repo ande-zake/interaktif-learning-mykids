@@ -130,6 +130,15 @@ window.TAMAN_MENU = {
       exam: 'EASE 1 · 30 soal',
       chapters: [
         {
+          title: 'Basic Grammar', emoji: '🔑',
+          modules: [
+            { id: 'english/basic-be', title: '1 · Siapa Subjeknya?', icon: '🧑‍🤝‍🧑', desc: 'He, she, it, we, they, lalu pasangannya: am, is, are.', href: 'english/basic-be.html', status: 'ready', maxStars: 3 },
+            { id: 'english/basic-s', title: '2 · Rahasia Huruf S', icon: '🔎', desc: 'She plays, he goes, it has. Kapan kata kerja memakai S?', href: 'english/basic-s.html', status: 'ready', maxStars: 3 },
+            { id: 'english/basic-does', title: '3 · S Pindah Rumah', icon: '🏠', desc: 'She has money → She does not have money. Ke mana S pergi?', href: 'english/basic-does.html', status: 'ready', maxStars: 3 },
+            { id: 'english/basic-drill', title: 'Drill 12 Gembok', icon: '🔐', desc: 'Satu gembok, satu aturan. Soalnya selalu berganti.', href: 'english/basic-drill.html', status: 'ready', maxStars: 3 }
+          ]
+        },
+        {
           title: 'Use of English (Grammar)', emoji: '✍️', examQuestions: 10,
           modules: [
             { id: 'english/u1-grammar', title: 'Unit 1 · Our Community', icon: '🏘️', desc: 'Imperatives, both & too, adverbs of frequency, -ing / to.', href: 'english/u1-grammar.html', status: 'ready', maxStars: 3 },

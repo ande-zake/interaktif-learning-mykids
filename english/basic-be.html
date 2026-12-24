@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Siapa Subjeknya? - English Adventure</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <link rel="stylesheet" href="../shared/topic.css">
+  <link rel="stylesheet" href="../shared/english.css">
+  <link rel="stylesheet" href="../shared/grammar.css">
+  <script src="../shared/gate.js"></script>
+</head>
+<body class="english" data-root="../">
+
+  <div class="page">
+    <nav class="top-nav">
+      <a href="index.html" class="nav-btn">⬅️ Menu English</a>
+      <div class="star-pill small">⭐ <span id="topic-stars">0 / 3</span></div>
+    </nav>
+
+    <header class="topic-header">
+      <div class="big-emoji">🧑‍🤝‍🧑</div>
+      <div>
+        <h1>Siapa Subjeknya?</h1>
+        <p>He, she, it, we, they, lalu pasangannya: am, is, are</p>
+      </div>
+    </header>
+
+    <div class="topic-tabs">
+      <button class="topic-tab active" data-tab="learn">📖 Penjelasan</button>
+      <button class="topic-tab" data-tab="practice">✏️ Latihan</button>
+    </div>
+
+    <section id="tab-learn">
+      <div class="steps">
+
+        <article class="step" data-title="Siapa subjeknya">
+          <h2>1. Cari dulu: siapa subjeknya?</h2>
+          <p><b>Subjek</b> adalah orang, hewan, atau benda yang dibicarakan. Biasanya ada di <b>awal</b> kalimat.</p>
+          <span class="ex"><span class="hl">My mother</span> is happy.</span>
+          <span class="ex"><span class="hl">The cats</span> are hungry.</span>
+          <p>Kenapa penting? Karena <b>subjek menentukan kata sesudahnya</b>. Salah mengenali subjek, salah juga kalimatnya.</p>
+          <div class="check" data-gate>
+            <p class="check-q">Siapa subjeknya? "My father is in the garden."</p>
+            <button class="check-opt" data-hint="Garden itu tempatnya. Siapa yang ada di sana?">garden</button>
+            <button class="check-opt" data-correct>My father</button>
+            <button class="check-opt" data-hint="Is itu kata sesudah subjek.">is</button>
+            <p class="check-fb" data-yes="Tepat! My father = ayahku. Dia yang dibicarakan."></p>
+          </div>
+        </article>
+
+        <article class="step" data-title="Ganti namanya">
+          <h2>2. Trik detektif: ganti namanya</h2>
+          <p>Nama orang ada ribuan, tetapi kata gantinya cuma <b>tujuh</b>. Jadi ganti dulu subjeknya dengan kata ganti.</p>
+          <div class="kunci">
+            <div><b class="k">he, she, it</b>satu orang, hewan, atau benda</div>
+            <div><b class="k">they</b>lebih dari satu, aku tidak ikut</div>
+            <div><b class="k">we</b>lebih dari satu, <b>aku ikut</b></div>
+          </div>
+          <div data-widget="g-slot" data-gate id="w-pron"></div>
+        </article>
+
+        <article class="step" data-title="Am, is, are">
+          <h2>3. Setiap subjek punya pasangan</h2>
+          <div class="kunci">
+            <div><b class="k">I → am</b>hanya untuk I</div>
+            <div><b class="k">he, she, it → is</b>satu orang, hewan, atau benda</div>
+            <div><b class="k">you, we, they → are</b>banyak, dan you</div>
+          </div>
+          <p>Bahasa Indonesia boleh bilang "Dia senang". Bahasa Inggris <b>tidak boleh</b> bilang "She happy". Harus ada pasangannya: She <b>is</b> happy.</p>
+          <div data-widget="g-slot" data-gate id="w-be"></div>
+        </article>
+
+        <article class="step" data-title="Tidak dan bertanya">
+          <h2>4. Am, is, are itu kuat</h2>
+          <p>Mau bilang <b>tidak</b>? Tambahkan <b>not</b> di belakangnya. Mau <b>bertanya</b>? Pindahkan ke depan. Ia bisa melakukannya sendiri, tanpa bantuan.</p>
+          <div data-widget="g-move" data-gate id="w-move"></div>
+        </article>
+
+        <article class="step" data-title="Sifat atau perbuatan">
+          <h2>5. Kapan memakai am, is, are?</h2>
+          <div class="kunci">
+            <div><b class="k">Pakai am, is, are</b>untuk <b>sifat</b> (tall, happy) dan <b>tempat</b> (at home)</div>
+            <div><b class="k">Tidak pakai</b>kalau sudah ada <b>kata kerja</b>: eat, play, have</div>
+          </div>
+          <div data-widget="g-slot" data-gate id="w-act"></div>
+        </article>
+
+        <article class="step" data-title="Ringkasan">
+          <h2>6. Ringkasan</h2>
+          <div class="key-box">
+            <b>Langkah 1.</b> Cari subjeknya, lalu ganti dengan kata ganti.<br>
+            <b>Langkah 2.</b> I → <b>am</b>. He, she, it → <b>is</b>. You, we, they → <b>are</b>.<br>
+            <b>Tidak:</b> She is <b>not</b> happy. <b>Bertanya:</b> <b>Is</b> she happy?
+          </div>
+          <p>Kata <b>he, she, it</b> akan muncul lagi di bagian berikutnya, karena mereka punya rahasia: huruf S.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="tab-practice" hidden>
+      <div id="quiz"></div>
+    </section>
+
+    <p class="footer-note">Basic Grammar · Bagian 1</p>
+  </div>
+
+  <script src="../shared/progress.js"></script>
+  <script src="../shared/topic.js"></script>
+  <script src="../shared/english-widgets.js"></script>
+  <script src="../shared/grammar-widgets.js"></script>
+  <script src="basic.data.js"></script>
+  <script src="basic.gen.js"></script>
+  <script>
+    function setP(id, obj) { document.getElementById(id).setAttribute('data-params', JSON.stringify(obj)); }
+    setP('w-pron', { items: BASIC.pron, gate: true, ask: 'Kata ganti mana yang cocok?' });
+    setP('w-be', { items: BASIC.be, gate: true, ask: 'Subjek ini berpasangan dengan yang mana?' });
+    setP('w-move', { items: BASIC.beMove, gate: true, to: 'both', doneText: 'am, is, are memang kuat. Tidak perlu bantuan!' });
+    setP('w-act', { items: BASIC.beAct, gate: true });
+    TamanTopic.init({ id: 'english/basic-be', questions: window.TOPIC_QUESTIONS['english/basic-be'], quizLength: 10 });
+  </script>
+</body>
+</html>

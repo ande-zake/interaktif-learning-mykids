@@ -72,3 +72,11 @@ Target environment: Apple iPad (Safari browser) hosted statically on GitHub Page
 - Questions: jobs mix the question banks of all topics in `shared/menu-data.js` (the goal's `topics` come first) with the goal's themed questions. New topic banks join by themselves. Themed makers: `m(sub, q, qId, [right, wrong…], hint, explain)` and `n(sub, q, qId, number, hint, explain)`. Options must differ; questions in English, `qId`, hint and explanation easy to read.
 - Rules: no time limit, a wrong answer never costs points (hint, second try, explanation, and it comes back later), one English sentence per cinematic, original blocky characters only, respect reduced motion.
 - After any change raise `?v=` in `dream/dream-builders.html`. The browser limits are 9000 static and 5200 moving blocks (`DBPanggung.count()` shows them, `over` must stay 0).
+
+## 10. Basic Grammar (English)
+- Why it exists: the child learns best when a rule is explained as logic with one keyword. The story in all pages: every ordinary verb hides a helper DO. NOT or a question calls DO out, and the S moves with it (`has` → `does not have`). There is only ONE S.
+- Files: `shared/grammar-widgets.js` (rules in `window.TamanGrammar` + widgets `g-move`, `g-slot`, `g-hidden`, `g-count`) + `shared/grammar.css`; `english/basic-be.html`, `basic-s.html`, `basic-does.html` (lessons); `english/basic.data.js` (activities in the lessons); `english/basic.gen.js` (fixed questions, random makers, `BASIC_KINDS` = the 12 locks); `english/basic-drill.html` + `.js` (drill).
+- Colours always mean the same: subject blue, verb green, DO orange, NOT black, am/is/are purple, S red.
+- New question kind: add a maker to `M` in `basic.gen.js` (prefix `bb`/`bs`/`bd` picks the lesson) that returns `mcq(...)` or `short(...)` with a `help` made from its own sentence (`move()` or `slot()`). Add it to `BASIC_KINDS` only if it needs its own lock. New subjects go in `SUB` of `grammar-widgets.js` (pronoun + Indonesian).
+- Drill: 5 right answers open a lock, a wrong answer takes nothing away (demonstration, then a twin question). Dream Builders uses the same questions (`BANK` in `dream/soal.js`).
+- Same logic, not built yet: past simple (`played` = did + play → `did not play`).
